@@ -26,11 +26,19 @@ The idea in any form: a sentence, a voice note transcript, a list, an existing d
    - **Success:** measurable signs it works (numbers and dates where possible).
    - **Constraints:** budget per month, deadline, platforms, data and privacy, must-use or
      must-avoid tools.
+   - **Where it runs, and open source or paid:** never assume either one, and offer no
+     recommended answer. Ask where it runs: a cloud (which one, or any), self-hosted or
+     on-premises, the user's own machine (a desktop app, a CLI, a plugin), a device or the
+     edge (mobile, IoT, offline), hybrid, or air-gapped. Ask open source or paid: open source
+     only, open source preferred, paid where it saves time, or paid preferred, with the budget.
+     These two decide most of the design, so they go in the PRD as N11 and N12; if the owner
+     does not know yet, they are open questions and the blueprint compares the options
+     instead of picking one.
    - **Risks:** what could make this fail or not worth it.
    - **How it is built:** the code host (GitHub, GitLab), the branches (one `main`, or a
      work branch such as `dev` that releases to `main`), who builds (Claude's subagents, or
-     an outside agent such as Cursor or Kiro), and the profile: **startup** (scale to zero,
-     free tier) or **enterprise** (a secret store, compliance, audit). These fill the
+     an outside agent such as Cursor or Kiro), and the profile: **startup** (lean: the
+     cheapest fit for where it runs, N11) or **enterprise** (a secret store, compliance, audit). These fill the
      **Settings** in `STATE.md`; every later stage reads them. The test commands and the
      suite's time are unknown before there is code: leave them for Assemble's first task.
    - **Data readiness:** for every source the product reads (documents, databases, user
@@ -124,6 +132,7 @@ Do not rewrite or redo code that works.
 | "I'll fill in the details myself." | Your guess becomes the owner's product. Ask the question; mark it open if they don't know yet. |
 | "Everything is a must-have." | Ask what the first version can ship without. A list with no out-of-scope section is not finished. |
 | "Success means it works." | Success is a number the owner can check: users, time saved, money, errors. |
+| "It's a web app, so it runs in the cloud." / "Open source is obviously fine." | Ask both. A clinic may need it on-premises, a field team offline, a buyer a paid service with support. |
 | "It's on GitHub and main, like most products." | Ask. The code host, the branches and the builders change every later stage. |
 | "It's just catching up with our other product; I'll list the steps to build." | That is a feature lane. Requirements with checks and out of scope first, then the owner's yes. |
 | "Let me sketch the architecture while we talk." | Design comes in blueprint, after the PRD is approved. |

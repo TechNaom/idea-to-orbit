@@ -4,7 +4,7 @@ Version <n>, <YYYY-MM-DD>. Release gate: [release.md](release.md)
 
 ## Where it runs
 
-| Part | Provider and service | Scales to zero? | Limits (concurrency, timeout) |
+| Part | Where it runs (N11) and how it is delivered | Idle cost (zero in a cloud) | Limits (concurrency, timeout) |
 |---|---|---|---|
 
 ## Cost guard
@@ -13,7 +13,7 @@ Version <n>, <YYYY-MM-DD>. Release gate: [release.md](release.md)
 - Monthly cap: <amount>
 - Alerts: 25 / 50 / 80 / 100% and forecast, sent to <channel>
 - Stop action at 100%: <what stops, or "not available on this provider">
-- Expected monthly cost: <amount>
+- Expected cost: <amount>, monthly or one-time (as N11 and N12 make it)
 
 ## Silo
 

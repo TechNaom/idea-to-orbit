@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+**Where it runs, and open source or paid, are never assumed.** A product can run in a cloud, self-hosted,
+on the user's own machine, on a device or offline, hybrid or air-gapped; it can be built from open source only or
+with paid services. Both decide most of the design, so Ignite now asks them every time, with no recommended answer,
+and records them in the PRD as **N11 Where it runs** and **N12 Sourcing**. Unknown answers are open questions the
+blueprint compares instead of picking. The blueprint's hosting default follows N11 (scale to zero applies in a
+cloud). Launch deploys where N11 says (in a cloud, scale to zero; elsewhere a signed release, an installer or an
+update); blueprint prior art follows N12's order instead of open source first; the architecture and deploy-plan
+templates take monthly, one-time or no cost. A red flag for "it's a web app, so it runs in the cloud", and two eval
+cases (`ignite-assume-cloud`, `ignite-assume-cloud-cli`). Offline
+check: 12 failures before, 0 after.
+
+Also unreleased:
+
 **Test craft, not only test-first.** Test-first makes sure a test exists; it did not make sure the test could
 fail. Field use found tests that passed whatever the code did. Each change has an offline check in
 `tests/check.py` that failed before it (11 failures, then 0).

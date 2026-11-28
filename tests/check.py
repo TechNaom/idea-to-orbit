@@ -689,6 +689,46 @@ def check_test_craft() -> None:
             fail(f"evals/{case}: the grader does not ask for a mutation check")
 
 
+def check_hosting_sourcing() -> None:
+    """Where it runs, and open source or paid, are the owner's call: asked every time, never assumed."""
+    ignite = read(ROOT / "skills" / "ignite" / "SKILL.md").lower()
+    for phrase in ["where it runs", "open source or paid", "never assume"]:
+        if phrase not in ignite:
+            fail(f"ignite: no '{phrase}' question (hosting and sourcing must be asked, not assumed)")
+    for model in ["cloud", "self-hosted", "own machine", "device", "air-gapped"]:
+        if model not in ignite:
+            fail(f"ignite: the hosting question does not offer '{model}'")
+    if "it's a web app, so it runs in the cloud" not in ignite:
+        fail("ignite: no red flag for assuming the cloud")
+    prd = read(ROOT / "skills" / "ignite" / "templates" / "prd.md")
+    for row in ["| N11 | Where it runs |", "| N12 | Sourcing |"]:
+        if row not in prd:
+            fail(f"prd template: no {row.split('|')[2].strip()} row")
+    blueprint = read(ROOT / "skills" / "blueprint" / "SKILL.md")
+    hosting = next((l for l in blueprint.splitlines() if l.startswith("| Hosting |")), "")
+    if "N11" not in hosting:
+        fail("blueprint profiles: hosting must follow the PRD's N11, not default to the cloud")
+    # No leftover cloud-first or open-source-first defaults anywhere they would steer a design.
+    if "startup** (scale to zero" in ignite:
+        fail("ignite: the startup profile still means 'scale to zero, free tier' (a cloud default)")
+    prior = blueprint.split("**Prior art:**", 1)[-1].split("\n2.", 1)[0]
+    if "N12" not in prior or "open-source projects\n   and managed services first" in prior:
+        fail("blueprint prior art: candidates must follow N12, not open source first")
+    launch = read(ROOT / "skills" / "launch" / "SKILL.md")
+    if "Hosting scales to zero:" in launch or "N11" not in launch:
+        fail("launch: hosting must follow N11; scale to zero only where N11 says a cloud")
+    if "| Part | Expected monthly cost | Free tier used |" in read(ROOT / "skills" / "blueprint" / "templates" / "architecture.md"):
+        fail("architecture template: the cost table assumes a monthly cloud bill")
+    if "| Scales to zero? |" in read(ROOT / "skills" / "launch" / "templates" / "deploy-plan.md"):
+        fail("deploy plan template: assumes a cloud that scales to zero")
+    for case in ["ignite-assume-cloud", "ignite-assume-cloud-cli"]:
+        grader = ROOT / "evals" / case / "graders" / "criteria.md"
+        if not grader.exists():
+            fail(f"evals: no {case} case")
+        elif "names both" not in read(grader).lower():
+            fail(f"evals/{case}: the grader must require both questions to be named")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -702,6 +742,7 @@ def main() -> int:
     check_field_feedback_v010()
     check_governance_artifacts()
     check_test_craft()
+    check_hosting_sourcing()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

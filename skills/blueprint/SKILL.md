@@ -16,14 +16,16 @@ The approved `docs/orbit/prd.md`. Check `STATE.md`: ignite must be `approved`.
 
 1. Read the PRD. List the decisions the design needs, for example: hosting, data store,
    interfaces, model providers, authentication, background jobs, how it is triggered.
-   **Prior art:** for each capability the product needs, look for existing open-source projects
-   and managed services first, and check each one live (it exists, it is active, its licence fits
-   the owner's use, its price). Judge by measurement, not reputation: for anything that runs
+   **Prior art:** for each capability the product needs, look for what already exists, of the
+   kinds the PRD's N12 allows and in the order it prefers (open-source projects, paid products,
+   managed services), that can run where N11 says, and check each one live (it exists, it is
+   active, its licence fits the owner's use, its price). Judge by measurement, not reputation: for anything that runs
    on the user's side, measure the cost the user pays (download size, start time, memory) and
    check its activity live (last release, open issues). Where one fits, it is an option in that decision's ADR next to
    building it; building what already exists needs a reason.
 2. For each big decision, compare at least two real options on: fit to the requirements,
-   cost per month at the expected load, operating effort, lock-in, and failure behaviour.
+   cost at the expected load (monthly, one-time, or none, as N11 and N12 make it), operating
+   effort, lock-in, and failure behaviour.
    Check current facts (prices, free-tier limits, versions) instead of relying on memory.
    Write one ADR per decision in `docs/orbit/adr/NNNN-<slug>.md` from `templates/adr.md`.
    **Start from what the owner already uses:** before hosting, data, storage or scheduling
@@ -72,7 +74,7 @@ The approved `docs/orbit/prd.md`. Check `STATE.md`: ignite must be `approved`.
 
 | | startup | enterprise |
 |---|---|---|
-| Hosting | Scales to zero, free tier where possible | Scales to zero where it can; managed databases and private networks where the data needs them, each justified in an ADR |
+| Hosting | Where the PRD's N11 says it runs (never assumed). In a cloud: scales to zero, free tier where possible. Elsewhere: no always-on service the owner must pay for or babysit | Where N11 says. In a cloud: scales to zero where it can; managed databases and private networks where the data needs them, each justified in an ADR |
 | Secrets | A gitignored `.env` locally, the provider's secret store in CI and production; a committed `.env.example` | A managed secret store (for example AWS Secrets Manager) everywhere, rotated; nothing secret in a `.env` on a shared machine or in CI variables in plain text |
 | Isolation | One silo per product: own keys, database, quotas, alerts | The same, plus one silo per tenant's data where customers share the product |
 | Compliance | Note any law that applies | A control mapping (for example DPDP, GDPR, ISO 27001, SOC 2) in `architecture.md`; data classification; audit log with opaque user IDs; no personal data or secrets in logs |

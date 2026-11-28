@@ -32,9 +32,11 @@ owner before running anything that creates resources or costs money.
 5. **Deploy** from CI, not from a laptop, so any machine can repeat it. Follow the
    **Promotion** setting: when it names stages (work branch, then staging, then prod after
    a manual approval), deploy and smoke-test each in turn, and never push straight to the
-   release branch to skip one. Hosting scales to zero: serverless functions, scheduled
-   triggers and managed services with free tiers by default (the enterprise profile keeps
-   what its ADRs justify). Set concurrency limits and timeouts on everything.
+   release branch to skip one. Deploy where the PRD's N11 says it runs. In a cloud, hosting
+   scales to zero: serverless functions, scheduled triggers and managed services with free
+   tiers (the enterprise profile keeps what its ADRs justify). Self-hosted, on the user's own
+   machine, on a device or air-gapped, "deploy" means a signed release, an installer or an
+   update the owner's users can apply, with the rollback being the previous release. Set concurrency limits and timeouts on everything.
 6. **Smoke test** the live product: the main flow end to end, plus a health check. If it
    fails, roll back to the backup tag at once and tell the owner.
 7. **Confirm delivery, not just success.** Check the product actually did its job (the
@@ -53,7 +55,7 @@ product that is already live.
 | "Deploy from my machine just this once." | Deploy from CI, so it can be repeated and rolled back. |
 | "The deploy succeeded, so we're live." | Live means the smoke test passed on the real product and delivery was confirmed. |
 | "No need for a backup tag, it's the first release." | Tag it. The first rollback target is the one you'll want most. |
-| "Keep a small instance running so it's fast." | Scale to zero unless the owner approves an always-on cost in writing. |
+| "Keep a small instance running so it's fast." | In a cloud, scale to zero unless the owner approves an always-on cost in writing. Elsewhere, follow N11 and N12. |
 | "Reuse the other product's keys, it's quicker." | One silo per product: its own keys, data, quotas and alerts. |
 
 ## Gate
