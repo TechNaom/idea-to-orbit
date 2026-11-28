@@ -28,8 +28,10 @@ and put it first in your report, so the supervisor tells the owner at once to re
    duplicate, missing and malformed ones? Off-by-one, time zones, encodings, rounding.
 2. **Failure:** what happens when each outside call fails, times out or returns something
    unexpected? Does it match the failure path in the design? Is any error swallowed?
-3. **Tests:** would each test fail if the code it covers were broken? Are there assertions
-   on real behaviour, not on mocks? What important case has no test?
+3. **Tests:** would each test fail if the code it covers were broken? For each guard, limit,
+   redaction and error path, ask: would any test fail if this line were deleted? Are there
+   assertions that cannot fail (see the build skill's `good-tests.md`), or assertions on mocks
+   instead of real behaviour? What important case has no test?
 4. **Safety:** secrets in code, logs or tests; unchecked input reaching a query, a shell, a
    file path or a template; permissions wider than needed.
 5. **Cost and limits:** loops over outside calls, missing timeouts, retries without a cap,

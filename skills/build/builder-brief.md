@@ -75,6 +75,7 @@ Built: <one or two lines>
 Files: <each file changed, one per line>
 Red: <the failing test run: command and the key lines of output>
 Green: <the full suite run: command and the summary line>
+Mutation check: <each line you broke on purpose, and the test that went red for it>
 Commits: <short hashes and messages, or "none: left for the supervisor">
 Not run: <any test or check you could not run, and why, or "none">
 Doubts or blockers: <anything the reviewer or the owner should know, or "none">

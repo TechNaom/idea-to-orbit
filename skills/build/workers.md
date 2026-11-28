@@ -37,8 +37,18 @@ handling, security, style. Then run the tests. If it fails review, retry once wi
 model (`preferred_model`), or write it yourself. A worker's "it works" is a claim, not evidence.
 For critical logic, `fanout_workers` asks two workers and you compare.
 
+A draft that lands in the product then goes through the **same task check and code check** as a
+builder's change, by fresh agents: your own review is not a substitute. Field result: three free-worker
+drafts that passed every test they came with still held a race, a mutated shared value, a test that could
+not fail, and two crash paths on odd header values; the supervisor's review caught five, the check caught
+the rest. Drafts of tests get the mutation check (`good-tests.md`) before they count.
+
+Free models also fail in ways paid ones rarely do: a fallback model can loop and repeat the same lines, or
+stop at its output limit mid-list. Check counts and duplicates in any list a worker returns.
+
 ## Measure it
 
 Every call is logged with its tier, worker and token estimate (never the prompt or the answer).
 Compare the supervisor's fresh tokens with and without workers using `token_meter.py`; keep a worker
-tier only where it saves tokens without more fixes in review.
+tier only where it saves tokens without more fixes in review. Keep a per-draft log (task, model,
+time, what was wrong, what you fixed) so a quality claim rests on rows, not impressions.

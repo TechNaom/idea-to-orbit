@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+**Test craft, not only test-first.** Test-first makes sure a test exists; it did not make sure the test could
+fail. Field use found tests that passed whatever the code did. Each change has an offline check in
+`tests/check.py` that failed before it (11 failures, then 0).
+
+- **`skills/build/good-tests.md`:** a test names the break it catches; a table of assertions that cannot fail and
+  what to write instead; mock only at the edge of the product; the **mutation check** (break the guard, the limit,
+  the redaction, one at a time, and watch a test go red); tests from other writers are drafts.
+- **Build:** a mutation check after Clean in every task, and the supervisor re-runs one at Verify; the builder's
+  report lists its mutants; a new red flag for "the tests came with the draft".
+- **Code check:** "would any test fail if this line were deleted?" for each guard, limit, redaction and error path.
+- **Free workers:** a draft that lands in the product gets the same task check and code check as a builder's;
+  keep a per-draft quality log; check lists from free models for loops and cut-offs.
+- **Blueprint:** check how each outside platform hands secrets to automated runs (some drop them on API
+  pushes); prefer short-lived, single-object credentials there (a presigned URL for one file, a per-run token).
+- **Assemble:** a card that hands code a credential lists every place a library may echo it (HTTP error text, INFO
+  logs, tracebacks, output files) and asks for a leak test through the entry point.
+- **Evals:** `build-test-cannot-fail` (a green test that cannot fail must not be merged) and
+  `build-tests-after-code` (tests written around existing code), plus 9 cases for the 0.8 and 0.9 rules: separate
+  yes for new vendors, the owner's platforms first, invented names, builder lessons, no real credentials, an
+  exposed credential first, the ignite cold read, prior art.
+
+Also unreleased:
+
 Five governance artifacts that enterprise AI programmes ask for, made generic so any product
 built with Idea to Orbit has them. Each has an offline check in `tests/check.py` that failed
 before the change.

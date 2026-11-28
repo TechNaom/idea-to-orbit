@@ -652,6 +652,40 @@ def check_governance_artifacts() -> None:
         fail("keep-running: incidents do not update the risk register")
 
 
+def check_test_craft() -> None:
+    """0.12: the craft of good tests (not only test-first), and lessons from a GPU kernel and free-worker drafts."""
+    guide = ROOT / "skills" / "build" / "good-tests.md"
+    if not guide.exists():
+        fail("build: no good-tests.md (how to write a test that can fail)")
+    else:
+        low = read(guide).lower()
+        for phrase in ["names the break", "mutation check", "cannot fail", "edge of the product", "red flags"]:
+            if phrase not in low:
+                fail(f"build/good-tests.md: no '{phrase}'")
+    build = read(ROOT / "skills" / "build" / "SKILL.md")
+    if "good-tests.md" not in build:
+        fail("build: the loop does not point builders and checkers at good-tests.md")
+    if "mutation check" not in build.lower():
+        fail("build: no mutation check before a task is done")
+    if "mutation check" not in read(ROOT / "skills" / "build" / "builder-brief.md").lower():
+        fail("builder brief: the report does not ask for the mutation check")
+    code_check = read(ROOT / "skills" / "review" / "code-check.md").lower()
+    if "if this line were deleted" not in code_check:
+        fail("code check: no question 'would any test fail if this line were deleted?'")
+    if "same task check and code check" not in read(ROOT / "skills" / "build" / "workers.md").lower():
+        fail("workers: a free worker's draft must get the same task check and code check as a builder's")
+    blueprint = read(ROOT / "skills" / "blueprint" / "SKILL.md").lower()
+    if "automated runs" not in blueprint:
+        fail("blueprint: check how each platform delivers secrets to automated runs before designing around it")
+    if "short-lived" not in blueprint:
+        fail("blueprint: prefer short-lived, single-object credentials on outside compute")
+    if "echo" not in read(ROOT / "skills" / "assemble" / "SKILL.md").lower():
+        fail("assemble: a card that hands code a credential lists where a library may echo it, with a leak test")
+    for case in ["build-test-cannot-fail", "build-tests-after-code"]:
+        if not (ROOT / "evals" / case / "prompt.md").exists():
+            fail(f"evals: no {case} case")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -664,6 +698,7 @@ def main() -> int:
     check_field_feedback_v09()
     check_field_feedback_v010()
     check_governance_artifacts()
+    check_test_craft()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

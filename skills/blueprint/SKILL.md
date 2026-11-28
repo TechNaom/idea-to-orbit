@@ -36,7 +36,13 @@ The approved `docs/orbit/prd.md`. Check `STATE.md`: ignite must be `approved`.
    - **Key flows:** a sequence diagram for each important path, including one failure path.
    - **Data model:** entities, fields, relationships, who owns each.
    - **Interfaces:** every API, event, queue and file format, with its contract.
-   - **Security:** secrets, auth, data protection, least privilege.
+   - **Security:** secrets, auth, data protection, least privilege. For every place code runs
+     that you do not control (a hosted notebook, a GPU service, a partner's runner), check how
+     that platform hands secrets to **automated runs**, not only to runs started in its web
+     editor: some drop secret attachments when a job is pushed through their API. Prefer
+     **short-lived, single-object** credentials there (a presigned upload URL for one file, a
+     per-run token used as a signing key) over long-lived keys, so a leak costs one object for
+     a few hours.
    - **Cost:** the expected monthly cost per part, and the spending cap.
    - **Failure modes:** what breaks, how it is detected, how it recovers.
    - **Risks:** start `docs/orbit/risks.md` from `templates/risk-register.md`, with the PRD's
@@ -139,6 +145,7 @@ tests and a review.
 | "We'll design the screens while building." | List every screen and role now, and agree a mockup. Browser tests and the owner's checklist come from that list. |
 | "The owner can picture it from the description." | Show the mockup. People agree to descriptions and reject the screens. |
 | "The design is clear, a cold read is overkill." | You wrote it; you read what you meant. A fresh agent finds the guesses in minutes. |
+| "The platform has a secret store, so the job gets its keys." | Prove it on an automated run first. If it fails, give the job short-lived, single-object credentials instead. |
 | "A `.env` file is fine for the secrets." | Fine on a laptop in the startup profile. Anywhere shared, or in enterprise, use the secret store. |
 | "It runs from the repo, so it will find its files." | Write how the code finds its own files, config and secrets on every install path and place it runs (a plugin, a script install, a container, a function, a notebook). |
 | "One run is obvious: it starts, does the work, finishes." | Write what starts and ends one run, what state survives between runs, and what happens to a run left half done (retry, resume, never twice). |
