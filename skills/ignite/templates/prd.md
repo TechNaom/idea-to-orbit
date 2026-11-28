@@ -40,7 +40,15 @@ call needs no token guard; say so).
 |---|---|---|
 | <measure> | <number> | <date> |
 
+## Data readiness
+Delete this section if the product reads no data.
+
+| Source | Owner and access | Quality (complete, current, labelled) | Lineage and consent | Gaps |
+|---|---|---|---|---|
+
 ## Risks and assumptions
+From Blueprint on, risks live in `docs/orbit/risks.md` (the risk register); this table is the
+starting list.
 | Risk or assumption | Impact | How we check or reduce it |
 |---|---|---|
 

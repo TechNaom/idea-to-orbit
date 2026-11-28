@@ -69,6 +69,12 @@ Delete this section if the product calls no model.
 - When a check fails, the user sees: <the template text, a "withheld" note ...>
 - Evals: <cases>, judge <model>, bars: <figures 1.00, groundedness 0.95> (requirements <N..>)
 - Metering and budget: <per call, per tenant per day, what happens at the cap>
+- Agent cards: <one per agent, in docs/orbit/agents/>
+
+### Human in the loop
+
+| Point | Who | What they see | Approve / edit / override | If nobody answers in time | Logged where |
+|---|---|---|---|---|---|
 
 ## Screens
 

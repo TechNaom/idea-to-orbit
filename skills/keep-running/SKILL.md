@@ -44,6 +44,8 @@ Write `docs/orbit/runbook.md` from `templates/runbook.md` and build these as tas
    failure, then the fix. Add a check so the same failure is caught earlier next time.
 5. Tell the owner: what happened, the impact, the root cause, the fix, and what now
    prevents it. Add a Roadblock row to `JOURNAL.md` that links the RCA.
+6. Update `docs/orbit/risks.md` (the risk register): mark the risk **happened** with a link
+   to the RCA, or add it if nobody had listed it, with an owner and the new check.
 
 Ask the owner before any fix to a part of a live product that is working.
 
@@ -55,6 +57,15 @@ both checks, then release it), **feature** (a short ignite for the feature, card
 release) or **hotfix** (stabilise first, then the fix lane, then an RCA). List it under
 **In flight** in `STATE.md`. Never patch the live product directly.
 
+## Retiring a product or an agent
+
+Switching something off is a change to a live product, with the owner's yes. Write
+`docs/orbit/retire-<name>.md` from `templates/retire-plan.md`: tell the users, take a backup
+tag, decide each data store (keep, export or delete), then switch off in order (triggers,
+running work, keys and accounts, paid resources, code and docs) and prove it is off (no runs,
+no charge on the next bill, revoked keys fail). Mark its agent cards `retired` and close its
+risks.
+
 ## Red flags: stop if you think
 
 | Thought | What to do instead |
@@ -65,6 +76,7 @@ release) or **hotfix** (stabilise first, then the fix lane, then an RCA). List i
 | "It's fixed, no need for a root cause." | Every incident gets an RCA, a test that reproduces it, and a check that catches it earlier. |
 | "The run was green, so it worked." | Green that delivered nothing is a failure. Check the result where the user sees it. |
 | "I'll quickly patch the live product." | Ask the owner first. Fixes go through the build loop, test first. |
+| "Just delete it, nobody uses it." | Retire it with the plan: users told, backup tag, data decided, keys revoked, proven off. |
 
 ## Gate
 
