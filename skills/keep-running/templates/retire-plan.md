@@ -23,7 +23,8 @@ a check that it is really off. Kept in `docs/orbit/retire-<name>.md`.
 2. **Running work:** let it finish or cancel it; nothing left half done.
 3. **Keys and accounts:** revoke the API keys, tokens and service accounts it used; remove its
    secrets from the secret store and CI.
-4. **Cost:** delete or scale to zero every paid resource; remove its budget alerts last.
+4. **Cost:** delete every paid resource (in a cloud, or scale it to zero), cancel paid licences and
+   subscriptions, and power down any hardware the product owned; remove its budget alerts last.
 5. **Code and docs:** archive or remove the code; mark its agent cards `retired` with the date;
    close its risks in `risks.md`; update `STATE.md`.
 
