@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**Which kind of model, and where the data may live, are asked too.** When a product calls a model, Ignite asks
+whether it may use hosted model APIs (and which providers), open-weight models run where N11 says, or either; and
+where the data may live (any region, one named country or region, or never leaves the device). They go in the PRD as
+**N13 Model sourcing** and **N14 Data location**, and the blueprint's model ADR may only offer options that fit both
+(an open-weight model's hardware cost included). Offline check: 7 failures before, 0 after.
+
 **Where it runs, and open source or paid, are never assumed.** A product can run in a cloud, self-hosted,
 on the user's own machine, on a device or offline, hybrid or air-gapped; it can be built from open source only or
 with paid services. Both decide most of the design, so Ignite now asks them every time, with no recommended answer,
