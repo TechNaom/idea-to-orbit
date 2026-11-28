@@ -72,7 +72,7 @@ The approved `docs/orbit/prd.md`. Check `STATE.md`: ignite must be `approved`.
 
 | | startup | enterprise |
 |---|---|---|
-| Hosting | Scales to zero, free tier where possible | Scales to zero where it can; managed databases and private networks where the data needs them, each justified in an ADR |
+| Hosting | Where the PRD's N11 says it runs (never assumed). In a cloud: scales to zero, free tier where possible. Elsewhere: no always-on service the owner must pay for or babysit | Where N11 says. In a cloud: scales to zero where it can; managed databases and private networks where the data needs them, each justified in an ADR |
 | Secrets | A gitignored `.env` locally, the provider's secret store in CI and production; a committed `.env.example` | A managed secret store (for example AWS Secrets Manager) everywhere, rotated; nothing secret in a `.env` on a shared machine or in CI variables in plain text |
 | Isolation | One silo per product: own keys, database, quotas, alerts | The same, plus one silo per tenant's data where customers share the product |
 | Compliance | Note any law that applies | A control mapping (for example DPDP, GDPR, ISO 27001, SOC 2) in `architecture.md`; data classification; audit log with opaque user IDs; no personal data or secrets in logs |

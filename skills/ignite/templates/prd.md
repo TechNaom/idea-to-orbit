@@ -28,6 +28,8 @@ Version <n>, <YYYY-MM-DD>. Brief: [brief.md](brief.md)
 | N8 | Token guard | <tokens per call and per day; what happens past the limit; and for the builders: tokens per task, logged in `token-ledger.md`> | |
 | N9 | Budget guard | <spend cap per day and month; what stops at the cap; and for the builders: the plan or API budget, an estimate before each milestone, a clean stop at the limit> | |
 | N10 | Evals | <the product's eval bars if it calls a model; and for the builders: first-pass task checks, fixes in review and tokens per task> | |
+| N11 | Where it runs | <the owner's answer: a cloud (which), self-hosted or on-premises, the user's own machine, a device or the edge, hybrid, or air-gapped; never a default> | <every part of the design can run there> |
+| N12 | Sourcing | <the owner's answer: open source only, open source preferred, paid where it saves time, or paid preferred; and the budget> | <no part breaks the policy> |
 
 Every area above gets a requirement, or "not needed" with a reason (a product with no model
 call needs no token guard; say so).
