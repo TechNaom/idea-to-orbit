@@ -33,6 +33,11 @@ The idea in any form: a sentence, a voice note transcript, a list, an existing d
      free tier) or **enterprise** (a secret store, compliance, audit). These fill the
      **Settings** in `STATE.md`; every later stage reads them. The test commands and the
      suite's time are unknown before there is code: leave them for Assemble's first task.
+   - **Data readiness:** for every source the product reads (documents, databases, user
+     input, outside APIs): can we get it (access, owner, licence), is it good enough (complete,
+     current, labelled), where did it come from (lineage, consent for personal data), and what
+     is missing. A product designed on data it cannot reach is redesigned later. Record the
+     answers in the PRD's **Data readiness** section; an unknown is an open question.
    - **AI and screens:** does the product call a model, and does it have screens people
      use? If it calls a model, ask what it must get right and how well (for example "every
      figure matches the source; at most 1 answer in 20 not grounded"): those become eval bars,
@@ -136,6 +141,8 @@ Exit list:
 - [ ] The Settings in `STATE.md` are filled in, except the test commands, or each gap is an
   open question.
 - [ ] If the product calls a model, its eval bars are requirements with IDs.
+- [ ] Every data source has a Data readiness row (access, quality, lineage, gaps), or the
+  product reads no data and the PRD says so.
 - [ ] Every non-functional area in the template (cost, availability, security, performance,
   release, guardrails, governance, token guard, budget guard) has a requirement, or is
   marked "not needed" with a reason.

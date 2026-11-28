@@ -16,12 +16,12 @@ A TechNaom AI R&D Labs project.
 | Stage | What happens | What you get |
 |---|---|---|
 | 1. **Ignite** | Questions until the idea is clear: problem, users, scope, success | `brief.md`, `prd.md` |
-| 2. **Blueprint** | Architecture with options weighed, data model, interfaces, diagrams | `architecture.md`, `adr/` |
+| 2. **Blueprint** | Architecture with options weighed, data model, interfaces, diagrams | `architecture.md`, `adr/`, `risks.md`, `agents/` |
 | 3. **Assemble** | The plan becomes small, ordered tasks, each with exact files, steps and commands | `tasks.md`, GitHub issues |
 | 4. **Build** | Each task built test-first by a fresh agent, then checked by two more | Code, tests, pull requests |
 | 5. **Test flight** | The release gate: tests, risks, security, cost, rollback | `release.md` |
 | 6. **Launch** | A budget-guarded deploy that sleeps when idle, with a backup first | `deploy-plan.md`, a live product |
-| 7. **Orbit** | Watchdog, alerts, self-healing within limits, root cause on failure | `runbook.md`, `rca/` |
+| 7. **Orbit** | Watchdog, alerts, self-healing within limits, root cause on failure | `runbook.md`, `rca/`, `retire-*.md` |
 
 Every stage ends at a **gate**: Claude shows what it made and waits for you to say go.
 Nothing moves forward on a guess.

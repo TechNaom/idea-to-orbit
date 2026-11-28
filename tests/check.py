@@ -606,6 +606,52 @@ def check_free_router() -> None:
         fail("build: SKILL.md does not point to workers.md")
 
 
+def check_governance_artifacts() -> None:
+    """0.11: five governance artifacts from enterprise AI programmes, made generic for any product."""
+    bp = ROOT / "skills" / "blueprint"
+    for name, words in {
+        "agent-card.md": ["Must never", "Tools", "Human checkpoints", "Evals", "Owner", "Retire"],
+        "risk-register.md": ["Owner", "Likelihood", "Impact", "Check", "Status"],
+    }.items():
+        path = bp / "templates" / name
+        if not path.exists():
+            fail(f"blueprint: no templates/{name}")
+            continue
+        text = read(path)
+        for w in words:
+            if w not in text:
+                fail(f"blueprint/templates/{name}: no {w!r}")
+    blueprint = read(bp / "SKILL.md")
+    for must, why in [
+        ("agent-card.md", "an agent card per agent the product runs"),
+        ("risk-register.md", "a risk register with an owner and a check per risk"),
+        ("human in the loop", "a map of where a person approves, edits or overrides"),
+    ]:
+        if must not in blueprint.lower() and must not in blueprint:
+            fail(f"blueprint: no step for {why}")
+    if "Human in the loop" not in read(bp / "templates" / "architecture.md"):
+        fail("architecture template: no Human in the loop table")
+    ignite = read(ROOT / "skills" / "ignite" / "SKILL.md").lower()
+    if "data readiness" not in ignite:
+        fail("ignite: no data readiness question (access, quality, lineage) before design")
+    if "Data readiness" not in read(ROOT / "skills" / "ignite" / "templates" / "prd.md"):
+        fail("prd template: no Data readiness section")
+    kr = ROOT / "skills" / "keep-running"
+    retire = kr / "templates" / "retire-plan.md"
+    if not retire.exists():
+        fail("keep-running: no templates/retire-plan.md")
+    else:
+        text = read(retire).lower()
+        for w in ["keys", "data", "cost", "schedule", "users", "backup tag"]:
+            if w not in text:
+                fail(f"keep-running/templates/retire-plan.md: nothing about {w!r}")
+    krs = read(kr / "SKILL.md").lower()
+    if "retire" not in krs or "retire-plan.md" not in krs:
+        fail("keep-running: no way to retire a product or an agent")
+    if "risk-register.md" not in krs and "risks.md" not in krs:
+        fail("keep-running: incidents do not update the risk register")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -617,6 +663,7 @@ def main() -> int:
     check_field_feedback()
     check_field_feedback_v09()
     check_field_feedback_v010()
+    check_governance_artifacts()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+Five governance artifacts that enterprise AI programmes ask for, made generic so any product
+built with Idea to Orbit has them. Each has an offline check in `tests/check.py` that failed
+before the change.
+
+- **Agent cards** (blueprint, `templates/agent-card.md`): one per agent the product runs: job,
+  owner, model, tools and limits, what it must never do (each line with a check or eval case),
+  human checkpoints, budget, evals, how it fails and how it retires.
+- **Risk register** (blueprint, `templates/risk-register.md`, kept in `docs/orbit/risks.md`):
+  starts from the PRD's risks and the failure modes; every risk has an owner and a check;
+  keep-running marks a risk **happened** with a link to its RCA, or adds it.
+- **Human in the loop** table in `architecture.md`: who approves, edits or overrides, and what
+  happens when nobody answers in time.
+- **Retiring a product or an agent** (keep-running, `templates/retire-plan.md`): users told,
+  backup tag, each data store kept, exported or deleted, then triggers, running work, keys,
+  paid resources and docs switched off in order, and proof that it is off.
+- **Data readiness** (ignite, and a PRD section): access, quality, lineage and consent, and gaps
+  for every source, before any design.
+
 ## 0.10.0 - 2026-11-28
 
 Lessons from a third real product: a feature lane that turns a live personal website into a 3D

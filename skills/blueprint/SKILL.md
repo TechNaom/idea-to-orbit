@@ -39,6 +39,9 @@ The approved `docs/orbit/prd.md`. Check `STATE.md`: ignite must be `approved`.
    - **Security:** secrets, auth, data protection, least privilege.
    - **Cost:** the expected monthly cost per part, and the spending cap.
    - **Failure modes:** what breaks, how it is detected, how it recovers.
+   - **Risks:** start `docs/orbit/risks.md` from `templates/risk-register.md`, with the PRD's
+     risks and the failure modes above: each risk gets an owner and a check (a test, an eval
+     or an alert) that would show it happening.
    - **Traceability:** which parts satisfy which requirement IDs.
    - **AI** (when the product calls a model): see below.
    - **Screens** (when the product has a UI): see below.
@@ -87,6 +90,14 @@ When the product calls a model, `architecture.md` also covers:
   Ignite did not set them, add them to the PRD and mark ignite `needs review` in `STATE.md`.
 - **Metering:** every call recorded with tokens and cost, a budget per tenant or per day,
   and what happens when it is reached.
+- **Agent cards:** one card per agent the product runs, in `docs/orbit/agents/<agent>.md`
+  from `templates/agent-card.md`: its job, owner, model, tools and their limits, what it
+  must never do (each line with a check in code or an eval case), its budget and its evals.
+  Builders and reviewers check the agent against its card.
+- **Human in the loop:** a table in `architecture.md` of every point where a person
+  approves, edits or overrides the product's output: who, what they see, what they can
+  do, what happens if nobody answers in time, and how the decision is logged. Anything the
+  model may never decide has a row here, or a check in code that blocks it.
 
 ## Screens
 
@@ -144,7 +155,9 @@ Exit list:
 - [ ] Each failure mode has detection and recovery.
 - [ ] Nothing in the design needs an always-on server unless an ADR justifies it.
 - [ ] The profile's defaults are applied, or an ADR says why not.
-- [ ] If the product calls a model: model choice, guardrails, eval bars and metering are written.
+- [ ] If the product calls a model: model choice, guardrails, eval bars and metering are written,
+  every agent has a card, and the Human in the loop table is filled.
+- [ ] `risks.md` exists; every high-impact risk has an owner and a check.
 - [ ] If the product has a UI: the screen list exists and the owner agreed a mockup of every
   screen, with the date recorded, or declined it in a recorded Skipped rule row.
 - [ ] The cold read's important questions are answered in `prd.md` or `architecture.md`.
