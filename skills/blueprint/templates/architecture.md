@@ -23,7 +23,7 @@ flowchart LR
   end
 ```
 
-| Container | Responsibility | Technology | Scales to zero? |
+| Container | Responsibility | Technology | Runs where (N11); idle cost |
 |---|---|---|---|
 
 ## Key flows
@@ -98,9 +98,9 @@ For the enterprise profile; otherwise one line on any law that applies.
 
 ## Cost
 
-| Part | Expected monthly cost | Free tier used |
-|---|---|---|
-| **Total** | | |
+| Part | Cost kind (monthly, one-time, or none) | Expected cost | Free tier or licence used |
+|---|---|---|---|
+| **Total** | | | |
 
 Spending cap: <amount per month>, alerts at 25/50/80/100%.
 

@@ -37,8 +37,8 @@ The idea in any form: a sentence, a voice note transcript, a list, an existing d
    - **Risks:** what could make this fail or not worth it.
    - **How it is built:** the code host (GitHub, GitLab), the branches (one `main`, or a
      work branch such as `dev` that releases to `main`), who builds (Claude's subagents, or
-     an outside agent such as Cursor or Kiro), and the profile: **startup** (scale to zero,
-     free tier) or **enterprise** (a secret store, compliance, audit). These fill the
+     an outside agent such as Cursor or Kiro), and the profile: **startup** (lean: the
+     cheapest fit for where it runs, N11) or **enterprise** (a secret store, compliance, audit). These fill the
      **Settings** in `STATE.md`; every later stage reads them. The test commands and the
      suite's time are unknown before there is code: leave them for Assemble's first task.
    - **Data readiness:** for every source the product reads (documents, databases, user
