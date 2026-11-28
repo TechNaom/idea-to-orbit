@@ -62,6 +62,11 @@ Each card has:
   tasks built by different agents fit together.
 - **Done check:** the command that proves the task is done, and what it prints.
 - **Watch out:** the edge cases and failure paths from `architecture.md` that apply here.
+  When the task hands its code a credential (a key, a token, a presigned URL), list every place
+  a library may echo it: exception text (HTTP clients put the URL in their errors), library
+  logs at INFO, tracebacks, output files. The card then asks for a leak test through the
+  program's entry point that puts the credential in a failing step and asserts it appears in
+  none of those places.
 - **Tests that read these files:** every existing test that imports, loads or asserts on a
   file the card changes, found by searching the whole repository. Changing a config file
   breaks tests in folders nobody expected.
