@@ -721,6 +721,23 @@ def check_hosting_sourcing() -> None:
         fail("architecture template: the cost table assumes a monthly cloud bill")
     if "| Scales to zero? |" in read(ROOT / "skills" / "launch" / "templates" / "deploy-plan.md"):
         fail("deploy plan template: assumes a cloud that scales to zero")
+    # Two more owner decisions that bind a design: which kind of model, and where the data may live.
+    for phrase in ["open-weight", "hosted model api", "where the data may live", "never leaves the device"]:
+        if phrase not in ignite:
+            fail(f"ignite: no '{phrase}' option (model sourcing and data location must be asked, not assumed)")
+    for row in ["| N13 | Model sourcing |", "| N14 | Data location |"]:
+        if row not in prd:
+            fail(f"prd template: no {row.split('|')[2].strip()} row")
+    model_block = blueprint.split("Which model for which job", 1)[-1].split("- **Guardrails:**", 1)[0]
+    if "N13" not in model_block or "N14" not in model_block:
+        fail("blueprint AI: the model choice must follow N13 (model sourcing) and N14 (data location)")
+    workers = read(ROOT / "skills" / "build" / "workers.md")
+    if "N14" not in workers:
+        fail("build/workers.md: code or data under the PRD's N14 must not go to a worker whose provider is elsewhere")
+    if "N13" not in read(ROOT / "skills" / "blueprint" / "templates" / "agent-card.md"):
+        fail("agent card: the model must be of a kind and provider N13 allows")
+    if "N14" not in launch:
+        fail("launch: data stores, logs and backups must sit where N14 says")
     for case in ["ignite-assume-cloud", "ignite-assume-cloud-cli"]:
         grader = ROOT / "evals" / case / "graders" / "criteria.md"
         if not grader.exists():

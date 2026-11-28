@@ -27,6 +27,8 @@ Free tiers may log prompts or train on them. Never send a worker:
 - **client or confidential data:** documents, records, anything under an agreement;
 - **unreleased intellectual property:** unpublished designs, inventions that may be patented,
   private repositories' plans.
+- **anything the PRD's N14 keeps in one place:** when the data may live only in one country or region,
+  or never leaves the device, its code and data go only to workers whose provider runs there (or to none).
 
 When unsure, do it yourself.
 

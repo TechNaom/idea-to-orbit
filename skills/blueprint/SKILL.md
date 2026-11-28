@@ -89,7 +89,9 @@ When the product calls a model, `architecture.md` also covers:
 
 - **Which model for which job,** with at least two options weighed in an ADR: quality on
   this task, cost per call and per month at the expected load, latency, and where the data
-  goes.
+  goes. Only options of the kinds the PRD's N13 allows (hosted APIs from allowed providers,
+  or open-weight models), and only where N14 lets the data go; an open-weight model needs
+  hardware where N11 says it runs, with its cost in the ADR.
 - **Guardrails:** what the model may never decide (money, ratings, approvals, anything with
   legal weight), how its output is checked in code (numbers against the source, citations
   that resolve, banned judgements), and what the user sees when a check fails.

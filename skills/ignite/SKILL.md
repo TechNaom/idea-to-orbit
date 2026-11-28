@@ -31,9 +31,12 @@ The idea in any form: a sentence, a voice note transcript, a list, an existing d
      on-premises, the user's own machine (a desktop app, a CLI, a plugin), a device or the
      edge (mobile, IoT, offline), hybrid, or air-gapped. Ask open source or paid: open source
      only, open source preferred, paid where it saves time, or paid preferred, with the budget.
-     These two decide most of the design, so they go in the PRD as N11 and N12; if the owner
-     does not know yet, they are open questions and the blueprint compares the options
-     instead of picking one.
+     If the product calls a model, ask which kind: a hosted model API (which providers are
+     allowed), open-weight models run where it runs (N11), or either. Ask
+     where the data may live: any region, one country or region (name it), or it never leaves the device.
+     These decide most of the design, so they go in the PRD as N11 (where it runs), N12
+     (sourcing), N13 (model sourcing) and N14 (data location); if the owner does not know yet,
+     they are open questions and the blueprint compares the options instead of picking one.
    - **Risks:** what could make this fail or not worth it.
    - **How it is built:** the code host (GitHub, GitLab), the branches (one `main`, or a
      work branch such as `dev` that releases to `main`), who builds (Claude's subagents, or

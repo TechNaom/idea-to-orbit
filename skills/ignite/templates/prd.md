@@ -30,6 +30,8 @@ Version <n>, <YYYY-MM-DD>. Brief: [brief.md](brief.md)
 | N10 | Evals | <the product's eval bars if it calls a model; and for the builders: first-pass task checks, fixes in review and tokens per task> | |
 | N11 | Where it runs | <the owner's answer: a cloud (which), self-hosted or on-premises, the user's own machine, a device or the edge, hybrid, or air-gapped; never a default> | <every part of the design can run there> |
 | N12 | Sourcing | <the owner's answer: open source only, open source preferred, paid where it saves time, or paid preferred; and the budget> | <no part breaks the policy> |
+| N13 | Model sourcing | <if it calls a model: hosted model APIs (allowed providers), open-weight models run where N11 says, or either; "not needed" if it calls none> | <every model in the design is of an allowed kind and provider> |
+| N14 | Data location | <where the data may live: any region, one country or region (name it), or never leaves the device> | <no part stores or sends data outside it> |
 
 Every area above gets a requirement, or "not needed" with a reason (a product with no model
 call needs no token guard; say so).
