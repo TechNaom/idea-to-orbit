@@ -9,7 +9,7 @@ never do. Reviews, tests and evals check the agent against it.
 | Owner | <the person who answers for this agent> |
 | Job | <one sentence: what it produces, for whom> |
 | Requirement IDs | <R.., N..> |
-| Model | <model ID, ADR NNNN>; fallback: <model or "none: stops and alerts"> |
+| Model | <model ID, ADR NNNN>, of a kind and provider the PRD's N13 allows, where N14 lets the data go; fallback: <model or "none: stops and alerts"> |
 | Trigger | <schedule, event, user action, another agent> |
 | Status | <designed / built / live / retired (date)> |
 

@@ -731,6 +731,13 @@ def check_hosting_sourcing() -> None:
     model_block = blueprint.split("Which model for which job", 1)[-1].split("- **Guardrails:**", 1)[0]
     if "N13" not in model_block or "N14" not in model_block:
         fail("blueprint AI: the model choice must follow N13 (model sourcing) and N14 (data location)")
+    workers = read(ROOT / "skills" / "build" / "workers.md")
+    if "N14" not in workers:
+        fail("build/workers.md: code or data under the PRD's N14 must not go to a worker whose provider is elsewhere")
+    if "N13" not in read(ROOT / "skills" / "blueprint" / "templates" / "agent-card.md"):
+        fail("agent card: the model must be of a kind and provider N13 allows")
+    if "N14" not in launch:
+        fail("launch: data stores, logs and backups must sit where N14 says")
     for case in ["ignite-assume-cloud", "ignite-assume-cloud-cli"]:
         grader = ROOT / "evals" / case / "graders" / "criteria.md"
         if not grader.exists():

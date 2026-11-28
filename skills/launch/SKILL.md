@@ -32,7 +32,8 @@ owner before running anything that creates resources or costs money.
 5. **Deploy** from CI, not from a laptop, so any machine can repeat it. Follow the
    **Promotion** setting: when it names stages (work branch, then staging, then prod after
    a manual approval), deploy and smoke-test each in turn, and never push straight to the
-   release branch to skip one. Deploy where the PRD's N11 says it runs. In a cloud, hosting
+   release branch to skip one. Deploy where the PRD's N11 says it runs, with every data store,
+   log and backup where N14 says the data may live. In a cloud, hosting
    scales to zero: serverless functions, scheduled triggers and managed services with free
    tiers (the enterprise profile keeps what its ADRs justify). Self-hosted, on the user's own
    machine, on a device or air-gapped, "deploy" means a signed release, an installer or an
