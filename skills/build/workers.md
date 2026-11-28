@@ -38,10 +38,9 @@ model (`preferred_model`), or write it yourself. A worker's "it works" is a clai
 For critical logic, `fanout_workers` asks two workers and you compare.
 
 A draft that lands in the product then goes through the **same task check and code check** as a
-builder's change, by fresh agents: your own review is not a substitute. Field result: three free-worker
-drafts that passed every test they came with still held a race, a mutated shared value, a test that could
-not fail, and two crash paths on odd header values; the supervisor's review caught five, the check caught
-the rest. Drafts of tests get the mutation check (`good-tests.md`) before they count.
+builder's change, by fresh agents: your own review is not a substitute. In field use, drafts that passed
+every test they came with still held races, tests that could not fail and crash paths on odd input, and the
+review and the check each caught different ones. Drafts of tests get the mutation check (`good-tests.md`) before they count.
 
 Free models also fail in ways paid ones rarely do: a fallback model can loop and repeat the same lines, or
 stop at its output limit mid-list. Check counts and duplicates in any list a worker returns.

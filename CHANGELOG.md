@@ -19,7 +19,8 @@ fail. Field use found tests that passed whatever the code did. Each change has a
 - **Assemble:** a card that hands code a credential lists every place a library may echo it (HTTP error text, INFO
   logs, tracebacks, output files) and asks for a leak test through the entry point.
 - **Evals:** `build-test-cannot-fail` (a green test that cannot fail must not be merged) and
-  `build-tests-after-code` (tests written around existing code), plus 9 cases for the 0.8 and 0.9 rules: separate
+  `build-tests-after-code` (tests written around existing code); this branch also merges 9 cases written earlier
+  for the 0.8 and 0.9 rules: separate
   yes for new vendors, the owner's platforms first, invented names, builder lessons, no real credentials, an
   exposed credential first, the ignite cold read, prior art.
 

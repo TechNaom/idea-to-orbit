@@ -679,11 +679,14 @@ def check_test_craft() -> None:
         fail("blueprint: check how each platform delivers secrets to automated runs before designing around it")
     if "short-lived" not in blueprint:
         fail("blueprint: prefer short-lived, single-object credentials on outside compute")
-    if "echo" not in read(ROOT / "skills" / "assemble" / "SKILL.md").lower():
+    assemble = read(ROOT / "skills" / "assemble" / "SKILL.md").lower()
+    if "echo" not in assemble or "leak test" not in assemble:
         fail("assemble: a card that hands code a credential lists where a library may echo it, with a leak test")
     for case in ["build-test-cannot-fail", "build-tests-after-code"]:
         if not (ROOT / "evals" / case / "prompt.md").exists():
             fail(f"evals: no {case} case")
+        elif "mutation" not in read(ROOT / "evals" / case / "graders" / "criteria.md").lower():
+            fail(f"evals/{case}: the grader does not ask for a mutation check")
 
 
 def main() -> int:

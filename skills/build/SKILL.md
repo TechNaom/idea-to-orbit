@@ -94,8 +94,9 @@ model is built by one, so the build has its own guards (N7 to N10 in the PRD):
    - **Mutation check:** break the lines that matter most (the guard, the limit, the
      redaction, the error path) one at a time, and watch a test go red for each; then put
      the code back. A mutant nothing catches is a missing test: write it first. How to write
-     tests that can fail, and the mutation check in full: `good-tests.md`.
-   - **Commit** each green step with a clear message. An outside builder does not commit:
+     tests that can fail, and the mutation check in full: `good-tests.md`. If the task has
+     no logic to break (a config value, a prompt's wording), say so in the report.
+   - **Commit** each green step with a clear message (the last one after the mutation check). An outside builder does not commit:
      it leaves its changes in the worktree, and you commit them (see
      `external-builders.md`).
    - **Report** using the report form in the brief: status, what was built, test output, and
@@ -170,7 +171,7 @@ diff from the start, as if someone else wrote it, and write the findings down be
 | Thought | What to do instead |
 |---|---|
 | "It's a one-line change, it doesn't need a test." | One-line changes break production too. Write the test. |
-| "I'll write the tests after, it's faster." | Tests written after code pass by design and prove nothing. Delete the code, write the test. |
+| "I'll write the tests after, it's faster." | Tests written after code pass by design and prove nothing. Delete the code, write the test. If the owner insists on keeping it, write the tests from the card (not from the code), run the mutation check, and record the skip. |
 | "I already know it works, I tested it by hand." | A manual check is gone the moment you close the terminal. Turn it into a test. |
 | "The tests came with the draft, so it is tested." | Tests from the same writer share its blind spots. Read them with `good-tests.md` and run a mutant. |
 | "The test passed the first time I ran it." | Then it never failed. Make sure it can fail: break the code on purpose, watch it go red. |

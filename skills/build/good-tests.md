@@ -21,7 +21,7 @@ Read every assertion and ask what value would make it false. If no realistic val
 | `assertTrue(api.requests)` | Any request passes | Assert the count and the content of the request |
 | `assert token not in str(err)` when the error never contained the token | Nothing put it there to remove | Make the input carry the token (the server echoes it), then assert it is replaced |
 | A fake that ignores its input | The code under test can send anything | The fake records what it got; the test asserts on it |
-| A guard that only runs when a setting is off, tested with the setting on | The code path never runs | Turn the setting off in that test (for example patch `sleep` instead of skipping it) |
+| A retry test that switches the waiting off, so the code that computes the wait never runs | A wait of -5 seconds or "not a number" goes unnoticed | Keep the retry code running and fake only the clock (replace the sleep function with one that records the wait), then assert the waits |
 
 ## Mock only at the edge of the product
 
@@ -55,5 +55,4 @@ with the table above, and run the mutation check yourself.
 | "All the tests pass, so the tests are fine." | Passing proves nothing about the tests. Run a mutant. |
 | "This assertion is just a sanity check." | Then it should be able to fail. Make it assert a value. |
 | "The fake makes the test simpler." | A fake inside the product hides the product. Fake only at the edge. |
-| "The test takes a setting off to run fast." | Check that the guarded path still runs somewhere with the setting on. |
 | "The draft came with tests, so it is tested." | The tests came from the same writer. Read them, then mutate the code. |
