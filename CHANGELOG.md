@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+**Lessons from building a real framework (Explainer Studio T4-T9).** Each miss became a rule where it would have
+stopped it. Build: commit only on the test command's own exit code (a piped `tail` committed a red run twice).
+Verify: a skipped test is not a pass; backend tests must show in a CI log that they ran. Good tests: random inputs
+must hold for every value (a wrong-password test failed 1 run in 256); pin whole tables, not subsets; round-trip
+parsers refuse what the writer would not write; one contract suite for every backend, edges included. Code check:
+connections shared by threads, recovery after a dropped connection, and driver errors that echo credentials (an
+independent review found lost updates and a dead connection that CI could not). Offline check: 10 failures before, 0
+after.
+
 **Lessons from a real build (a 3D website, 2026-11-29).** Five gaps that cost time, each turned into a rule where it
 would have stopped the mistake. Verify: a build's artifact must exist and be fresh, build output is never hidden, and a
 CI report is opened, not trusted from a green tick (an upload that ignores missing files hid an empty report). Assemble:

@@ -42,6 +42,34 @@ Before a task is done, break the code on purpose and watch a test go red:
 Two or three mutants per task are enough; pick the ones a reviewer would worry about. It takes minutes, and it
 is the only proof that the green run means something.
 
+## Random inputs must hold for every value
+
+A test that feeds random data (`os.urandom`, a random seed, the clock) must hold for every value it can draw, not
+for most of them. A check that is right 255 times in 256 fails CI by chance and teaches everyone to rerun red builds.
+Example: decrypting with the wrong password usually raises, but about 1 in 256 random ciphertexts ends in valid
+padding and decrypts to other bytes. The rule to test is "a wrong password never returns the plaintext", which holds
+every time; "a wrong password raises" does not.
+
+## Pin the whole table
+
+When the code holds a table (allowed status moves, a phase map, prices, a routing table), test the whole table
+against an exact copy in the test, not a list of rows that must be present. A subset check passes when a row is
+deleted or an extra row sneaks in; an exact copy fails on both, and the diff shows which.
+
+## Round trips refuse what the writer would not write
+
+A parser paired with a writer (`parse_id` and `make_id`) accepts only what the writer produces: parse, write again,
+and compare. `int(" 1")`, `int("+1")` and `int("1_0")` all parse in Python, so a parser that only splits and converts
+accepts inputs nobody wrote.
+
+## One contract, every backend
+
+When an interface has several implementations (SQLite and Postgres, a cloud bucket and a local folder, a real API and
+a fake), one contract suite runs against all of them, parametrised, so they cannot drift apart. Check that they agree
+on the edges too: two keys that one backend treats as the same object (`a//b` and `a/b`) must be refused, or mean the
+same thing, in both. A backend that cannot run locally still runs in CI, and the CI log must show it ran (see the
+verify skill).
+
 ## Tests from someone else
 
 Tests written by a builder agent, an outside tool or a free model are drafts like any other code. They come with

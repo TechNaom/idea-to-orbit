@@ -828,6 +828,25 @@ def check_quality_drift() -> None:
             fail(f"keep-running: no '{phrase}' (quality drift watch)")
 
 
+def check_explainer_build_lessons() -> None:
+    """Lessons from the Explainer Studio framework build (T4-T9, 2026-11-29), each where it would have stopped the miss."""
+    tests = read(ROOT / "skills" / "build" / "good-tests.md")
+    for phrase in ["## Random inputs", "every value", "## Pin the whole table", "## Round trips",
+                   "## One contract, every backend"]:
+        if phrase not in tests:
+            fail(f"build/good-tests.md: no '{phrase}'")
+    build = read(ROOT / "skills" / "build" / "SKILL.md")
+    if "exit code" not in build.split("**Commit** each green step", 1)[-1][:600]:
+        fail("build: a commit must follow the test command's own exit code, not a piped tail")
+    verify = read(ROOT / "skills" / "verify" / "SKILL.md")
+    if "A skipped test is not a pass" not in verify:
+        fail("verify: no rule that a skipped test is not a pass")
+    code = read(ROOT / "skills" / "review" / "code-check.md")
+    for phrase in ["shared by threads", "dropped connection", "driver and library errors"]:
+        if phrase not in code:
+            fail(f"review/code-check.md: no '{phrase}'")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -846,6 +865,7 @@ def main() -> int:
     check_agent_operations()
     check_value_and_autonomy()
     check_quality_drift()
+    check_explainer_build_lessons()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()
