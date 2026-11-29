@@ -70,3 +70,5 @@ claim.
 | "I can't run that check here." | Say exactly that, and what is unproven. Never fill the gap with a guess. |
 | "I ran the tests in the folders this change touches." | Search the whole repository for tests that read the changed files. A config change breaks tests in folders nobody expected. |
 | "CI will run the rest." | Then the claim waits for CI. Say "pushed, CI running", not "passing". |
+| "The build exited 0." | Check its artifact exists and is fresh (delete it before the build, or compare times), and never send build output to `/dev/null`. A build that fails quietly leaves the old artifact, and every later check passes on it. |
+| "CI is green, so the report is there." | Open the artifact or output the done check names. An upload told to ignore missing files turns an empty report green: make it fail when no files are found. |
