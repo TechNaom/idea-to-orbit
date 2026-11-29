@@ -91,7 +91,11 @@ When the product calls a model, `architecture.md` also covers:
   this task, cost per call and per month at the expected load, latency, and where the data
   goes. Only options of the kinds the PRD's N13 allows (hosted APIs from allowed providers,
   or open-weight models), and only where N14 lets the data go; an open-weight model needs
-  hardware where N11 says it runs, with its cost in the ADR.
+  hardware where N11 says it runs, with its cost in the ADR. Judge each option by its
+  reliability on the product's own tasks over repeated runs (the share completed correctly,
+  and what its worst 5% of runs would cost, from the PRD's N15), never by a leaderboard.
+  A model below the reliability floor that N15 implies is out whatever its price, and more
+  human review does not rescue it; price is compared last, among the models above the floor.
 - **Guardrails:** what the model may never decide (money, ratings, approvals, anything with
   legal weight), how its output is checked in code (numbers against the source, citations
   that resolve, banned judgements), and what the user sees when a check fails.
@@ -153,6 +157,7 @@ tests and a review.
 | "It won't fail, it's a managed service." | Every outside call fails sometimes. Write its detection and recovery. |
 | "A diagram is enough, no need for interfaces." | Builders need the contracts: inputs, outputs, errors, limits. |
 | "The model will handle it, it's smart." | Write what the model may never decide, the check in code on its output, and the eval bar. |
+| "Pick the cheapest model that works." | Pick the one with the most value net of its errors on our own runs, above the reliability floor. A cheap model that fails one run in ten can cost more than it saves. |
 | "The agent must never refund over the limit; the prompt says so, that is enough." | A rule whose breach costs money, data or a sent message is enforced in code, with a test that fails without it. The prompt is a second line, not the first. |
 | "We'll design the screens while building." | List every screen and role now, and agree a mockup. Browser tests and the owner's checklist come from that list. |
 | "The owner can picture it from the description." | Show the mockup. People agree to descriptions and reject the screens. |
