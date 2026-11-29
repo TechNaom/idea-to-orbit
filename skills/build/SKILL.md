@@ -160,7 +160,7 @@ prompts them, so do not start the next step until they are done.
 3. Write or refresh the task cards for the next milestone using what this one taught, and
    run a cold read on them (the review skill's `cold-read.md`).
 4. Run the learn skill on this milestone's journal rows.
-5. Give the owner a short status: where the product stands (stage, gates, lanes in flight),
+5. Give a short status to the owner: where the product stands (stage, gates, lanes in flight),
    what this milestone delivered, what the checks found, and what is next.
 
 ## When something goes wrong
