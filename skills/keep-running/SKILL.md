@@ -28,7 +28,8 @@ Write `docs/orbit/runbook.md` from `templates/runbook.md` and build these as tas
    cap on attempts and on spend. It must never do the same job twice (check before acting),
    and it stops and alerts the owner when the cap is reached.
 4. **Cost report** on a schedule: spend so far this month against the cap, and anything
-   unusual.
+   unusual. Put value next to spend: the runs completed correctly (accepted the first time),
+   the cost per correctly completed run, and the worst 5% of runs this month (N15).
 5. **Last known good.** After every healthy release, tag it, so a rollback always has a
    target.
 

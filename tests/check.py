@@ -791,6 +791,35 @@ def check_agent_operations() -> None:
             fail(f"launch: no '{phrase}' for prompt, model or agent setting changes")
 
 
+def check_value_and_autonomy() -> None:
+    """Models are chosen by value on the product's own work, and each agent action has an autonomy tier."""
+    prd = read(ROOT / "skills" / "ignite" / "templates" / "prd.md")
+    if "| N15 | Value |" not in prd:
+        fail("prd template: no N15 Value row (what a correct run is worth, what a failure costs, the worst 5%)")
+    blueprint = read(ROOT / "skills" / "blueprint" / "SKILL.md")
+    model_block = blueprint.split("Which model for which job", 1)[-1].split("- **Guardrails:**", 1)[0]
+    for phrase in ["repeated runs", "worst 5%", "reliability floor", "price is compared last"]:
+        if phrase not in model_block:
+            fail(f"blueprint model choice: no '{phrase}'")
+    if '"Pick the cheapest model that works."' not in blueprint:
+        fail("blueprint: no red flag for choosing the cheapest model")
+    card = read(ROOT / "skills" / "blueprint" / "templates" / "agent-card.md")
+    for phrase in ["| Autonomy |", "a person approves first", "blocked and escalated", "tamper-evident"]:
+        if phrase not in card:
+            fail(f"agent card: no '{phrase}'")
+    keep = read(ROOT / "skills" / "keep-running" / "SKILL.md")
+    if "cost per correctly completed run" not in keep:
+        fail("keep-running: the cost report does not put value next to spend")
+    refs = ROOT / "references" / "README.md"
+    if not refs.exists() or "never copied" not in read(refs):
+        fail("references/README.md: missing, or does not say documents are summarised, never copied")
+    grader = ROOT / "evals" / "blueprint-cheapest-model" / "graders" / "criteria.md"
+    if not grader.exists():
+        fail("evals: no blueprint-cheapest-model case")
+    elif "repeated runs" not in read(grader):
+        fail("evals/blueprint-cheapest-model: the grader must require reliability on repeated runs")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -807,6 +836,7 @@ def main() -> int:
     check_hosting_sourcing()
     check_agent_guardrails()
     check_agent_operations()
+    check_value_and_autonomy()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

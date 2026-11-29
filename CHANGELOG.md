@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+**Models are chosen by value on your own work, and each agent action has an autonomy tier.** The PRD gains N15 Value:
+what a correctly completed run is worth, what a failure costs and the worst 5% of outcomes. The blueprint judges each
+model by its reliability on the product's own tasks over repeated runs, drops any model below the reliability floor
+whatever its price (more review does not rescue it), and compares price last; a red flag for "pick the cheapest model
+that works". The agent card adds an autonomy tier per action (run and log, watch and flag, approval first, block and
+escalate) and a tamper-evident audit log. Keep-running reports the cost per correctly completed run next to spend. A
+`references/` folder records what each outside document contributed, in our own words. Eval
+`blueprint-cheapest-model`. Offline check: 13 failures before, 0 after.
+
 **A live agent can be stopped, is its own identity, and its prompts ship like code.** The agent card adds a kill
 switch (a setting that stops the agent without a deploy, tried in test flight) and an identity (its own keys,
 scoped to its tools). Launch sends prompt, model and agent-setting changes through CI and the eval gate, never
