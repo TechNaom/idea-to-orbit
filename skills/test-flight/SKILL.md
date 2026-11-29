@@ -39,7 +39,13 @@ needs evidence: a command and its output, a link to a CI run, or a screenshot.
    secrets in logs, and a passive security scan of the deployed staging site.
 6. **AI** (when the product calls a model): the eval suite runs on the release commit
    against the live model and meets every bar in the PRD; guardrail checks are tested; AI
-   spend is metered and inside its budget at the expected load.
+   spend is metered and inside its budget at the expected load. For every agent, test it
+   against the OWASP Top 10 for LLM applications that apply: prompt injection (direct, and
+   through documents, pages or tool results it reads), excessive agency (a tool or kind it
+   should not have, an identity it can choose), sensitive information disclosure, improper
+   output handling (its output reaching a query, a shell or a page unchecked) and
+   unbounded consumption (loops, retries, spend). Each rule the agent card enforces in code is tried
+   and must hold; one that fails is a no-go.
 7. **Screens** (when the product has a UI): the browser tests cover every screen in the
    screen list for every role, plus accessibility and phone width. Give the owner a
    screen-by-screen checklist from the same list (each screen, each role, what to do, what

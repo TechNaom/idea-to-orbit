@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+**Agents' rules sorted by what is lost, and the costly ones enforced in code.** For agents shipped inside a
+product, the agent card now records a risk class (workspace or embedded) and a runtime chosen after the card;
+types each tool (reads, shows, writes, proposes, asks); takes who is acting from the session, never a tool input;
+builds confirm cards from the stored proposal, run at most once and expiring; tests that the card matches the
+tools the code registers; and sorts every rule into enforced in code, asked in the instructions or left to the
+agent, by what someone loses if the model ignores it. The blueprint and the code check apply the same sort; test
+flight tries each agent against the OWASP Top 10 for LLM applications. A red flag for "the prompt says so, that is
+enough", and an eval case (`blueprint-agent-rule-in-prompt`). Offline check: 23 failures before, 0 after.
+
 **Which kind of model, and where the data may live, are asked too.** When a product calls a model, Ignite asks
 whether it may use hosted model APIs (and which providers), open-weight models run where N11 says, or either; and
 where the data may live (any region, one named country or region, or never leaves the device). They go in the PRD as

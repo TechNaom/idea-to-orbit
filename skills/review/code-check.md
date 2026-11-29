@@ -38,7 +38,11 @@ and put it first in your report, so the supervisor tells the owner at once to re
    anything that grows with users or data and could pass the budget.
 6. **Running twice:** if this runs twice, or two copies run at once, does anything happen
    twice that should happen once?
-7. **Clarity:** names, dead code, duplication, comments that no longer match the code.
+7. **Agents** (when the change adds or changes a model's tools or rules): is every rule the
+   agent card marks as enforced in code really enforced in code, with a test that
+   fails without it? Does who is acting come from the session, never from a tool input? Does a confirmed
+   proposal run at most once, from the stored record, never from the model's text?
+8. **Clarity:** names, dead code, duplication, comments that no longer match the code.
 
 ## Report
 

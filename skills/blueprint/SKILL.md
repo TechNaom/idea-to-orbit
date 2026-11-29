@@ -103,7 +103,14 @@ When the product calls a model, `architecture.md` also covers:
 - **Agent cards:** one card per agent the product runs, in `docs/orbit/agents/<agent>.md`
   from `templates/agent-card.md`: its job, owner, model, tools and their limits, what it
   must never do (each line with a check in code or an eval case), its budget and its evals.
-  Builders and reviewers check the agent against its card.
+  Builders and reviewers check the agent against its card. Sort each agent's rules by
+  what someone loses if the model ignores it: money, another person's data, anything sent
+  or deleted, or unbounded spend is enforced in code with its own test; a nuisance goes in
+  the instructions with an eval case; the rest is left to the agent. Who is acting always
+  comes from the session, never a tool input, and a change that matters is proposed and
+  runs only when a person confirms it. Choose the runtime after the card (one model call,
+  the product's own tool loop, or a hosted agent runtime), comparing cost per run in the
+  model ADR: an agent framework can cost ten times a single call for the same job.
 - **Human in the loop:** a table in `architecture.md` of every point where a person
   approves, edits or overrides the product's output: who, what they see, what they can
   do, what happens if nobody answers in time, and how the decision is logged. Anything the
@@ -146,6 +153,7 @@ tests and a review.
 | "It won't fail, it's a managed service." | Every outside call fails sometimes. Write its detection and recovery. |
 | "A diagram is enough, no need for interfaces." | Builders need the contracts: inputs, outputs, errors, limits. |
 | "The model will handle it, it's smart." | Write what the model may never decide, the check in code on its output, and the eval bar. |
+| "The agent must never refund over the limit; the prompt says so, that is enough." | A rule whose breach costs money, data or a sent message is enforced in code, with a test that fails without it. The prompt is a second line, not the first. |
 | "We'll design the screens while building." | List every screen and role now, and agree a mockup. Browser tests and the owner's checklist come from that list. |
 | "The owner can picture it from the description." | Show the mockup. People agree to descriptions and reject the screens. |
 | "The design is clear, a cold read is overkill." | You wrote it; you read what you meant. A fresh agent finds the guesses in minutes. |
