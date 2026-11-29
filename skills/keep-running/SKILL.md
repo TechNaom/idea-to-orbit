@@ -20,6 +20,10 @@ Write `docs/orbit/runbook.md` from `templates/runbook.md` and build these as tas
 1. **Health check on its own clock.** A scheduled check, on a different trigger from the
    product itself, that asks "did it do its job?", not only "is it up?". A job that never
    started cannot report itself, so the watcher must not share its trigger.
+   Fallbacks are counted: each fallback the product takes (a second provider, a cheaper
+   path, a default) is logged with its reason, and the health check reports how often each
+   one ran. A fallback that served every run for a day is an alert, because
+   the main path may never have worked: the answers kept coming, so nobody noticed.
 2. **Alerts** go to the owner as issues on the **Code host** (or the owner's chosen
    channel), one per problem per day, never a flood. Each alert says what failed, since
    when, and the first thing to check.

@@ -70,6 +70,43 @@ on the edges too: two keys that one backend treats as the same object (`a//b` an
 same thing, in both. A backend that cannot run locally still runs in CI, and the CI log must show it ran (see the
 verify skill).
 
+## A fake is as strict as the edge it replaces
+
+A fake that accepts what the real service refuses turns a crash in production into a green test. The usual cases:
+a database client that refuses some value types (floats where it wants exact decimals, a date where it wants
+text), a search service with a limit on how deep a filter may nest, a streaming call the emulator does not offer,
+an audit or log writer replaced by a stub in every route test, so no test ever writes a real record.
+
+- Run every write through the edge's own serializer or validator in at least one test (the client library's
+  own type serializer, the provider's template or schema validator, an emulator), not only through the fake.
+- A shared dependency stubbed in every test (an audit writer, a logger that stores records, a metrics client)
+  gets one test of its own that writes a real record of each shape the product sends.
+- A new filter, query or setting is checked with one real call before it is pushed: a fake proves the filter was
+  sent, not that it matches anything.
+- **Test what ships:** the package each function or service is deployed from must hold every dependency the
+  shared code imports. Tests run in the development environment, where everything is installed; a test that
+  reads each deploy bundle's dependency list catches the one that is missing before the deploy does.
+
+## Data shaped like the real thing
+
+Code written against tidy made-up data breaks on the first real record. Before a feature is done, test it with
+data shaped like the real thing:
+
+- **more records than one page** of the list, so a screen or a job that reads only the first page shows it;
+- a second entity of a different kind (another calendar or year end, another document type, another currency
+  or format, a bank next to a software company), so a rule written for one shape is tried on the other;
+- real source documents for anything that parses (a real filing, a real export), not hand-written samples:
+  real ones carry formats nobody thinks to write, such as `(1)%` for minus one percent;
+- the empty case and the biggest case, and a page that says why it is empty instead of showing blank sections.
+
+## Each test owns its data
+
+A test that changes shared data (publishes a record, answers a question, deletes a row) must create the data it
+changes, or work on its own copy. When tests in several files share one record, each one passes only after the
+others ran first, and a slow machine, a new test or a different order turns the suite red for no code change.
+Each test **passes when run alone**: before a test is done, run it by itself (`pytest path::test_name`), and run
+the suite once in a shuffled order (`pytest -p random_order` or the runner's equivalent).
+
 ## Tests from someone else
 
 Tests written by a builder agent, an outside tool or a free model are drafts like any other code. They come with
@@ -84,3 +121,6 @@ with the table above, and run the mutation check yourself.
 | "This assertion is just a sanity check." | Then it should be able to fail. Make it assert a value. |
 | "The fake makes the test simpler." | A fake inside the product hides the product. Fake only at the edge. |
 | "The draft came with tests, so it is tested." | The tests came from the same writer. Read them, then mutate the code. |
+| "The fake accepts it, so the service will." | Run the write through the service's own serializer or validator, or make one real call. |
+| "It works on the sample data." | Try more than one page, a second kind of entity and a real document. |
+| "It passes in the full run." | Run it alone. A test that needs another test first is broken. |

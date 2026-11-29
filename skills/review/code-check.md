@@ -28,6 +28,10 @@ and put it first in your report, so the supervisor tells the owner at once to re
    duplicate, missing and malformed ones? Off-by-one, time zones, encodings, rounding.
 2. **Failure:** what happens when each outside call fails, times out or returns something
    unexpected? Does it match the failure path in the design? Is any error swallowed?
+   Look hard at a fallback that logs and carries on (search without the reranker, a default
+   scope when a name is unclear, an empty reply turned into a blank section): it can hide a
+   feature that never worked. Is there a test that the main path ran, not only that an answer
+   came back, and is each use of the fallback logged with its reason so it can be counted?
 3. **Tests:** would each test fail if the code it covers were broken? For each guard, limit,
    redaction and error path, ask: would any test fail if this line were deleted? Are there
    assertions that cannot fail (see the build skill's `good-tests.md`), or assertions on mocks

@@ -34,6 +34,7 @@ report and "it should work" are not evidence.
 | Task done | The card's done check, run now | All the steps were followed |
 | Build or CI green | The CI run for this exact commit | Green on the previous commit |
 | Deployed | The live version or commit, read from the running product | The deploy command finished |
+| Checked on the live product | First the version read from the running product is the commit you mean to check, then the check | A check started right after the push, which tests the old version |
 | Delivered | The result seen where the user sees it: the email in the inbox, the post on the page | The send call returned 200 |
 | Requirement met | Its acceptance check from the PRD, run now | The code that should meet it exists |
 | Gate approved | The owner's yes, in this conversation | The owner seemed happy |
@@ -72,6 +73,7 @@ claim.
 | "I'll say it's done and check after." | Check, then say. |
 | "I can't run that check here." | Say exactly that, and what is unproven. Never fill the gap with a guess. |
 | "I ran the tests in the folders this change touches." | Search the whole repository for tests that read the changed files. A config change breaks tests in folders nobody expected. |
+| "I pushed it, let me try it on the live site." | Read the running version first. Until it matches the commit, every result is about the old code, and the next push waits for this deploy to finish. |
 | "CI will run the rest." | Then the claim waits for CI. Say "pushed, CI running", not "passing". |
 | "The build exited 0." | Check its artifact exists and is fresh (delete it before the build, or compare times), and never send build output to `/dev/null`. A build that fails quietly leaves the old artifact, and every later check passes on it. |
 | "CI is green, so the report is there." | Open the artifact or output the done check names. An upload told to ignore missing files turns an empty report green: make it fail when no files are found. |
