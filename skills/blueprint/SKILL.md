@@ -119,6 +119,12 @@ When the product calls a model, `architecture.md` also covers:
   approves, edits or overrides the product's output: who, what they see, what they can
   do, what happens if nobody answers in time, and how the decision is logged. Anything the
   model may never decide has a row here, or a check in code that blocks it.
+  Design quality in before relying on review: a person skimming fluent output tires and
+  misses errors of fact, so the owner's experts first write the standard as a golden set of
+  cases with known answers, run on every change and on a schedule. Then size the review to
+  the record: start by reviewing every output; once a long run passes with nothing rejected,
+  move to a sample plus every flagged item; any rejection goes back to full review; and
+  anything the model may never decide stays reviewed every time.
 
 ## Screens
 

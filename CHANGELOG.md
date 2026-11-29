@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+**Quality designed in, review sized to the record.** A person checking fluent model output tires and misses errors of
+fact, and a permanent "human in the loop" is a control, not a design. The blueprint now asks the owner's experts to
+write the standard first, as a golden set of cases with known answers run on every change and on a schedule; review
+starts full, moves to a sample plus every flagged item once a long clean run earns it, and goes back to full on any
+rejection, while anything the model may never decide stays reviewed every time. Learn turns every correction into an
+eval case, so the learning stays in the product. Ignite asks what is now possible, not only what hours are saved.
+Keep-running runs the golden set weekly. Offline check: 7 failures before, 0 after.
+
 **Lessons from building a real framework (Explainer Studio T4-T9).** Each miss became a rule where it would have
 stopped it. Build: commit only on the test command's own exit code (a piped `tail` committed a red run twice).
 Verify: a skipped test is not a pass; backend tests must show in a CI log that they ran. Good tests: random inputs

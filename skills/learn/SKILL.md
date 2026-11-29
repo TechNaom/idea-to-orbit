@@ -43,6 +43,9 @@ placeholders below, because the journal may live in a public repository.
 4. **Rank** the groups by count times cost. The top three to five are the patterns.
 5. **For each pattern, choose the cheapest thing that would have caught it earliest.** Most
    lessons belong to the product:
+   - Every correction becomes an eval case: a reviewer's rejection reason or fix is added to
+     the product's own golden set, so what people teach stays in the product and its tests,
+     not in a vendor's model;
    - a check in the product's code or CI (a test, a lint rule, a pre-push step): best,
      because it runs every time without anyone remembering;
    - a line on the product's cards in `tasks.md`, or in its own brief or card notes, so every

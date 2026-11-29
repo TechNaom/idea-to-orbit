@@ -34,7 +34,7 @@ Write `docs/orbit/runbook.md` from `templates/runbook.md` and build these as tas
    single run failing, for example when a provider updates it behind the same name. Record
    each run's quality scores, and once a week compare the rolling average of the last 7 days
    with the 4 weeks before. Alert the owner when it falls by more than a set margin (start
-   with 0.3 on a 1-5 scale), or when the eval bar's pass rate drops, and rerun the eval suite
+   with 0.3 on a 1-5 scale), or when the eval bar's pass rate drops, and rerun the eval suite and the golden set (also on its own weekly schedule)
    against the model; name the pinned model version where the provider offers one, so a
    change shows up as a version change instead of a silent one.
 6. **Last known good.** After every healthy release, tag it, so a rollback always has a
