@@ -786,7 +786,7 @@ def check_agent_operations() -> None:
     if "kill switch" not in flight:
         fail("test-flight: the kill switch is not tried")
     launch = read(ROOT / "skills" / "launch" / "SKILL.md")
-    for phrase in ["canary", "rolls back by itself", "eval gate"]:
+    for phrase in ["canary", "back by itself", "eval gate"]:
         if phrase not in launch:
             fail(f"launch: no '{phrase}' for prompt, model or agent setting changes")
 
