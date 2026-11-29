@@ -820,6 +820,14 @@ def check_value_and_autonomy() -> None:
         fail("evals/blueprint-cheapest-model: the grader must require reliability on repeated runs")
 
 
+def check_quality_drift() -> None:
+    """A live product that calls a model watches its quality trend, not only single failures."""
+    keep = read(ROOT / "skills" / "keep-running" / "SKILL.md")
+    for phrase in ["Quality drift", "pinned model version", "rolling", "the eval bar"]:
+        if phrase not in keep:
+            fail(f"keep-running: no '{phrase}' (quality drift watch)")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -837,6 +845,7 @@ def main() -> int:
     check_agent_guardrails()
     check_agent_operations()
     check_value_and_autonomy()
+    check_quality_drift()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()
