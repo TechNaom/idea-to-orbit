@@ -61,3 +61,4 @@ design. This is a finding, not a failure.
 | "The error message is misleading, ignore it." | Read it again, slowly. Then read the one before it. |
 | "It's fixed, the error went away." | Did the test that reproduced it go from red to green? If there was none, there is no proof. |
 | "One more fix and it will work." | After two failed fixes, stop and question the design. |
+| "It failed after my change, so my change broke it." | If the failing test runs none of the changed code, suspect the machine first: a stale build, a busy computer, another session on the same files. Run the same test on the base branch at the same moment, or let a clean CI runner decide. |

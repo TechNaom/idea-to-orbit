@@ -103,6 +103,7 @@ blueprint for that part, or ask the owner.
 | "The cards are clear, a cold read is overkill." | You wrote them; you read what you meant. A fresh agent finds the guesses in minutes. |
 | "The UI task is tested by its unit tests." | A screen needs a browser test for each role, from the screen list. |
 | "I'll write cards for every task now." | Cards for the next milestone only. Later cards are written when that milestone starts, using what was learned. |
+| "This tool works like this; I'll note it in Watch out." | A watch-out about how a tool or platform behaves is checked with one real run, or written as an assumption the builder must check first. A guessed watch-out sends the builder the wrong way. |
 
 ## Gate
 

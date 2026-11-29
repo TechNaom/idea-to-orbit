@@ -62,6 +62,7 @@ product that is already live.
 | "No need for a backup tag, it's the first release." | Tag it. The first rollback target is the one you'll want most. |
 | "Keep a small instance running so it's fast." | In a cloud, scale to zero unless the owner approves an always-on cost in writing. Elsewhere, follow N11 and N12. |
 | "Reuse the other product's keys, it's quicker." | One silo per product: its own keys, data, quotas and alerts. |
+| "Making the repository private is one setting." | A visibility or access change breaks everything that reads it without a token, and changes cost (a private repository's CI spends metered minutes). Search every repository, workflow and script that reads it, give each reader its own least-privilege token, and cut CI to what the budget allows, before the switch. |
 
 ## Gate
 

@@ -13,6 +13,9 @@ Sort the findings first:
 - A finding that **contradicts the task card or the PRD** is yours to rule on before anything
   is fixed: the card and the PRD win over a reviewer's taste, and a real conflict goes to the
   owner. Write the ruling down.
+- A finding whose fix would break an **existing rule or test of the product** (for example, a check
+  that forbids `continue-on-error`) is ruled on the same way: the existing rule wins unless the owner
+  changes it. Write the ruling down, with the rule it protects.
 - Every **must fix**, every **should fix** you are not explaining away with evidence, and every
   task-check gap enters the loop. A should fix you explain away gets a Decision row in
   `JOURNAL.md` with the evidence.

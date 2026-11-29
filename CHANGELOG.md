@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+**Lessons from a real build (a 3D website, 2026-11-29).** Five gaps that cost time, each turned into a rule where it
+would have stopped the mistake. Verify: a build's artifact must exist and be fresh, build output is never hidden, and a
+CI report is opened, not trusted from a green tick (an upload that ignores missing files hid an empty report). Assemble:
+a watch-out about a tool's behaviour is checked with one run or marked an assumption (a guessed one said a CI browser
+had no WebGL; it had). Debug: a failure in a test that runs none of the changed code points at the machine first (a
+busy laptop and a stale build made unrelated tests fail). Launch: a visibility or access change finds every reader and
+its cost first (making a repository private broke a weekly job that read it without a token, and moved its CI onto
+metered minutes). Fix loop: a review finding that would break an existing rule of the product is ruled on, not applied.
+
 **Quality drift is watched.** Keep-running records each run's quality scores, compares the last 7 days with the 4 weeks
 before every week, alerts on a drop or a falling eval pass rate, reruns the evals, and pins model versions where it
 can, so a quietly updated model is caught. Offline check: 4 failures before, 0 after.
