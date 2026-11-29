@@ -30,7 +30,14 @@ Write `docs/orbit/runbook.md` from `templates/runbook.md` and build these as tas
 4. **Cost report** on a schedule: spend so far this month against the cap, and anything
    unusual. Put value next to spend: the runs completed correctly (accepted the first time),
    the cost per correctly completed run, and the worst 5% of runs this month (N15).
-5. **Last known good.** After every healthy release, tag it, so a rollback always has a
+5. **Quality drift** (when the product calls a model): a model can get worse without any
+   single run failing, for example when a provider updates it behind the same name. Record
+   each run's quality scores, and once a week compare the rolling average of the last 7 days
+   with the 4 weeks before. Alert the owner when it falls by more than a set margin (start
+   with 0.3 on a 1-5 scale), or when the eval bar's pass rate drops, and rerun the eval suite
+   against the model; name the pinned model version where the provider offers one, so a
+   change shows up as a version change instead of a silent one.
+6. **Last known good.** After every healthy release, tag it, so a rollback always has a
    target.
 
 ## When something fails

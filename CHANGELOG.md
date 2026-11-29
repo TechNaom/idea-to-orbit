@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+**Quality drift is watched.** Keep-running records each run's quality scores, compares the last 7 days with the 4 weeks
+before every week, alerts on a drop or a falling eval pass rate, reruns the evals, and pins model versions where it
+can, so a quietly updated model is caught. Offline check: 4 failures before, 0 after.
+
 **Models are chosen by value on your own work, and each agent action has an autonomy tier.** The PRD gains N15 Value:
 what a correctly completed run is worth, what a failure costs and the worst 5% of outcomes. The blueprint judges each
 model by its reliability on the product's own tasks over repeated runs, drops any model below the reliability floor
