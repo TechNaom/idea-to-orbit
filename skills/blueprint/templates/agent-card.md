@@ -13,6 +13,8 @@ never do. Reviews, tests and evals check the agent against it.
 | Trigger | <schedule, event, user action, another agent> |
 | Status | <designed / built / live / retired (date)> |
 | Risk class | <workspace: used by the team, on the team's own data / embedded: shipped to customers, acting for them on their data> |
+| Identity | <its own keys and service account, scoped to its tools; never shared with another agent or a person> |
+| Kill switch | <the setting that stops this agent without a deploy (a flag the code reads on every run), who may flip it, and what users see while it is off> |
 | Runtime | <chosen after this card: one model call per request, the product's own tool loop, or a hosted agent runtime; cost per run of each in ADR NNNN> |
 
 Write the card, and agree it with the owner, before any code. An embedded agent gets every

@@ -44,7 +44,8 @@ needs evidence: a command and its output, a link to a CI run, or a screenshot.
    through documents, pages or tool results it reads), excessive agency (a tool or kind it
    should not have, an identity it can choose), sensitive information disclosure, improper
    output handling (its output reaching a query, a shell or a page unchecked) and
-   unbounded consumption (loops, retries, spend). Each rule the agent card enforces in code is tried
+   unbounded consumption (loops, retries, spend). Flip each agent's kill switch on staging and confirm it stops the
+   agent at once, without a deploy. Each rule the agent card enforces in code is tried
    and must hold; one that fails is a no-go.
 7. **Screens** (when the product has a UI): the browser tests cover every screen in the
    screen list for every role, plus accessibility and phone width. Give the owner a

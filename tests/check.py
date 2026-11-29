@@ -776,6 +776,21 @@ def check_agent_guardrails() -> None:
         fail("evals/blueprint-agent-rule-in-prompt: the grader must require the rule to be enforced in code")
 
 
+def check_agent_operations() -> None:
+    """A live agent can be stopped without a deploy, has its own identity, and its prompts ship through an eval gate."""
+    card = read(ROOT / "skills" / "blueprint" / "templates" / "agent-card.md")
+    for phrase in ["Kill switch", "without a deploy", "Identity", "its own keys"]:
+        if phrase not in card:
+            fail(f"agent card: no '{phrase}'")
+    flight = read(ROOT / "skills" / "test-flight" / "SKILL.md")
+    if "kill switch" not in flight:
+        fail("test-flight: the kill switch is not tried")
+    launch = read(ROOT / "skills" / "launch" / "SKILL.md")
+    for phrase in ["canary", "rolls back by itself", "eval gate"]:
+        if phrase not in launch:
+            fail(f"launch: no '{phrase}' for prompt, model or agent setting changes")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -791,6 +806,7 @@ def main() -> int:
     check_test_craft()
     check_hosting_sourcing()
     check_agent_guardrails()
+    check_agent_operations()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

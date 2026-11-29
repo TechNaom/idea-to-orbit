@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**A live agent can be stopped, is its own identity, and its prompts ship like code.** The agent card adds a kill
+switch (a setting that stops the agent without a deploy, tried in test flight) and an identity (its own keys,
+scoped to its tools). Launch sends prompt, model and agent-setting changes through CI and the eval gate, never
+edited live, and where there are enough users through a canary that rolls back by itself when quality or cost
+gets worse. Offline check: 7 failures before, 0 after.
+
 **Agents' rules sorted by what is lost, and the costly ones enforced in code.** For agents shipped inside a
 product, the agent card now records a risk class (workspace or embedded) and a runtime chosen after the card;
 types each tool (reads, shows, writes, proposes, asks); takes who is acting from the session, never a tool input;
