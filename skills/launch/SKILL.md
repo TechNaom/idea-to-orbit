@@ -38,6 +38,10 @@ owner before running anything that creates resources or costs money.
    tiers (the enterprise profile keeps what its ADRs justify). Self-hosted, on the user's own
    machine, on a device or air-gapped, "deploy" means a signed release, an installer or an
    update the owner's users can apply, with the rollback being the previous release. Set concurrency limits and timeouts on everything.
+   A change to a prompt, a model or an agent setting ships like code: through CI and
+   the eval gate (the PRD's eval bars), never edited live. Where the product has enough users, send it to a
+   canary (a small share of traffic) first, with the metric that rolls it back by itself when
+   quality or cost per call gets worse than the release before.
 6. **Smoke test** the live product: the main flow end to end, plus a health check. If it
    fails, roll back to the backup tag at once and tell the owner.
 7. **Confirm delivery, not just success.** Check the product actually did its job (the
