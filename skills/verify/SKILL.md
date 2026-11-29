@@ -21,6 +21,9 @@ report and "it should work" are not evidence.
    were. See the table below.
 3. **Run it now,** after the last change.
 4. **Read all of the output:** the summary line, the exit code, skipped tests, warnings.
+   A skipped test is not a pass: tests that need a database, a GPU or a key skip locally, so the
+   claim waits for a CI log that shows them run (list skips with `pytest -rs`, and expect none
+   for the backend the change touched).
 5. **Say what it shows,** with the key lines quoted. If it shows less than the claim, make
    the smaller claim: "12 of 13 pass; one is skipped because ...".
 

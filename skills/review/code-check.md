@@ -33,11 +33,15 @@ and put it first in your report, so the supervisor tells the owner at once to re
    assertions that cannot fail (see the build skill's `good-tests.md`), or assertions on mocks
    instead of real behaviour? What important case has no test?
 4. **Safety:** secrets in code, logs or tests; unchecked input reaching a query, a shell, a
-   file path or a template; permissions wider than needed.
+   file path or a template; permissions wider than needed. Messages from driver and library errors
+   can echo a connection string, a user or a key: is any such message printed or logged as it is?
 5. **Cost and limits:** loops over outside calls, missing timeouts, retries without a cap,
    anything that grows with users or data and could pass the budget.
 6. **Running twice:** if this runs twice, or two copies run at once, does anything happen
-   twice that should happen once?
+   twice that should happen once? Is one connection or client shared by threads without a lock
+   (one thread's commit ends another's transaction, and updates are lost)? After a dropped connection
+   (a database that closes idle connections), does the next call reconnect, and is the original error
+   kept instead of one raised by the cleanup?
 7. **Agents** (when the change adds or changes a model's tools or rules): is every rule the
    agent card marks as enforced in code really enforced in code, with a test that
    fails without it? Does who is acting come from the session, never from a tool input? Does a confirmed

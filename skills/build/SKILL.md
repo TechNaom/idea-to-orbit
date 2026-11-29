@@ -97,6 +97,7 @@ model is built by one, so the build has its own guards (N7 to N10 in the PRD):
      tests that can fail, and the mutation check in full: `good-tests.md`. If the task has
      no logic to break (a config value, a prompt's wording), say so in the report.
    - **Commit** each green step with a clear message (the last one after the mutation check). An outside builder does not commit:
+     Commit only when the test command's own exit code is 0: `pytest -q | tail -1` returns tail's exit code, so a red run commits anyway. Run the tests, check their exit code, then commit.
      it leaves its changes in the worktree, and you commit them (see
      `external-builders.md`).
    - **Report** using the report form in the brief: status, what was built, test output, and
