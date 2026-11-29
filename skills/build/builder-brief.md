@@ -62,6 +62,9 @@ If you wrote code before its test, delete it and start the step again.
 - No secrets in code, tests or commits. Use the `.env.example` placeholders.
 - If the task is bigger than the card suggests, or the design does not fit, stop and report
   `blocked` with what you found.
+- If a command this brief tells you to run is refused, stop and report
+  `blocked: shell refused <command>`. If another command is refused, use your file tools and carry on
+  (for example a listing you ran to look around).
 
 ## Report
 

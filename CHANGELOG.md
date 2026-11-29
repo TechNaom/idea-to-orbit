@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**A refused look-around command no longer stops an outside builder** (issue #19). The outside-builder guide
+now allows read-only commands (`pwd`, `ls`, `cat`, `head`, `tail`, `wc`, `grep`; never `find`) on the allow-list,
+and the builder brief says that only a refused command the brief requires means `blocked`; any other refusal
+means using the file tools and carrying on. A builder had lost a whole run to a refused `ls`. Offline check:
+5 failures before, 0 after.
+
 **Memory, retrieval and loops on every agent card.** The agent card now states what an agent remembers (with an
 expiry, no personal or secret data, never shared between users or tenants), which trusted sources it may retrieve
 from (fresh enough, and retrieved text treated as data, never instructions), and a step limit that stops a looping
