@@ -875,6 +875,20 @@ def check_memory_retrieval_loops() -> None:
             fail(f"test-flight: no '{phrase}' check for agents")
 
 
+def check_builder_refusals() -> None:
+    """An outside builder is not stopped by a refused look-around command (issue #19): the allow-list
+    takes read-only commands, and only a refused command the brief requires means blocked."""
+    guide = read(ROOT / "skills" / "build" / "external-builders.md")
+    for phrase in ["read-only commands", "`pwd`, `ls`, `cat`", "never `find`"]:
+        if phrase not in guide:
+            fail(f"external-builders: no '{phrase}' on the allow-list")
+    brief = read(ROOT / "skills" / "build" / "builder-brief.md")
+    for phrase in ["If a command this brief tells you to run is refused",
+                   "If another command is refused, use your file tools and carry on"]:
+        if phrase not in brief:
+            fail(f"builder-brief: no '{phrase}'")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -896,6 +910,7 @@ def main() -> int:
     check_explainer_build_lessons()
     check_quality_designed_in()
     check_memory_retrieval_loops()
+    check_builder_refusals()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

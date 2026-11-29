@@ -23,6 +23,10 @@ gets its brief, what it may run, and how you know it is working.
    project's own virtual environment). It refuses git, package installs, network tools and
    cloud CLIs: the builder changes files; you commit, push and deploy. If a card names a new
    dependency, install it in the worktree yourself before starting the builder.
+   Also allow the read-only commands a builder uses to look around before it starts: `pwd`, `ls`, `cat`,
+   `head`, `tail`, `wc`, `grep`. Refused, they cost a whole run (the builder stops on
+   its first refusal). Allow nothing that can delete or write, and never `find`, which has
+   `-delete`.
 3. **The shell.** Find out which shell the builder's commands run in, and write every
    command in the brief for that shell. On Windows many agents run Git Bash, which eats
    backslashes: write `.venv/Scripts/python.exe -m pytest`, not
