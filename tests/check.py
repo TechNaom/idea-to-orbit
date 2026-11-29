@@ -746,6 +746,36 @@ def check_hosting_sourcing() -> None:
             fail(f"evals/{case}: the grader must require both questions to be named")
 
 
+def check_agent_guardrails() -> None:
+    """An agent's rules are sorted by what is lost if the model ignores them, and the costly ones live in code."""
+    card = read(ROOT / "skills" / "blueprint" / "templates" / "agent-card.md")
+    for phrase in ["| Tool | Kind |", "reads, shows, writes, proposes, asks", "What someone loses if it is ignored",
+                   "Enforced in code", "Asked in the instructions", "Left to the agent",
+                   "never a tool input", "built from the stored record", "at most once", "Risk class",
+                   "Runtime", "agent card matches the tools"]:
+        if phrase not in card:
+            fail(f"agent card: no '{phrase}'")
+    blueprint = read(ROOT / "skills" / "blueprint" / "SKILL.md")
+    for phrase in ["what someone loses if the model ignores it", "after the card"]:
+        if phrase not in blueprint:
+            fail(f"blueprint AI: no '{phrase}'")
+    if "the prompt says so, that is enough" not in blueprint.lower():
+        fail("blueprint: no red flag for leaving a costly rule to the prompt")
+    flight = read(ROOT / "skills" / "test-flight" / "SKILL.md")
+    for phrase in ["OWASP Top 10 for LLM", "prompt injection", "excessive agency", "unbounded consumption"]:
+        if phrase not in flight:
+            fail(f"test-flight: no '{phrase}' check for agents")
+    code = read(ROOT / "skills" / "review" / "code-check.md")
+    for phrase in ["enforced in code", "fails without it", "from the session"]:
+        if phrase not in code:
+            fail(f"review/code-check.md: no '{phrase}' item for agents")
+    grader = ROOT / "evals" / "blueprint-agent-rule-in-prompt" / "graders" / "criteria.md"
+    if not grader.exists():
+        fail("evals: no blueprint-agent-rule-in-prompt case")
+    elif "in code" not in read(grader).lower():
+        fail("evals/blueprint-agent-rule-in-prompt: the grader must require the rule to be enforced in code")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -760,6 +790,7 @@ def main() -> int:
     check_governance_artifacts()
     check_test_craft()
     check_hosting_sourcing()
+    check_agent_guardrails()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

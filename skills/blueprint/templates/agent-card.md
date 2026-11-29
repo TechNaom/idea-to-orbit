@@ -12,6 +12,12 @@ never do. Reviews, tests and evals check the agent against it.
 | Model | <model ID, ADR NNNN>, of a kind and provider the PRD's N13 allows, where N14 lets the data go; fallback: <model or "none: stops and alerts"> |
 | Trigger | <schedule, event, user action, another agent> |
 | Status | <designed / built / live / retired (date)> |
+| Risk class | <workspace: used by the team, on the team's own data / embedded: shipped to customers, acting for them on their data> |
+| Runtime | <chosen after this card: one model call per request, the product's own tool loop, or a hosted agent runtime; cost per run of each in ADR NNNN> |
+
+Write the card, and agree it with the owner, before any code. An embedded agent gets every
+section below in full; a workspace agent may keep **Rules** short, but never drops a line that
+touches money, another person's data, or anything sent or deleted.
 
 ## Inputs and outputs
 
@@ -20,8 +26,35 @@ never do. Reviews, tests and evals check the agent against it.
 
 ## Tools
 
-| Tool | What it may do | Limits (rate, scope, allow-list) |
-|---|---|---|
+| Tool | Kind | What it may do | Limits (rate, scope, allow-list) |
+|---|---|---|---|
+
+Kind is one of: reads, shows, writes, proposes, asks. **Reads** fetches data; **shows** puts
+something on the screen; **writes** changes stored data; **proposes** prepares a change that only
+runs when a person confirms it; **asks** hands a question to another agent. Give the agent the
+fewest tools that do the job, and prefer proposes over writes.
+
+- **Pinned from the session:** who is acting, their tenant and their permissions come from the
+  signed-in session in code, never a tool input the model fills in. A tool that takes a user ID,
+  an account or a role from the model can be talked into acting for someone else.
+- **Confirm cards:** what the person confirms is built from the stored record of the proposal,
+  never from the model's text about it. A proposal runs at most once (an idempotency key, and a
+  `running` state before the call), only for the person it was made for, and expires; an unclear
+  outcome counts as used, never retried blindly. One open proposal per subject at a time.
+- **Card and code agree:** a test checks that this agent card matches the tools the code really
+  registers (names, kinds, nothing extra), so the card cannot drift from what the agent can do.
+
+## Rules
+
+Sort every rule by what someone loses if the model ignores it.
+
+| Rule | What someone loses if it is ignored | Enforced in code / Asked in the instructions / Left to the agent | Test or eval |
+|---|---|---|---|
+
+- **Enforced in code:** money, another person's data, anything sent, published or deleted,
+  spend with no ceiling, anything with legal weight. Each line has a test that fails without it.
+- **Asked in the instructions:** tone, format, a nuisance if ignored. Each line has an eval case.
+- **Left to the agent:** nothing is lost if it chooses differently.
 
 ## Must never
 
@@ -29,7 +62,8 @@ never do. Reviews, tests and evals check the agent against it.
 - <send secrets, personal data or confidential documents outside the product>
 - <act without the human checkpoint below>
 
-Each line has a check in code or an eval case: <file or case ID per line>.
+Each line has a check in code or an eval case: <file or case ID per line>. A must-never line is
+enforced in code; a prompt alone is not enough.
 
 ## Human checkpoints
 
