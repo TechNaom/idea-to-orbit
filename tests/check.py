@@ -847,6 +847,21 @@ def check_explainer_build_lessons() -> None:
             fail(f"review/code-check.md: no '{phrase}'")
 
 
+def check_quality_designed_in() -> None:
+    """Quality is designed in by experts and tested, and review is sized to the record, not a permanent final step."""
+    blueprint = read(ROOT / "skills" / "blueprint" / "SKILL.md")
+    hitl = blueprint.split("- **Human in the loop:**", 1)[-1].split("\n## ", 1)[0]
+    for phrase in ["golden set", "known answers", "a sample plus every flagged", "back to full review"]:
+        if phrase not in hitl:
+            fail(f"blueprint human in the loop: no '{phrase}'")
+    if "Every correction becomes an eval case" not in read(ROOT / "skills" / "learn" / "SKILL.md"):
+        fail("learn: a reviewer's correction must become an eval case in the product's own golden set")
+    if "which constraint just fell" not in read(ROOT / "skills" / "ignite" / "SKILL.md"):
+        fail("ignite: no question about what is now possible, not only hours saved")
+    if "golden set" not in read(ROOT / "skills" / "keep-running" / "SKILL.md"):
+        fail("keep-running: the golden set does not run on a schedule")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -866,6 +881,7 @@ def main() -> int:
     check_value_and_autonomy()
     check_quality_drift()
     check_explainer_build_lessons()
+    check_quality_designed_in()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

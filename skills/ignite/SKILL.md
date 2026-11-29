@@ -22,6 +22,8 @@ The idea in any form: a sentence, a voice note transcript, a list, an existing d
    - **Problem:** what hurts today, for whom, how often, how they cope now.
    - **Users:** who uses it, who pays, who decides.
    - **Outcome:** what changes for the user when it works.
+   - **What is now possible:** which constraint just fell (cost, speed, a market too small to
+     serve before), and what that lets the product offer, not only the hours it saves.
    - **Scope:** the smallest version worth shipping; what is explicitly out.
    - **Success:** measurable signs it works (numbers and dates where possible).
    - **Constraints:** budget per month, deadline, platforms, data and privacy, must-use or
