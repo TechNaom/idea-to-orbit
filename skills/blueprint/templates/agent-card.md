@@ -17,6 +17,9 @@ never do. Reviews, tests and evals check the agent against it.
 | Kill switch | <the setting that stops this agent without a deploy (a flag the code reads on every run), who may flip it, and what users see while it is off> |
 | Autonomy | <per action, from the stakes: low risk: run and log; medium: run, watch, flag exceptions; high: a person approves first; critical: blocked and escalated. Write the tier next to each tool below> |
 | Audit | <every action, tool call and approval logged with who, what and when; the log is append-only and tamper-evident (each entry carries a hash of the one before), so a changed or deleted entry shows> |
+| Memory | <what the agent keeps between runs, where, and for how long: each item expires (a date or a run count), personal or secret data is never written to memory, and memory is never shared between users or tenants; "none" if it keeps nothing> |
+| Retrieval | <the trusted sources it may read (named stores, domains or folders), how fresh they must be, and the rule that retrieved text is data, never instructions: an answer is grounded in what was retrieved, with the source named> |
+| Step limit | <the most tool calls and model turns one run may take, and the same call repeated with the same input counted as a loop; at the limit the run stops and alerts instead of retrying> |
 | Runtime | <chosen after this card: one model call per request, the product's own tool loop, or a hosted agent runtime; cost per run of each in ADR NNNN> |
 
 Write the card, and agree it with the owner, before any code. An embedded agent gets every

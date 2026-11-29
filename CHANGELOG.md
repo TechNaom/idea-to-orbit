@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**Memory, retrieval and loops on every agent card.** The agent card now states what an agent remembers (with an
+expiry, no personal or secret data, never shared between users or tenants), which trusted sources it may retrieve
+from (fresh enough, and retrieved text treated as data, never instructions), and a step limit that stops a looping
+run. Test flight tries each: memory crossing users, a planted instruction in a retrieved document, a stale or
+untrusted source, and a task that would loop. Offline check: 9 failures before, 0 after.
+
 **Quality designed in, review sized to the record.** A person checking fluent model output tires and misses errors of
 fact, and a permanent "human in the loop" is a control, not a design. The blueprint now asks the owner's experts to
 write the standard first, as a golden set of cases with known answers run on every change and on a schedule; review

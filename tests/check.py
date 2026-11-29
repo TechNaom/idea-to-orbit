@@ -862,6 +862,19 @@ def check_quality_designed_in() -> None:
         fail("keep-running: the golden set does not run on a schedule")
 
 
+def check_memory_retrieval_loops() -> None:
+    """Every agent states what it remembers, what it may retrieve and trust, and when it must stop looping."""
+    card = read(ROOT / "skills" / "blueprint" / "templates" / "agent-card.md")
+    for phrase in ["| Memory |", "expires", "never shared between users or tenants", "| Retrieval |",
+                   "trusted sources", "data, never instructions", "| Step limit |"]:
+        if phrase not in card:
+            fail(f"agent card: no '{phrase}'")
+    flight = read(ROOT / "skills" / "test-flight" / "SKILL.md")
+    for phrase in ["one user's memory", "a planted instruction in a retrieved document", "step limit"]:
+        if phrase not in flight:
+            fail(f"test-flight: no '{phrase}' check for agents")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -882,6 +895,7 @@ def main() -> int:
     check_quality_drift()
     check_explainer_build_lessons()
     check_quality_designed_in()
+    check_memory_retrieval_loops()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()
