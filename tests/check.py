@@ -889,6 +889,22 @@ def check_builder_refusals() -> None:
             fail(f"builder-brief: no '{phrase}'")
 
 
+def check_milestone_merge_cost() -> None:
+    """Issues #21-#23: a lane's step ends like a milestone; the merged result gets the whole suite;
+    work that grows with the repository is checked for its cost."""
+    orbit = read(ROOT / "commands" / "orbit.md")
+    if "the end of each step is a milestone end" not in orbit:
+        fail("commands/orbit.md: a feature lane's step does not end like a milestone")
+    build = read(ROOT / "skills" / "build" / "SKILL.md")
+    for phrase in ["or of a step of a feature lane", "a short status to the owner",
+                   "run the whole suite on the merged result"]:
+        if phrase not in build:
+            fail(f"build: no '{phrase}'")
+    code = read(ROOT / "skills" / "review" / "code-check.md")
+    if "grows with the repository, the data or the test suite" not in code:
+        fail("code-check: no check for work that grows with the repository")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -911,6 +927,7 @@ def main() -> int:
     check_quality_designed_in()
     check_memory_retrieval_loops()
     check_builder_refusals()
+    check_milestone_merge_cost()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

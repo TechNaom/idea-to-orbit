@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+**Milestone ends, merged results and costs that grow** (issues #21, #22, #23). The end of each step of a feature
+lane is now a milestone end (`/orbit` and the build skill): the branch check, the learn skill and a short status to
+the owner run before the next step, since nothing else prompts them. After every merge into the work branch, the
+whole suite runs on the merged result, not only on each branch. The code check asks for a cache or a cost test for
+work that grows with the repository, the data or the test suite. Offline check: 5 failures before, 0 after.
+
 **A refused look-around command no longer stops an outside builder** (issue #19). The outside-builder guide
 now allows read-only commands (`pwd`, `ls`, `cat`, `head`, `tail`, `wc`, `grep`; never `find`) on the allow-list,
 and the builder brief says that only a refused command the brief requires means `blocked`; any other refusal
