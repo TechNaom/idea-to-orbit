@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+**A started job is not a result.** Verify's evidence table and red flags: a pipeline, CI job or background task passes or fails only when its final state is read; until then the report says still pending. From a build where a manual job's failure was missed because the watcher stopped while it was pending. One eval case, `verify-pending-job`.
+
 **Corrections, sweeps, stale approvals, limits with checks, status from code.** Lessons from a long product build,
 where documents drifted from the product after approval and nothing caught it.
 - A correction is not a widening: `/orbit` has a **Correction** lane, and the ignite skill and the PRD template

@@ -39,6 +39,7 @@ report and "it should work" are not evidence.
 | Requirement met | Its acceptance check from the PRD, run now | The code that should meet it exists |
 | Feature built, live or done (in a report, PRD, status page or release document) | The route, handler or job that does it, read in the code now, and a test that runs it, green now | The task list says done |
 | Gate approved | The owner's yes, in this conversation | The owner seemed happy |
+| A pipeline, CI job or background task passed or failed | Its final state (success, failed, canceled), read after it ended; until then, say "still pending" or "still running" and keep following it | The job was started, or it was pending when the watcher stopped |
 
 ## Status from code
 
@@ -78,6 +79,7 @@ claim.
 | "I ran it a minute ago." | Was that before the last change? Run it again. |
 | "The agent reported that it passes." | Run it yourself and read the output. |
 | "The task list says done." | Open the route, handler or job, and run its test. A placeholder or a stub is not built. |
+| "I started the job; it will be fine." | A started or pending job is not a result. Follow it to its final state, read its log, and report what it said. If your watcher stops first, say the job is still pending and check again. |
 | "It's a tiny change, it can't have broken anything." | Run the full suite. That is what it is for. |
 | "The command succeeded, so it worked." | Succeeded means it exited. Check that it did the job. |
 | "I'll say it's done and check after." | Check, then say. |
