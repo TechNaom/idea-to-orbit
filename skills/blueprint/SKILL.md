@@ -174,6 +174,7 @@ tests and a review.
 | "One run is obvious: it starts, does the work, finishes." | Write what starts and ends one run, what state survives between runs, and what happens to a run left half done (retry, resume, never twice). |
 | "The summary lists the new service, so one yes covers it." | A one yes to a long summary hides a new vendor, account or bill. Ask about each one on its own, in plain words. |
 | "Let me start some code to test the idea." | A spike is allowed only if the owner agrees, it is thrown away, and its result goes into an ADR (see `/orbit`, Spikes). |
+| "The owner can judge movement from a screenshot." | Feel cannot be approved from a picture or a description. Build a throwaway page with the choices side by side and controls for them (speed, length, strength), let the owner play, and write the settings they pick into the design. |
 
 ## Gate
 

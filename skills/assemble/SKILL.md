@@ -109,6 +109,7 @@ blueprint for that part, or ask the owner.
 | "The limit is in the design; the code will follow it." | A limit nobody tests is a sentence, not a feature. Give it an acceptance check on a task (the limit passes, one past it is refused), or list it as a gap. |
 | "I'll write cards for every task now." | Cards for the next milestone only. Later cards are written when that milestone starts, using what was learned. |
 | "This tool works like this; I'll note it in Watch out." | A watch-out about how a tool or platform behaves is checked with one real run, or written as an assumption the builder must check first. A guessed watch-out sends the builder the wrong way. |
+| "The animation is just decoration, it needs no requirement." | A card for anything that moves says: a pause control when it runs over five seconds, still under reduced motion, stopped off screen and in a hidden tab, never three flashes a second, no loss of contrast, and what the visitor understands because of it. Each one has a test. |
 
 ## Gate
 

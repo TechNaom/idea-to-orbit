@@ -195,6 +195,9 @@ prompts them, so do not start the next step until they are done.
 | "The builder couldn't run the tests, but the code looks right." | Run them yourself. Until then the task is not done. |
 | "I'll disable this flaky test for now." | Flaky means a real race or a bad test. Debug it; do not silence it. |
 | "Mock everything, then it's easy to test." | A test of mocks tests nothing. Mock only what crosses the product's edge. |
+| "I'll type the same number on this page too." | A fact lives in one place and every page reads it from there. Add a test that compares every built page with that place: numbers typed twice drift apart without any test failing. |
+| "The check depends on an outside service; when it is down I'll skip the check." | Retry with a growing wait, then fail. The gate stays blocking, and the retry has its own tests. |
+| "I'll rebase this branch, it is already pushed." | Do not rewrite what others may have: branch again under a new name. |
 | "Pin the model setting in a test, it's obviously supported." | Make one real call with it first. Models refuse settings (temperature, top_p, tools), and a test against a stub passes anyway. |
 | "I fixed the builder's miss myself, no need to note it." | Record it as Fix in review in `JOURNAL.md`. Unrecorded fixes hide which cards and checks fail. |
 
