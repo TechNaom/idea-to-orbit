@@ -59,10 +59,13 @@ starting list.
 
 ## Scope changes
 Dated, newest first. A change that widens the scope adds new requirement IDs; it does not
-rewrite approved or reconstructed ones.
+rewrite approved or reconstructed ones. A correction (an approved requirement no longer
+matches what the owner decided or what is built) keeps its ID: record the old and the new
+text here, then change the requirement row. After either, sweep every document and page for
+the ID and the old fact's key words; fix each, or list it as an open item in `STATE.md`.
 
-| Date | Change | Requirement IDs | Owner's words |
-|---|---|---|---|
+| Date | Kind (widening or correction) | Requirement IDs | Old → new | Owner's words | Swept (fixed; open items) |
+|---|---|---|---|---|---|
 
 ## Open questions
 - <question>

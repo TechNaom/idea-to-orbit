@@ -21,15 +21,15 @@ Started: 2026-11-23
 
 ## Gates
 
-| Stage | Status | Approved by | Date |
-|---|---|---|---|
-| ignite | approved | owner | 2026-11-23 |
-| blueprint | approved | owner | 2026-11-24 |
-| assemble | approved | owner | 2026-11-24 |
-| build | approved | owner | 2026-12-03 |
-| test-flight | approved | owner | 2026-12-04 |
-| launch | approved | owner | 2026-12-07 |
-| orbit | approved | owner | 2026-12-07 |
+| Stage | Status | Approved by | Date | Documents and hash |
+|---|---|---|---|---|
+| ignite | approved | owner | 2026-11-23 | brief.md 609ef84, prd.md f2dcd63 |
+| blueprint | approved | owner | 2026-11-24 | architecture.md 9b5aade |
+| assemble | approved | owner | 2026-11-24 | tasks.md a5e8b1a |
+| build | approved | owner | 2026-12-03 | — |
+| test-flight | approved | owner | 2026-12-04 | release.md 74c2674 |
+| launch | approved | owner | 2026-12-07 | deploy-plan.md 713371a |
+| orbit | approved | owner | 2026-12-07 | — |
 
 ## In flight
 

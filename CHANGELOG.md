@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+**Corrections, sweeps, stale approvals, limits with checks, status from code.** Lessons from a long product build,
+where documents drifted from the product after approval and nothing caught it.
+- A correction is not a widening: `/orbit` has a **Correction** lane, and the ignite skill and the PRD template
+  record old text → new text, the owner's words and the date under Scope changes. The requirement keeps its ID;
+  only a widening adds new IDs. The gate is the owner's yes on the new text.
+- A change sweeps every document that cites it: after any scope change or correction, every document and page
+  (the docs folder, the README, published pages, sales and release documents) is searched for the ID and the old
+  fact's key words, and each is fixed or listed in `STATE.md`. A shared page is republished only on the owner's yes.
+- An approval goes stale when the document changes: the Gates table in `STATE.md` records each approved
+  document's hash (`git hash-object`), and a document whose hash no longer matches reads "changed since approval"
+  in `/orbit` status and in Assemble's inputs until the owner confirms it again.
+- A stated limit needs a check: in Assemble, every number, limit, cap or timing in the PRD or design maps to an
+  acceptance check on a task, and the cold read reports one without.
+- A status claim needs evidence from the code: verify asks for the route, handler or job and a test that runs it,
+  not the task list; a placeholder (`sent: False`, a `TODO`, a stub) is "not built".
+Five eval cases, one per rule; offline check passes.
+
 **Strict fakes, real-shaped data, tests that own their data, counted fallbacks.** Lessons from a long AI product
 build: its journal's 128 roadblocks, grouped by cause, put five patterns on top that no rule caught yet.
 - A fake looser than the edge it replaces (9 roadblocks, among them every answer failing in production, a

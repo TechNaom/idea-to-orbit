@@ -90,6 +90,23 @@ task card:
 4. Show the owner a short summary and ask for an explicit yes on the requirements. Cards, a cold
    read and building come after it.
 
+## Scope changes and corrections
+
+A change to approved requirements is one of two kinds. Both go under **Scope changes** in the
+PRD, with the date and the owner's words.
+
+- **Widening** (new behaviour): new requirement IDs. Approved and reconstructed requirements
+  keep their IDs and text.
+- **Correction** (an approved requirement or decision no longer matches what the owner decided
+  or what is built, such as a different first market): the requirement **keeps its ID**. Record
+  the old text and the new text, then change the requirement to the new text. The gate is the
+  owner's yes on the new text.
+
+After either, **sweep**: search every document and page of the product (the docs folder, the
+README, published pages, sales and release documents) for the requirement ID and for the old
+fact's key words. Fix each one, or list it as an open item in `STATE.md`. A published page that
+others have seen is listed, and republished only on the owner's yes.
+
 ## Existing product
 
 When the repository already has code, catch the documents up from what exists instead of
@@ -113,7 +130,8 @@ asking from a blank page:
    built but its acceptance check not met). Mark every line you inferred rather than read as
    *(inferred)*, so the owner can correct it. When the owner then widens the scope, the new
    scope gets **new requirement IDs** and a dated line under **Scope changes** in the PRD;
-   reconstructed requirements keep their IDs and text.
+   reconstructed requirements keep their IDs and text. A correction keeps the ID and records
+   old and new text (see Scope changes and corrections).
 5. **ADRs:** where the decisions and their options are already written down (a design doc,
    a README section), cite that source in `architecture.md` and list the decisions there;
    writing them as ADRs is an open question for the owner at the Blueprint gate. Where a
@@ -140,6 +158,7 @@ Do not rewrite or redo code that works.
 | "It's a web app, so it runs in the cloud." / "Open source is obviously fine." | Ask both. A clinic may need it on-premises, a field team offline, a buyer a paid service with support. |
 | "It's on GitHub and main, like most products." | Ask. The code host, the branches and the builders change every later stage. |
 | "It's just catching up with our other product; I'll list the steps to build." | That is a feature lane. Requirements with checks and out of scope first, then the owner's yes. |
+| "It's only a correction; I'll change that one line in the PRD." | Record old → new under Scope changes and keep the ID. Then sweep every document and page for the ID and the old words. |
 | "Let me sketch the architecture while we talk." | Design comes in blueprint, after the PRD is approved. |
 | "The PRD is clear, a cold read can wait for Blueprint." | Gaps in the PRD become wrong designs. A fresh agent reads the brief and PRD in minutes; do it before the Ignite yes. |
 | "The owner said 'sounds good', that's approval." | Only an explicit yes passes a gate. Ask for it. |
@@ -165,4 +184,5 @@ Exit list:
 
 Show the owner a short summary (problem, users, first-version scope, success measures, open
 questions) and ask for approval. Only an explicit yes passes. Record it in `STATE.md` with
-the date, set the stage to `approved`, and say that **blueprint** is next.
+the date and the hash of `brief.md` and `prd.md` (see Gates in `STATE.md`), set the stage to
+`approved`, and say that **blueprint** is next.
