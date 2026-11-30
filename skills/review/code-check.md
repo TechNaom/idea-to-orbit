@@ -36,7 +36,10 @@ and put it first in your report, so the supervisor tells the owner at once to re
    file path or a template; permissions wider than needed. Messages from driver and library errors
    can echo a connection string, a user or a key: is any such message printed or logged as it is?
 5. **Cost and limits:** loops over outside calls, missing timeouts, retries without a cap,
-   anything that grows with users or data and could pass the budget.
+   anything that grows with users or data and could pass the budget. Work that
+   grows with the repository, the data or the test suite (parsing files on every request,
+   scanning folders, reading every row) needs a cache or a test of its cost: it gets slower
+   with every change until something times out.
 6. **Running twice:** if this runs twice, or two copies run at once, does anything happen
    twice that should happen once? Is one connection or client shared by threads without a lock
    (one thread's commit ends another's transaction, and updates are lost)? After a dropped connection

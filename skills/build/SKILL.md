@@ -129,7 +129,9 @@ model is built by one, so the build has its own guards (N7 to N10 in the PRD):
 10. **Push and pull request:** push the branch and open a pull request (`gh pr create`, or
    `glab mr create`) into the work branch that names the task, its requirement IDs, the test
    count before and after, and both check results. Merge only when CI is green for that
-   exact commit and the repository's merge rules allow it. Close the task's issue with a
+   exact commit and the repository's merge rules allow it. After every merge into the work
+   branch, run the whole suite on the merged result before pushing, even for a single task: a
+   change that passes on its branch can fail with what was merged before it. Close the task's issue with a
    link to the pull request.
 11. **Record:** mark the task done in `tasks.md`, add a line to the log in `STATE.md` and a
     row to `JOURNAL.md`. If you or a check fixed something the builder missed, record it as
@@ -148,6 +150,9 @@ diff from the start, as if someone else wrote it, and write the findings down be
 
 ## At the end of each milestone
 
+The end of a milestone, or of a step of a feature lane, is when these run: nothing else
+prompts them, so do not start the next step until they are done.
+
 1. **Branch review:** one fresh agent reviews everything merged in the milestone together,
    using the review skill's `branch-check.md`: how the pieces fit, duplication across tasks,
    and anything the per-task checks could not see.
@@ -155,6 +160,8 @@ diff from the start, as if someone else wrote it, and write the findings down be
 3. Write or refresh the task cards for the next milestone using what this one taught, and
    run a cold read on them (the review skill's `cold-read.md`).
 4. Run the learn skill on this milestone's journal rows.
+5. Give a short status to the owner: where the product stands (stage, gates, lanes in flight),
+   what this milestone delivered, what the checks found, and what is next.
 
 ## When something goes wrong
 

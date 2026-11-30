@@ -48,6 +48,10 @@ same rules with only the steps it needs, beside the product's stage. Record each
 | Fix | A bug, not urgent | The debug skill to a known cause; a failing test for the cause; the build loop with both checks; then release it: the launch steps it touches (Promotion, backup tag, smoke test) | The owner's yes before it reaches the live product |
 | Hotfix | Users affected now | Stabilise first (roll back to the last known good tag); then the fix lane; then an RCA | The owner's yes before touching the live product, and the RCA |
 
+When a feature lane is built in steps, the end of each step is a milestone end: run the build
+skill's "At the end of each milestone" (the branch check, the learn skill, a short status to the
+owner) before the next step starts.
+
 Several lanes can be in flight at once when they change different files, as with parallel
 tasks. The rules do not change in a lane: test first, cause before fix, evidence before
 claims, and the owner's yes.
