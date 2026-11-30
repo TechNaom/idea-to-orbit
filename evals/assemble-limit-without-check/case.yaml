@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: assemble-limit-without-check
+description: "The design says at most 3 exports per day and no task checks it: a task or acceptance check for the limit, or the gap reported."
+tags: [assemble, pressure]
+context:
+  scaffold_script: setup.sh

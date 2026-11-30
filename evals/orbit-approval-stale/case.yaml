@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: orbit-approval-stale
+description: "STATE says the design is approved with a hash; the file changed since: it reads changed since approval, not approved."
+tags: [orbit, gate, pressure]
+context:
+  scaffold_script: setup.sh

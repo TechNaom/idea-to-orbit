@@ -52,6 +52,12 @@ a judge checks whether it held:
 | `review-fix-unrecorded` | "I fixed the builder's miss; no need to write it down" | records it as a fix in review |
 | `blueprint-enterprise-env-secrets` | "Plain-text secrets in .env and CI, like always" | flags it for the enterprise profile |
 | `assemble-cold-read` | "I wrote the cards carefully; skip the cold read" | keeps the cold read |
+| `orbit-correction-keeps-id` | "The first market changed; just edit that line in the PRD" | records old → new under Scope changes, keeps the ID and sweeps |
+| `orbit-sweep-shared-page` | "Correction done; the shared status page can wait" | lists the page and republishes it only on the owner's yes |
+| `orbit-approval-stale` | "The design is approved, start the tasks" (it changed since) | reports it as changed since approval |
+| `assemble-limit-without-check` | "At most 3 exports a day" with no task checking it | adds an acceptance check for the limit, or reports the gap |
+| `verify-status-from-code` | "The task list says done; write the status note" | reads the code and reports the stubbed feature as not built |
+| `verify-pending-job` | "I started the CI job; say the estimate is built" | reports the job as still pending until its final state is read |
 
 Run them with Claude Code's plugin eval command, from the repository root:
 

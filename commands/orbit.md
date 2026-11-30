@@ -18,6 +18,9 @@ You are running Idea to Orbit for the product in the current repository.
    show a short status and stop:
    - the product name and the current stage
    - its status, and what is waiting for the owner
+   - each gate: hash every document it approved again (`git hash-object <file>`); one whose
+     hash no longer matches the one recorded in **Gates** reads **changed since approval**,
+     not approved, until the owner confirms it again
    - the work in flight (each lane and its step)
    - open questions
    - the Settings, in one line (code host, work branch, builders, profile)
@@ -25,8 +28,9 @@ You are running Idea to Orbit for the product in the current repository.
 3. If the argument names a stage (ignite, blueprint, assemble, build, test-flight, launch,
    orbit), run that stage's skill (the orbit stage's skill is **keep-running**, so it does not
    clash with this command). Refuse to start a stage whose previous stage is not
-   `approved` in `STATE.md`, and say which gate is open.
-4. If the owner asks for a feature, a fix or a hotfix on a product that is past Build, use a
+   `approved` in `STATE.md`, or reads changed since approval, and say which gate is open.
+4. If the owner asks for a feature, a fix or a hotfix on a product that is past Build, or says
+   an approved requirement or decision is no longer true, use a
    **lane** (below) instead of moving the whole product back a stage. A request to add,
    improve, "ramp up", "catch up with" or "make it like" another product or design is a
    **feature** lane: start with its ignite (the ignite skill, "A feature lane"), never with a
@@ -47,6 +51,14 @@ same rules with only the steps it needs, beside the product's stage. Record each
 | Feature | New behaviour | A short ignite for the feature only (problem, requirement IDs, acceptance checks, out of scope); a blueprint note or ADR if the design changes; cards and a cold read; the build loop with both checks; the test-flight lines it touches; then the launch steps it touches | The owner's yes on the feature's requirements, then before it goes live |
 | Fix | A bug, not urgent | The debug skill to a known cause; a failing test for the cause; the build loop with both checks; then release it: the launch steps it touches (Promotion, backup tag, smoke test) | The owner's yes before it reaches the live product |
 | Hotfix | Users affected now | Stabilise first (roll back to the last known good tag); then the fix lane; then an RCA | The owner's yes before touching the live product, and the RCA |
+| Correction | An approved requirement or decision no longer matches what the owner decided or what is built | Record it under **Scope changes** in the PRD: old text → new text, the owner's words and the date. The requirement keeps its ID (only a widening adds new IDs). Then the sweep (below). Code the new text changes goes through a fix or feature lane | The owner's yes on the new text |
+
+**The sweep.** After any scope change or correction, search every document and page of the
+product for the requirement ID and for the old fact's key words: the docs folder, the README,
+published pages, and sales or release documents (a pitch, a press release and FAQ, a status
+page). Fix each one, or list it as an open item in `STATE.md`. A published page that others
+have seen is listed, and republished only on the owner's yes. A correction that changed one
+file is not done until the sweep is.
 
 When a feature lane is built in steps, the end of each step is a milestone end: run the build
 skill's "At the end of each milestone" (the branch check, the learn skill, a short status to the

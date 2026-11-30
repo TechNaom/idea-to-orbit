@@ -26,19 +26,24 @@ How this product is built and shipped. Every stage reads these instead of assumi
 
 ## Gates
 
-| Stage | Status | Approved by | Date |
-|---|---|---|---|
-| ignite | in progress | | |
-| blueprint | not started | | |
-| assemble | not started | | |
-| build | not started | | |
-| test-flight | not started | | |
-| launch | not started | | |
-| orbit | not started | | |
+| Stage | Status | Approved by | Date | Documents and hash |
+|---|---|---|---|---|
+| ignite | in progress | | | |
+| blueprint | not started | | | |
+| assemble | not started | | | |
+| build | not started | | | |
+| test-flight | not started | | | |
+| launch | not started | | | |
+| orbit | not started | | | |
+
+An approval records each document it approved with its content hash, for example
+`prd.md 3f2a91c`. `git hash-object <file>` gives it on every platform. A stage that reads a
+gate hashes the file again: if it no longer matches, the gate reads **changed since approval**
+until the owner confirms the current text, and the new hash is recorded with that yes.
 
 ## In flight
 
-Work that runs beside the product's stage: a feature, a fix or a hotfix (see `/orbit`,
+Work that runs beside the product's stage: a feature, a fix, a hotfix or a correction (see `/orbit`,
 Lanes). One line each, with its lane and step; remove it once merged and
 recorded in the journal.
 
