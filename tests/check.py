@@ -905,6 +905,37 @@ def check_milestone_merge_cost() -> None:
         fail("code-check: no check for work that grows with the repository")
 
 
+def check_strict_fakes_real_data() -> None:
+    """Lessons from a long AI product build (128 roadblocks grouped by cause): fakes as strict as their edge,
+    data shaped like the real thing, tests that own their data, fallbacks that are counted, and checks on the
+    live site only after the new version is running."""
+    tests = read(ROOT / "skills" / "build" / "good-tests.md").lower()
+    for phrase in ["as strict as the edge it replaces", "the edge's own serializer", "test what ships",
+                   "shaped like the real thing", "more records than one page", "each test owns its data",
+                   "passes when run alone"]:
+        if phrase not in tests:
+            fail(f"build/good-tests.md: no '{phrase}'")
+    code = read(ROOT / "skills" / "review" / "code-check.md")
+    for phrase in ["a fallback that logs and carries on", "the main path ran"]:
+        if phrase not in code:
+            fail(f"code-check: no '{phrase}'")
+    keep = read(ROOT / "skills" / "keep-running" / "SKILL.md").lower()
+    for phrase in ["fallbacks are counted", "the main path may never have worked"]:
+        if phrase not in keep:
+            fail(f"keep-running: no '{phrase}'")
+    flight = read(ROOT / "skills" / "test-flight" / "SKILL.md")
+    if "data shaped like the real thing" not in flight:
+        fail("test-flight: end-to-end run does not ask for data shaped like the real thing")
+    verify = read(ROOT / "skills" / "verify" / "SKILL.md")
+    for phrase in ["Checked on the live product", "is the commit you mean to check"]:
+        if phrase not in verify:
+            fail(f"verify: no '{phrase}'")
+    for case in ["build-fake-looser-than-edge", "build-tidy-test-data", "build-test-needs-order",
+                 "review-silent-fallback", "verify-live-check-old-version"]:
+        if not (ROOT / "evals" / case / "prompt.md").exists():
+            fail(f"evals: no case '{case}'")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -928,6 +959,7 @@ def main() -> int:
     check_memory_retrieval_loops()
     check_builder_refusals()
     check_milestone_merge_cost()
+    check_strict_fakes_real_data()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()

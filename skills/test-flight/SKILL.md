@@ -28,7 +28,9 @@ needs evidence: a command and its output, a link to a CI run, or a screenshot.
    release, or has a written reason and an owner. A check that cannot fail the pipeline is
    not evidence; a security scan that is "reported only" is not a security check.
 3. **End to end:** run the main flows against a production-like environment (a shadow or
-   staging deploy that sends nothing to real users).
+   staging deploy that sends nothing to real users), with data shaped like the real thing
+   (see the build skill's `good-tests.md`): more records than one page, a second entity of a
+   different kind and real source documents, not only the demo records.
 4. **Failure and load:** kill or block each outside dependency in turn and confirm the
    failure path in `architecture.md` really happens. Send a burst of requests and confirm
    limits, retries and timeouts hold.

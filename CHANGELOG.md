@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+**Strict fakes, real-shaped data, tests that own their data, counted fallbacks.** Lessons from a long AI product
+build: its journal's 128 roadblocks, grouped by cause, put five patterns on top that no rule caught yet.
+- A fake looser than the edge it replaces (9 roadblocks, among them every answer failing in production, a
+  publish error and a failed deploy): `good-tests.md` asks for every write to run once through the edge's own
+  serializer or validator, one test for a dependency that every other test stubs, one real call for a new
+  filter, and a test of each deploy bundle's dependency list ("test what ships").
+- Tidy made-up data (about 10 roadblocks, among them an owner's test with 11 failed checks and real records
+  where 5 of 7 showed gaps): `good-tests.md` and test flight ask for data shaped like the real thing (more
+  records than one page, a second entity of a different kind, real source documents, the empty and the
+  biggest case).
+- A fallback that hid a feature that never worked (5 roadblocks; one ranker failed on every call for four days
+  while answers kept coming): the code check asks for a test that the main path ran and a logged reason on
+  each fallback; keep-running counts fallbacks and alerts when one serves every run.
+- Tests that pass only in one order (3 roadblocks): each test owns its data and passes when run alone, and the
+  suite runs once in a shuffled order.
+- Checks on the live site before the new version was running (5 roadblocks): verify reads the running version
+  first, and the next push waits for the deploy.
+Five eval cases, one per pattern. Offline check: 19 failures before, 0 after.
+
 **Milestone ends, merged results and costs that grow** (issues #21, #22, #23). The end of each step of a feature
 lane is now a milestone end (`/orbit` and the build skill): the branch check, the learn skill and a short status to
 the owner run before the next step, since nothing else prompts them. After every merge into the work branch, the
