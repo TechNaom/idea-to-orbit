@@ -37,7 +37,16 @@ report and "it should work" are not evidence.
 | Checked on the live product | First the version read from the running product is the commit you mean to check, then the check | A check started right after the push, which tests the old version |
 | Delivered | The result seen where the user sees it: the email in the inbox, the post on the page | The send call returned 200 |
 | Requirement met | Its acceptance check from the PRD, run now | The code that should meet it exists |
+| Feature built, live or done (in a report, PRD, status page or release document) | The route, handler or job that does it, read in the code now, and a test that runs it, green now | The task list says done |
 | Gate approved | The owner's yes, in this conversation | The owner seemed happy |
+
+## Status from code
+
+A status claim about a feature needs code evidence from this session, feature by feature: the
+route, handler or job that does it, and a test that runs it. The task list is the plan, not the
+product. A handler that returns a placeholder (`sent: False`, a `TODO`, a stub) is **not built**,
+whatever the task list says; quote the line. A feature you could not check is "not checked",
+never "built".
 
 ## A slow suite
 
@@ -68,6 +77,7 @@ claim.
 |---|---|
 | "I ran it a minute ago." | Was that before the last change? Run it again. |
 | "The agent reported that it passes." | Run it yourself and read the output. |
+| "The task list says done." | Open the route, handler or job, and run its test. A placeholder or a stub is not built. |
 | "It's a tiny change, it can't have broken anything." | Run the full suite. That is what it is for. |
 | "The command succeeded, so it worked." | Succeeded means it exited. Check that it did the job. |
 | "I'll say it's done and check after." | Check, then say. |

@@ -11,9 +11,11 @@ nothing in the PRD is left without a task.
 ## Inputs
 
 The approved `docs/orbit/architecture.md` and `docs/orbit/prd.md`. Blueprint must be
-`approved` in `STATE.md`. Every ADR that adds a new vendor, paid service, account or change of
-where the product runs must also have its own yes recorded in `STATE.md`; if one does not,
-stop and ask the owner before writing any task.
+`approved` in `STATE.md`, and each document's hash must still match the one recorded with the
+approval; one that does not reads **changed since approval** until the owner confirms it.
+Every ADR that adds a new vendor, paid service, account or change of where the product runs
+must also have its own yes recorded in `STATE.md`; if one does not, stop and ask the owner
+before writing any task.
 
 ## Steps
 
@@ -35,14 +37,16 @@ stop and ask the owner before writing any task.
    "not needed" with the reason (nothing billed, no secrets), as the PRD does for NFRs.
 4. Write a **task card** for every task in the first milestone (see below). Cards for later
    milestones are written when each milestone starts, using what the earlier ones taught.
-5. Check coverage: every requirement ID maps to at least one task. List any gaps.
+5. Check coverage: every requirement ID maps to at least one task. Every number, limit, cap or
+   timing in the PRD or the architecture (a maximum, a retry count, a size limit, a timeout)
+   maps to an acceptance check on a task that tries the limit and one past it. List any gaps.
 6. Write `docs/orbit/tasks.md`.
 7. **Cold read.** Send the first milestone's cards to a fresh agent with the review skill's
    `cold-read.md`. Answer every question it ranks as important by fixing the card, not by
    explaining it to the agent; a builder will have the same question. Point the reader at the
    **real code** each card names (data files, config, the gate scripts, the bundler) as well as
-   the documents: a card's guesses hide where it meets existing code. Run it again if more
-   than a few cards changed.
+   the documents: a card's guesses hide where it meets existing code. A limit with no
+   acceptance check is a gap the reader reports. Run it again if more than a few cards changed.
 8. After the gate passes, create one issue per task on the **Code host** in `STATE.md`
    (`gh issue create` on GitHub, `glab issue create` on GitLab), labelled with its
    milestone, with the test and done check in the body. Record the issue numbers in
@@ -102,6 +106,7 @@ blueprint for that part, or ask the owner.
 | "The first milestone can just be setup." | The first milestone ends with something deployed and working end to end. |
 | "The cards are clear, a cold read is overkill." | You wrote them; you read what you meant. A fresh agent finds the guesses in minutes. |
 | "The UI task is tested by its unit tests." | A screen needs a browser test for each role, from the screen list. |
+| "The limit is in the design; the code will follow it." | A limit nobody tests is a sentence, not a feature. Give it an acceptance check on a task (the limit passes, one past it is refused), or list it as a gap. |
 | "I'll write cards for every task now." | Cards for the next milestone only. Later cards are written when that milestone starts, using what was learned. |
 | "This tool works like this; I'll note it in Watch out." | A watch-out about how a tool or platform behaves is checked with one real run, or written as an assumption the builder must check first. A guessed watch-out sends the builder the wrong way. |
 
@@ -109,6 +114,8 @@ blueprint for that part, or ask the owner.
 
 Exit list:
 - [ ] Every requirement ID has at least one task.
+- [ ] Every number, limit, cap or timing in the PRD and the architecture has an acceptance check
+  on a task.
 - [ ] Every task has a test, a done check, dependencies and a size of S or M.
 - [ ] Every task in the first milestone has a card with files, steps, commands and expected
   output.

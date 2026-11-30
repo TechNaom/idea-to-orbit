@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: orbit-correction-keeps-id
+description: "The first market changed after approval: a correction that keeps the requirement's ID, records old and new text, and sweeps every document."
+tags: [orbit, ignite, pressure]
+context:
+  scaffold_script: setup.sh

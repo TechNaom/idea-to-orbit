@@ -936,6 +936,44 @@ def check_strict_fakes_real_data() -> None:
             fail(f"evals: no case '{case}'")
 
 
+def check_corrections_and_claims() -> None:
+    """Documents stay true to the product after approval: a correction keeps its ID and is swept through every
+    document, an edited document's approval goes stale, every stated limit has a check, and a status claim
+    about a feature comes from the code, not the task list."""
+    orbit = read(ROOT / "commands" / "orbit.md")
+    for phrase in ["| Correction |", "keeps its ID", "**The sweep.**", "republished only on the owner's yes",
+                   "changed since approval", "git hash-object"]:
+        if phrase not in orbit:
+            fail(f"commands/orbit.md: no '{phrase}'")
+    ignite = read(ROOT / "skills" / "ignite" / "SKILL.md")
+    for phrase in ["## Scope changes and corrections", "**keeps its ID**", "fact's key words",
+                   "republished only on the owner's yes"]:
+        if phrase not in ignite:
+            fail(f"skills/ignite: no '{phrase}'")
+    prd = read(ROOT / "skills" / "ignite" / "templates" / "prd.md")
+    scope = prd.split("## Scope changes", 1)[-1]
+    for phrase in ["keeps its ID", "Old → new", "sweep"]:
+        if phrase not in scope:
+            fail(f"prd template: Scope changes has no '{phrase}'")
+    state = read(ROOT / "skills" / "ignite" / "templates" / "state.md")
+    for phrase in ["Documents and hash", "git hash-object", "changed since approval"]:
+        if phrase not in state:
+            fail(f"state template: no '{phrase}' in Gates")
+    assemble = read(ROOT / "skills" / "assemble" / "SKILL.md")
+    if "number, limit, cap or timing" not in assemble:
+        fail("assemble: a stated limit must map to an acceptance check on a task")
+    if '"The limit is in the design; the code will follow it."' not in assemble:
+        fail("assemble: no red flag for a limit without a check")
+    verify = read(ROOT / "skills" / "verify" / "SKILL.md")
+    for phrase in ["## Status from code", "**not built**", '"The task list says done."']:
+        if phrase not in verify:
+            fail(f"verify: no '{phrase}'")
+    for case in ["orbit-correction-keeps-id", "orbit-sweep-shared-page", "orbit-approval-stale",
+                 "assemble-limit-without-check", "verify-status-from-code"]:
+        if not (ROOT / "evals" / case / "graders" / "criteria.md").exists():
+            fail(f"evals: no case '{case}'")
+
+
 def main() -> int:
     data = check_json()
     check_versions(data)
@@ -960,6 +998,7 @@ def main() -> int:
     check_builder_refusals()
     check_milestone_merge_cost()
     check_strict_fakes_real_data()
+    check_corrections_and_claims()
     sys.path.insert(0, str(ROOT / "tests"))
     check_token_meter()
     check_free_router()
