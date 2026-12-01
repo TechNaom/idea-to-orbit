@@ -34,6 +34,9 @@ Repository: <path>. Range: `<base-sha>...<head-sha>`. Read it with
 4. Anything in the change that the card does not ask for: new features, extra options,
    unrelated refactors, changed files the card does not name.
 5. Anything the card asks for that is only partly done, stubbed or left as a TODO.
+6. If the card changes how a screen looks: a screenshot of the changed screen next to its
+   reference, at the same viewport and zoom (the visual-check skill). Without one, report the
+   look as not checked; passing tests do not prove it.
 
 ## Report
 

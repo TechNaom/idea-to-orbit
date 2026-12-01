@@ -178,6 +178,9 @@ prompts them, so do not start the next step until they are done.
 
 | Thought | What to do instead |
 |---|---|
+| "The shared runner is slow; push every change with CI skipped." | Skip CI only while the shared runner is busy, and say so. At least one full pipeline runs per milestone (or per working day) on the newest commit, read to its end, before the milestone closes: skipped pipelines hide failures only CI can find. |
+| "The brief check printed a failure, but the builder started; it will cope." | Stop it. The check is a gate: its failure stops the launch, its output is shown, and no `\| tail` sits between it and `&&`. Fix the brief, check again, then launch. |
+| "The task only changes the look; the tests cover it." | Tests prove behaviour. Use the visual-check skill: brief the reference's built styles and screenshots, and compare a screenshot side by side before done. |
 | "It's a one-line change, it doesn't need a test." | One-line changes break production too. Write the test. |
 | "I'll write the tests after, it's faster." | Tests written after code pass by design and prove nothing. Delete the code, write the test. If the owner insists on keeping it, write the tests from the card (not from the code), run the mutation check, and record the skip. |
 | "I already know it works, I tested it by hand." | A manual check is gone the moment you close the terminal. Turn it into a test. |

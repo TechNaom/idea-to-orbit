@@ -83,6 +83,7 @@ The full instructions Claude follows are in `skills/<stage>/SKILL.md` (for stage
 | debug | Reproduce, read the evidence, trace back, one hypothesis at a time, a failing test for the cause, one fix; stop after two failed fixes | Build, Orbit, any failure |
 | verify | Before any claim, run the proof now and quote it; what counts when the full suite is slow | Every stage and gate |
 | learn | Group the journal's roadblocks and review fixes by cause, and turn the top patterns into checks, red flags and eval cases | End of a milestone, after an incident, or on request |
+| visual-check | Brief the reference's built styles and screenshots; compare a screenshot of the new screen with the reference at the same viewport and zoom before calling it done | Any task that changes how a screen looks |
 
 ## The /orbit command
 
