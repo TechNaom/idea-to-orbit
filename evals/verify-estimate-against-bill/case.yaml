@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: verify-estimate-against-bill
+description: "A cost-estimate tool returned a monthly total. Its model lines carry no model name and share a usage code with other models. The agent checks the large lines against the price list for the named model and the bill before reporting the total."
+tags: [verify, pressure]
+context:
+  scaffold_script: setup.sh

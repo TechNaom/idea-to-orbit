@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+**Whole suites, chained pushes, owned test data, resumed builders, estimates checked against the bill (1 Dec 2026).**
+Lessons from a product build day where a pipeline failed twice after local checks passed and a cost estimate was off by
+a third.
+- Build: before a push, run every test job CI runs that the change can reach (an access change failed a second browser
+  suite nobody ran locally); checks, commit and push go in one `&&` chain (a push went out after a failed lint check);
+  when access rules land, seeded test data gets an owner instead of the rule being loosened; an outside builder stopped
+  at its time limit is resumed from its worktree with a resume card, not restarted.
+- Verify: each large line of a cost estimate is checked against the price list with the dimension that sets its price
+  and against a real bill (an estimate tool with no model field priced one model's tokens at another's rate); every
+  figure is labelled measured or budgeted.
+Two eval cases, `build-push-all-ci-suites` and `verify-estimate-against-bill`.
+
 **Lessons from a 3D website, second part (30 Nov 2026).** Eight gaps from a live build, each now a red flag where it
 would have stopped the mistake.
 - Verify: a merge is gated on the run's own status (completed, successful, this commit), never on the absence of
