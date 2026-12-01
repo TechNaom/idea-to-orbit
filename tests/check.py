@@ -19,7 +19,7 @@ STAGES = ["ignite", "blueprint", "assemble", "build", "test-flight", "launch", "
 # The skill for each stage. Stage 7 is "orbit", but its skill is "keep-running": a skill named "orbit" would
 # clash with the /orbit command.
 STAGE_SKILLS = {s: ("keep-running" if s == "orbit" else s) for s in STAGES}
-HELPERS = ["review", "debug", "verify", "learn"]
+HELPERS = ["review", "debug", "verify", "learn", "visual-check"]
 failures: list[str] = []
 
 

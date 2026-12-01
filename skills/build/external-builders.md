@@ -33,10 +33,16 @@ gets its brief, what it may run, and how you know it is working.
    `.venv\Scripts\python.exe -m pytest`.
    Some agents put `cd "<folder>" &&` before each command; allow `cd`, or tell the builder
    not to change folder.
-4. **A probe.** Run the launcher once on a throwaway worktree with a one-line brief ("run the
+4. **Check each brief before launch, as a gate.** A refused required command loses the whole
+   run, so compare every command the brief requires with the allow-list before starting the
+   builder. The check's failure stops the launch, and its output is shown: never pipe it
+   through `tail` or `head` before `&&` (the pipe's exit code is the last command's, so a failed
+   check launches anyway). Never begin a brief command with `VAR=value`: allow-lists match the
+   command's start and refuse it. Put the setting in the code with a safe default, or allow it.
+5. **A probe.** Run the launcher once on a throwaway worktree with a one-line brief ("run the
    fast tests and paste the summary line"). If it is refused, fix the allow-list now, not in
    the middle of a milestone.
-5. **Keep the builder's files out of commits.** Add the brief file, the report file and the
+6. **Keep the builder's files out of commits.** Add the brief file, the report file and the
    allow-list (for example `.cursor-task.md`, `BUILDER_REPORT.md`, `.cursor/`) to
    `.git/info/exclude`, or to `.gitignore` if the whole team uses outside builders.
 

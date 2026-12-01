@@ -56,6 +56,7 @@ How they hold:
 | **debug** | Something breaks, a test fails unexpectedly, or a fix did not work |
 | **verify** | Before saying anything is done, fixed, passing or deployed |
 | **learn** | At the end of a milestone or after an incident: turn repeated trouble into checks |
+| **visual-check** | For any change to how a screen looks: compare a screenshot with its reference before calling it done |
 
 The stages call them for you. You can also ask for one directly: "debug this failing test".
 

@@ -76,6 +76,8 @@ claim.
 
 | Thought | What to do instead |
 |---|---|
+| "They said 'sure, proceed', so they agree with all my points." | A reply that can mean continue or agree is asked once: "Agree with the points, or just move on?" Until then, record the item as not reviewed. |
+| "I'll say the notes are saved; I'm about to write them." | Write them, read the tool's result, then say saved. Saved, sent, posted and recorded are claims like any other. |
 | "I ran it a minute ago." | Was that before the last change? Run it again. |
 | "The agent reported that it passes." | Run it yourself and read the output. |
 | "The task list says done." | Open the route, handler or job, and run its test. A placeholder or a stub is not built. |

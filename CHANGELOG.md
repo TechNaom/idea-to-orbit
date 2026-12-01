@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+**A new helper, `visual-check`; the brief check is a gate; CI skipped only while the runner is busy; "proceed" is
+not agreement** (issues #30, #31, #32, #33). Lessons from one product build day.
+- `visual-check` (new helper skill): a redesign passed every test for three rounds and the owner called it below
+  average. Any change to how a screen looks now briefs the reference's built styles and screenshots (with their
+  viewport and zoom), adds a screenshot step to the screen's browser test, and is compared side by side with the
+  reference, and shown to the owner, before it is called done. The task check asks for the screenshot pair.
+- Outside builders: the pre-launch brief check is a gate. Its failure stops the launch and its output is shown
+  (a `| tail` before `&&` had let two failed checks launch). Brief commands never start with `VAR=value`.
+- Build: skipping CI is for a busy shared runner only; one full pipeline per milestone or working day runs on the
+  newest commit and is read to its end (a catch-up run found two failures that no local check covered).
+- Verify: a reply that can mean continue or agree is asked once more before it is recorded as a review; a claim
+  that something was saved waits for the tool result.
+Four eval cases: `visual-check-tests-pass-not-looks`, `build-brief-check-is-a-gate`, `build-skip-ci-default`,
+`verify-proceed-is-not-agreement`. Offline check: 5 failures before, 0 after.
+
 **Lessons from a 3D website, second part (30 Nov 2026).** Eight gaps from a live build, each now a red flag where it
 would have stopped the mistake.
 - Verify: a merge is gated on the run's own status (completed, successful, this commit), never on the absence of
