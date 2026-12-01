@@ -89,3 +89,6 @@ claim.
 | "CI will run the rest." | Then the claim waits for CI. Say "pushed, CI running", not "passing". |
 | "The build exited 0." | Check its artifact exists and is fresh (delete it before the build, or compare times), and never send build output to `/dev/null`. A build that fails quietly leaves the old artifact, and every later check passes on it. |
 | "CI is green, so the report is there." | Open the artifact or output the done check names. An upload told to ignore missing files turns an empty report green: make it fail when no files are found. |
+| "There is no failure in the log, so it passed." | The log may not exist yet. Gate a merge on what the tool says about the run itself: completed, successful, and on the exact commit being merged. Anything else means not merging. |
+| "All the tests pass, so the screen is done." | For anything people see, open a picture of it at every size and look. Tests pass on things that are invisible, too small, off the edge or in the wrong place. Then write the test that would have caught it. |
+| "That entry looks wrong, I'll correct it." | Check it at its source first, the way you would check your own claim. A confident correction of a true fact is a new error. |

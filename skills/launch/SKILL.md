@@ -63,6 +63,7 @@ product that is already live.
 | "Keep a small instance running so it's fast." | In a cloud, scale to zero unless the owner approves an always-on cost in writing. Elsewhere, follow N11 and N12. |
 | "Reuse the other product's keys, it's quicker." | One silo per product: its own keys, data, quotas and alerts. |
 | "Making the repository private is one setting." | A visibility or access change breaks everything that reads it without a token, and changes cost (a private repository's CI spends metered minutes). Search every repository, workflow and script that reads it, give each reader its own least-privilege token, and cut CI to what the budget allows, before the switch. |
+| "One more full CI run, it's only minutes." | An allowance shared by several products (CI minutes, a model plan, a database quota) lets one stop another. Count the runs planned against what is left and what the live products need. Test locally, and run the full pipeline once per finished change. |
 
 ## Gate
 

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+**Lessons from a 3D website, second part (30 Nov 2026).** Eight gaps from a live build, each now a red flag where it
+would have stopped the mistake.
+- Verify: a merge is gated on the run's own status (completed, successful, this commit), never on the absence of
+  failure text (a pull request was merged while its run was still going); screens are looked at, not only tested (four
+  visual bugs passed every test); a suspected error is checked at its source before it is corrected.
+- Build: a fact lives in one place and a test compares every page with it (posts a day, agents and repositories had
+  each drifted); a gate that needs an outside service retries and still blocks; a pushed branch is not rebased.
+- Launch: an allowance shared by products is counted before it is spent (one product's CI runs used up the minutes and
+  stopped another product's daily job).
+- Blueprint and assemble: movement is approved by playing with it, and a card for anything that moves names its pause,
+  reduced motion, off-screen, flash and contrast rules and what it helps the visitor understand.
+
 **A started job is not a result.** Verify's evidence table and red flags: a pipeline, CI job or background task passes or fails only when its final state is read; until then the report says still pending. From a build where a manual job's failure was missed because the watcher stopped while it was pending. One eval case, `verify-pending-job`.
 
 **Corrections, sweeps, stale approvals, limits with checks, status from code.** Lessons from a long product build,
