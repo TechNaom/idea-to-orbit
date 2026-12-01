@@ -203,6 +203,10 @@ prompts them, so do not start the next step until they are done.
 | "I'll rebase this branch, it is already pushed." | Do not rewrite what others may have: branch again under a new name. |
 | "Pin the model setting in a test, it's obviously supported." | Make one real call with it first. Models refuse settings (temperature, top_p, tools), and a test against a stub passes anyway. |
 | "I fixed the builder's miss myself, no need to note it." | Record it as Fix in review in `JOURNAL.md`. Unrecorded fixes hide which cards and checks fail. |
+| "The UI suite passed, so the change is safe to push." | List every test job CI runs and run each one the change can reach locally first. An access or sign-in change reaches every suite that signs in, not only the one you were watching; a second browser suite caught what the first did not, after the push. |
+| "Run the checks; then commit and push." | Put them in one chain that stops on the first failure: check `&&` commit `&&` push. A `;` between them lets the push go out after a failed check. |
+| "New access rules made these tests fail; the tests are out of date." | Read why each one fails. Seeded test data with no owner is hidden by an owner rule: give the data the signed-in test user as its owner in the seed, and keep the rule. Change the rule only if the failure shows a real gap. |
+| "The outside builder hit its time limit; start it again." | Read what is already in its worktree, write a resume card that lists what is done and what is left, and raise the limit. A restart from the first card redoes the work or undoes it. |
 
 ## Gate
 
