@@ -5,7 +5,8 @@
 # delete of the repository root or the home folder, --no-verify, and adding .env or key files.
 # Strict profile: the command is blocked (exit 2) and Claude is told to ask. Light profile: Claude
 # gets a warning and the command runs. ORBIT_GUARD=off turns the guard off. It never blocks on its
-# own errors: if anything is missing the command goes through.
+# own errors: if anything is missing the command goes through. A block is also noted as one line in
+# docs/orbit/approvals.md (when the product has docs/orbit/), for the team view.
 
 set -u
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -48,5 +49,6 @@ if [ "$profile" = "light" ]; then
   printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"%s"}}\n' "$(json_escape "$warn")"
   exit 0
 fi
+record_block "$rule" "$what" || true
 printf '%s\n' "$ask" >&2
 exit 2

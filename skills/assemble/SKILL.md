@@ -28,6 +28,8 @@ before writing any task.
    - a done check anyone can run
    - its dependencies (task IDs)
    - a size: S (under an hour), M (a few hours). Split anything bigger.
+   - a **Status** column, `todo` to begin with; the build stage moves it to `in review`, `blocked` or
+     `done`. The team view reads it.
 3. Put the first tasks in this order: repository and CI (and, once the tests exist, the
    **Fast tests** and **Full suite** settings in `STATE.md`), budget guard and `.env.example`,
    a walking skeleton deployed end to end, then features. Operations tasks (health check,

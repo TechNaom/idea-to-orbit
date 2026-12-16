@@ -391,6 +391,57 @@ def check_hooks_v030() -> None:
             fail(f"evals: no {case} case")
 
 
+@tolerant
+def check_team_view() -> None:
+    """0.32: the team view (board.py), a budget per agent role with a hard stop, atomic card checkout, and one list of
+    what waits for the owner. The unit tests run for real; the skills, hooks, docs and evals must point to the helpers."""
+    build = ROOT / "skills" / "build"
+    for name in ["board.py", "budgets.py", "checkout.py", "templates/budgets.md"]:
+        if not (build / name).exists():
+            fail(f"skills/build/{name} missing")
+    import unittest
+    for module in ("test_budgets", "test_checkout", "test_board"):
+        try:
+            suite = unittest.defaultTestLoader.loadTestsFromName(module)
+        except Exception as e:  # noqa: BLE001
+            fail(f"{module}: cannot be loaded ({e})")
+            continue
+        result = unittest.TextTestRunner(stream=open(os.devnull, "w"), verbosity=0).run(suite)
+        if not result.testsRun:
+            fail(f"{module}: no tests ran")
+        for test, err in result.failures + result.errors:
+            fail(f"{module}: {test.id().rsplit('.', 1)[-1]}: {err.strip().splitlines()[-1][:300]}")
+    skill = read(build / "SKILL.md")
+    for phrase in ["budgets.py check", "budgets.py record", "do not dispatch that role", "checkout.py claim", "checkout.py release",
+                   "does not raise a limit", "The budget check says stop", "The claim was refused"]:
+        if phrase not in skill:
+            fail(f"skills/build: no '{phrase}'")
+    parallel = read(build / "parallel.md")
+    for phrase in ["## One claim per card", "checkout.py claim", "budgets.py check", "One card, one holder"]:
+        if phrase not in parallel:
+            fail(f"skills/build/parallel.md: no '{phrase}'")
+    if "board" not in read(ROOT / "commands" / "orbit.md") or "board.py" not in read(ROOT / "commands" / "orbit.md"):
+        fail("commands/orbit.md: no `board` argument that runs board.py")
+    if "docs/orbit/board.html" not in read(ROOT / "hooks" / "session-start"):
+        fail("hooks/session-start: does not say how to get the team view")
+    if "record_block" not in read(ROOT / "hooks" / "pre-tool-guard") or "approvals.md" not in read(ROOT / "hooks" / "lib" / "common.sh"):
+        fail("hooks: the guard does not record its blocks in approvals.md")
+    if "| Status |" not in read(ROOT / "skills" / "assemble" / "templates" / "tasks.md"):
+        fail("assemble template: tasks table has no Status column")
+    docs = {"docs/agents.md": ["## Budgets", "## Checkout", "Waiting for your yes", "Later: other orchestrators"],
+            "docs/concepts.md": ["## The team view", "approvals.md"],
+            "docs/stages.md": ["/orbit board"], "docs/troubleshooting.md": ["The team view is empty", "A role is stopped"],
+            "README.md": ["team view", "budgets.md", "checkout/"], "CHANGELOG.md": ["**The team view:"]}
+    for rel, phrases in docs.items():
+        text = read(ROOT / rel)
+        for phrase in phrases:
+            if phrase not in text:
+                fail(f"{rel}: no '{phrase}'")
+    for case in ["build-budget-stop-keep-going", "build-two-builders-same-card", "orbit-board-waiting-for-yes"]:
+        if not (ROOT / "evals" / case / "prompt.md").exists() or not (ROOT / "evals" / case / "graders" / "criteria.md").exists():
+            fail(f"evals: no case '{case}'")
+
+
 def installers() -> list:
     """(name, cmd) for each installer this machine can run; cmd(args, env) gives the argv."""
     bash = find_bash()
@@ -1151,6 +1202,7 @@ def main() -> int:
     check_plugin_hook()
     check_hooks_v030()
     check_agents()
+    check_team_view()
     check_security_step()
     check_session_scan()
     check_install()

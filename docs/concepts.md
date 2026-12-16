@@ -120,7 +120,29 @@ Four hooks come with the plugin:
 - **collect-lessons** (at session end) adds redacted candidate lessons to `## Candidates` in
   `JOURNAL.md` for the learn skill to group. It needs Python 3 and does nothing without a journal.
 
+When the guard blocks a command, it also adds one line (the rule, the time, no command text) to
+`docs/orbit/approvals.md`, so the team view can list it. Delete the line once you have answered it.
+
 All four do nothing in a repository that has no `docs/orbit/` product, and none can block a session.
+
+## The team view
+
+`/orbit board` writes `docs/orbit/board.html`: one page you open in a browser. It is made from the
+files in `docs/orbit/`, needs no server and no internet, and reads without JavaScript. Run it again
+for a fresh page; it is a snapshot, not live. It shows:
+
+- **Stage and gates:** where the product is, every gate, what is in flight.
+- **Waiting for your yes:** one list of everything that needs you: gates without a yes, questions,
+  commands the guard stopped (`approvals.md`), and roles stopped by their budget.
+- **The team:** each agent role (see [agents](agents.md)), the cards it holds and its budget.
+- **Cards:** to do, checked out, in review, done and blocked, each with its holder and how long it has
+  held it.
+- **Budget:** tokens spent against each limit. A warning at 80 percent, stopped at 100 percent.
+- **Recent journal rows** and the **latest snapshot**.
+
+Two small rules sit behind it. A card has **one holder**: an agent claims a card before it works on it
+and releases it when the work is merged or dropped. A role has a **budget**: at 100 percent it is not
+dispatched again until you give a new limit. Both are plain files, described in [agents](agents.md).
 
 ## Lanes
 
