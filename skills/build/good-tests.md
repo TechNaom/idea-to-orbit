@@ -87,6 +87,17 @@ an audit or log writer replaced by a stub in every route test, so no test ever w
   shared code imports. Tests run in the development environment, where everything is installed; a test that
   reads each deploy bundle's dependency list catches the one that is missing before the deploy does.
 
+## Rules only the real cloud enforces
+
+An emulator accepts what real permissions refuse. A role that lacks delete or batch-write passes every local
+test and fails on the first click in the live environment. A function that is never attached to its trigger
+passes too, because its code is fine.
+
+- Assert on the synthesised policy: each write path (create, edit, delete) has the permission it uses, and
+  nothing wider. Assert that each handler is wired to its event source.
+- Before a client sees it, click through each write path once on the live environment.
+- A test that answers "does the real service accept this" says so, and one real call backs it.
+
 ## Data shaped like the real thing
 
 Code written against tidy made-up data breaks on the first real record. Before a feature is done, test it with
@@ -98,6 +109,8 @@ data shaped like the real thing:
 - real source documents for anything that parses (a real filing, a real export), not hand-written samples:
   real ones carry formats nobody thinks to write, such as `(1)%` for minus one percent;
 - the empty case and the biggest case, and a page that says why it is empty instead of showing blank sections.
+- a record made before the feature: it has no new field, an old format, no owner. A rule that skips such
+  records (a cache that keeps only records with an owner) keeps re-reading them, and no tidy test shows it.
 
 ## Each test owns its data
 
@@ -123,4 +136,5 @@ with the table above, and run the mutation check yourself.
 | "The draft came with tests, so it is tested." | The tests came from the same writer. Read them, then mutate the code. |
 | "The fake accepts it, so the service will." | Run the write through the service's own serializer or validator, or make one real call. |
 | "It works on the sample data." | Try more than one page, a second kind of entity and a real document. |
+| "The role and wiring are right; the emulator said so." | The emulator does not enforce permissions. Assert on the policy and click each write path live. |
 | "It passes in the full run." | Run it alone. A test that needs another test first is broken. |

@@ -81,4 +81,6 @@ files involved, and reports a cause with evidence. Fixes still go through the no
 | "Two builders can share the card; they will split it." | One card, one holder. The second claim is refused; give the second builder another card. |
 | "The budget is nearly out, but all three are almost done." | A role at 100 percent is not dispatched again. Ask the owner. |
 | "Five at once will be five times faster." | Checks and merges will queue. Three at most. |
+| "Each branch can push its own pipeline; the runner will cope." | A shared runner does not. Two browser suites on one small machine timed out in unrelated tests. Builders commit; one push runs one pipeline, and the heavy job gets a resource group so only one runs at a time. |
+| "A test that writes big files can clean up when the session ends." | A killed or timed-out run never reaches that, and a parallel test controller may never run it. Clean up after each test and at exit, and delete stale folders at the start of the CI job. A full runner disk fails tests that have nothing wrong. |
 | "Skip the checks for the parallel tasks, they were small." | Every task gets both checks, however it was built. |
