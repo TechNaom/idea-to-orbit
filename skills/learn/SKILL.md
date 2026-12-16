@@ -28,6 +28,11 @@ product's sessions; summarise, and quote only the line that shows the pattern. N
 secret or a personal detail from a transcript into the journal or a report either: use the
 placeholders below, because the journal may live in a public repository.
 
+**Candidates.** When the product has a journal, the session-end hook adds short redacted lines
+under `## Candidates` at the end of `JOURNAL.md` (commands that failed and were run again,
+refused tools, repeated errors, owner corrections). Read them with the rest in step 1, group them
+by cause like any other row, and delete a line once it is handled.
+
 ## Steps
 
 1. **Collect.** Every Roadblock, Fix in review, Skipped rule and incident since the last

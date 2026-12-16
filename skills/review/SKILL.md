@@ -16,10 +16,22 @@ with no memory of the work reads what is there.
 | Task check | Does the change do everything the task card asks, and nothing it does not? | After each task is built | `task-check.md` |
 | Code check | Is the code correct, safe, tested and affordable? | After the task check passes | `code-check.md` |
 | Branch check | Do the pieces fit together? | At the end of each milestone, or before a release | `branch-check.md` |
+| Security check | Are there secrets, weak dependencies or the usual web holes? | Before go-live (test flight), and on any change that touches auth, input, secrets or cloud roles | `security-check.md` |
 | Cold read | Where would the next person have to guess? | Before the Blueprint gate (the design), before the Assemble gate (the cards), or before a card goes to a builder | `cold-read.md` |
 
 The task, code and branch checks run in that order: a code check on a change that does the
 wrong thing wastes the review. The cold read runs on documents (the design or the cards), before anything is built.
+
+## Agent types
+
+The plugin ships an agent file for each role (`agents/`, see `docs/agents.md`): `idea-critic`,
+`architecture-checker`, `card-checker`, `builder`, `task-checker`, `code-checker`,
+`build-fixer`, `security-checker`, `release-checker`, `ui-checker` and
+`incident-investigator`. Start the check as that agent type (installed as a plugin, the name is
+`idea-to-orbit:<name>`). A checker is read-only and gets only the artifact and the rules, never
+the conversation or the writer's reasoning, so the writer never approves its own work. If the
+agent type is not available (installed with the install script, or no Agent tool), use a
+general-purpose agent with the brief below, or do the pass yourself as step 4 says.
 
 ## Asking for a check
 
@@ -70,3 +82,5 @@ was meant and change code on the guess.
 | "The reviewer said it's fine, merge." | Read the findings. Check the reviewer saw the full range. |
 | "This finding is just style, ignore it." | Answer it: fixed, wrong or later. Silence is not an answer. |
 | "The reviewer is surely right." | Check it against the code and the card first. |
+| "It's an internal tool, skip the security check." | Internal tools hold real data and sit behind weak logins. Run it. |
+| "The builder can approve its own fix, it is tiny." | The writer never approves. A fresh checker reads the diff. |

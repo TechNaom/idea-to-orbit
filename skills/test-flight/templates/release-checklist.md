@@ -17,6 +17,9 @@ Date: <YYYY-MM-DD>. Commit: <sha>. Decision: **<go | no-go>**
 | End-to-end flows on staging | | |
 | Each outside dependency failed in turn | | |
 | Burst of requests | | |
+| Secret scan of the diff and the history (security-check.md) | | <command and output> |
+| Dependency audit with the stack's own tool | | <command and output> |
+| Web app checklist: login on every route, server-side input checks, no secrets in client code, least-privilege roles, logs without personal data | | <file and line for each, or "not a web app"> |
 | No secrets in repository or history | | |
 | Least-privilege keys | | |
 | Every credential's expiry date recorded, with a warning before it | | |

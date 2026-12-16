@@ -6,6 +6,7 @@ New here? Start with **Getting started**, then read one recipe in **Examples**.
 |---|---|
 | [Getting started](getting-started.md) | You want to install it and run your first stage |
 | [Concepts](concepts.md) | You want to understand stages, gates and the state file |
+| [Agents](agents.md) | You want to know which agent does which job, and why checkers are read-only |
 | [Stage reference](stages.md) | You need the details of one stage: inputs, outputs, gate |
 | [Examples](examples.md) | You want to see real sessions, start to finish |
 | [Existing projects](existing-projects.md) | Your product already has code, or is already live |

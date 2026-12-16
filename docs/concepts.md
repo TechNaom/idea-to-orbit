@@ -93,6 +93,35 @@ A product has one of two profiles, set in Ignite:
 | Compliance | Note any law that applies | A control mapping, data classification, audit log, no personal data in logs |
 | Release | `main` deploys | A work branch, then staging, then prod after approval |
 
+## Strictness
+
+Separate from the startup and enterprise profiles, a product runs at one of two strictness levels:
+
+| | strict (the default) | light |
+|---|---|---|
+| Meant for | A release, anything real users touch | R&D, a spike, a throwaway |
+| Command guard | Blocks the risky command; Claude asks you | Warns Claude; the command runs |
+| Gates | Every gate needs its own yes | You may approve several named gates in one yes; each is still recorded |
+
+Set it with `ORBIT_PROFILE=light` in the environment (this wins), or a `- Strictness: light`
+line under Current in `STATE.md`. Anything else, or nothing, means strict. The session-start
+hook says which one is active. The test-first rule, evidence rule and the rest do not change.
+
+## Hooks
+
+Four hooks come with the plugin:
+
+- **session-start** tells Claude the stage, the strictness and the rules, and shows the last saved snapshot.
+- **pre-tool-guard** (before any Bash or PowerShell command) stops force-push, a push straight
+  to main or master, `git reset --hard` on a shared branch, a recursive delete of the repository
+  root or your home folder, `--no-verify`, and adding `.env` or key files, until you say yes.
+- **save-state** (before a compaction and at session end) adds a short snapshot to `## Snapshots`
+  in `STATE.md`: stage, task, number of uncommitted files, last commit. Only the last five are kept.
+- **collect-lessons** (at session end) adds redacted candidate lessons to `## Candidates` in
+  `JOURNAL.md` for the learn skill to group. It needs Python 3 and does nothing without a journal.
+
+All four do nothing in a repository that has no `docs/orbit/` product, and none can block a session.
+
 ## Lanes
 
 Once a product is past Build, new work runs in a lane instead of moving the whole product back
