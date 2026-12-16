@@ -17,7 +17,9 @@ first; the release commit is that merge.
 
 ## Steps
 
-Fill in `docs/orbit/release.md` from `templates/release-checklist.md` as you go. Every line
+Fill in `docs/orbit/release.md` from `templates/release-checklist.md` as you go. The
+`release-checker` agent can then read it, read-only, and say which lines have no evidence on
+the release commit. It does not decide go; the owner does. Every line
 needs evidence: a command and its output, a link to a CI run, or a screenshot.
 
 1. **Requirements:** for each requirement ID, run its acceptance check. Pass or fail, with
@@ -34,9 +36,13 @@ needs evidence: a command and its output, a link to a CI run, or a screenshot.
 4. **Failure and load:** kill or block each outside dependency in turn and confirm the
    failure path in `architecture.md` really happens. Send a burst of requests and confirm
    limits, retries and timeouts hold.
-5. **Security:** no secrets in the repository or its history; least-privilege keys;
-   every credential's expiry date known, with a warning set before it; inputs validated;
-   dependencies scanned, with the scan blocking. In the enterprise profile, also: the
+5. **Security:** run the review skill's `security-check.md` with the `security-checker`
+   agent, and paste its report into the release record as evidence: a secret scan of the diff
+   and of the history; a dependency audit with the stack's own tool; and, for a web app, the
+   short checklist (a login check on every route, input validated on the server, no secrets in
+   client code, least-privilege cloud roles, logs without personal data). Also: every
+   credential's expiry date known, with a warning set before it, and the dependency scan
+   blocking in CI. A must-fix finding is a no-go. In the enterprise profile, also: the
    control mapping in `architecture.md` checked against what is built, no personal data or
    secrets in logs, and a passive security scan of the deployed staging site.
 6. **AI** (when the product calls a model): the eval suite runs on the release commit
@@ -75,6 +81,9 @@ needs evidence: a command and its output, a link to a CI run, or a screenshot.
 | "Nothing was left untested." | Write 'nothing' only after looking. Most releases have something. |
 | "The owner needs this live tomorrow, mark it go." | Give the honest decision. The owner may accept a risk in writing; you never hide one. |
 | "It's a small release, skip the cost check." | Small releases still add loops, retries and calls. Check the estimate. |
+| "It's an internal tool, skip the security check." | Internal tools hold real data behind weak logins. Run the check; the owner may accept a risk in writing. |
+| "We scanned the code, history is old news." | A secret deleted in a later commit is still in the history. Scan both. |
+| "The security checker found nothing, so it's secure." | It lists what it did not check. Read that list. |
 | "That scan is reported only, but it's green." | Green by luck is not a gate. Make it block, or write why it may not. |
 | "The evals passed last week." | Run them on the release commit, against the live model. Models and prompts drift. |
 
@@ -85,8 +94,9 @@ Exit list:
 - [ ] The full suite and CI are green on the release commit; every CI job allowed to fail is
   blocking, or has a written reason and an owner.
 - [ ] Each outside dependency was failed in turn, and a burst was sent; the failure paths held.
-- [ ] No secrets in the repository or its history; credential expiry dates and warnings set;
-  dependency scan blocking. Enterprise: the control mapping checked against what is built.
+- [ ] The security check ran (`security-check.md`), its report is in the release record:
+  no secrets in the diff or history, dependency audit clean or each finding explained, web
+  checklist done; credential expiry dates and warnings set; dependency scan blocking. Enterprise: the control mapping checked against what is built.
 - [ ] If the product calls a model: the evals passed every bar on the release commit.
 - [ ] If the product has a UI: browser tests for every screen and role, and the owner's
   screen checklist done, with what they found recorded.

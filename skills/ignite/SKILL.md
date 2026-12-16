@@ -62,7 +62,8 @@ The idea in any form: a sentence, a voice note transcript, a list, an existing d
 5. Write `docs/orbit/prd.md` from `templates/prd.md`. Every requirement gets an ID
    (R1, R2, ...) and an acceptance check, so later stages can trace it.
 6. **Cold read.** Send `brief.md` and `prd.md` to a fresh agent with the review skill's
-   `cold-read.md` (the design version). It lists where someone designing the product would have
+   `cold-read.md` (the design version), and to the `idea-critic` agent, which argues against
+   the brief (weak assumptions, missing users and measures). It lists where someone designing the product would have
    to guess: modes nobody named (another tool calling it, nobody present to answer), outside
    services and their prices, how the parts fit together, security and privacy of the input.
    Answer every important question in the documents themselves, not in chat.

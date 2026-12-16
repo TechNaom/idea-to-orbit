@@ -48,6 +48,19 @@ How they hold:
   card, then checked by two more: one against the card, one for code quality. Each
   milestone gets a review as a whole.
 
+- **A command guard** stops force-push, a push straight to main, `git reset --hard` on a shared
+  branch, a recursive delete of the repository root or home, `--no-verify` and adding `.env` or
+  key files until you say yes. A light **strictness** profile (`ORBIT_PROFILE=light`) turns the
+  block into a warning for R&D.
+- **Eleven agent files** (`agents/`, [table](docs/agents.md)) for the roles the stages hand out:
+  an idea critic, architecture, card, task, code, security, release and UI checkers, an incident
+  investigator, a builder and a build fixer. Checkers are read-only and see only the artifact.
+- **A security check before go-live:** a secret scan of the diff and history, a dependency audit and
+  a short web checklist, with the evidence in the go/no-go record.
+- **State survives compaction:** a snapshot of the stage, task and uncommitted files is saved
+  before a compaction and at session end, and shown at the next start. Lesson candidates from a
+  session are collected into the journal, redacted, for the learn skill.
+
 ## Helper skills
 
 | Skill | Use it when |

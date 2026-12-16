@@ -23,6 +23,28 @@ The session-start hook did not run or found no `STATE.md`. Check:
 - Run the hook by hand from the repository root. It should print one line of JSON:
   `bash "<plugin folder>/hooks/run.cmd" session-start`
 
+## The guard blocked a command
+
+The pre-tool-guard hook stops a few commands that are hard to undo. It tells Claude which rule
+was hit; Claude should ask you for a yes in the conversation. The rules are `force-push`,
+`protected-push` (main, master, and the Release branch in `STATE.md`), `hard-reset` (on a
+shared branch, or to `origin/...`), `recursive-delete` (the repository root, your home, `.git`,
+a drive root), `no-verify` and `secret-file` (`.env`, `*.pem`, `*.key`, `id_rsa` and similar;
+`.env.example` is fine). `git push --force-with-lease` to your own feature branch, and
+`rm -rf node_modules`, go through.
+
+- After your yes, Claude runs the same command with a comment at the end, such as
+  `git push --force-with-lease origin main # orbit-allow: protected-push`. The comment names
+  one rule; it must be a real comment, not text inside a quote.
+- For R&D, set `ORBIT_PROFILE=light` (or `- Strictness: light` in `STATE.md`): the guard then
+  warns instead of blocking. `ORBIT_GUARD=off` turns it off. `ORBIT_PROTECTED_BRANCHES="main trunk"`
+  changes the protected branch names.
+- The guard splits a command like a shell does, so words inside a quoted commit message are not
+  matched. It cannot see inside a script file or a variable, so it is a safety net, not a wall.
+- Hooks that read the session end (`save-state`, `collect-lessons`) need the same Git Bash as the
+  session-start hook on Windows; `collect-lessons` also needs `python`, `python3` or `py` (a
+  Python 3 that really runs, not the Store shortcut) and does nothing without one.
+
 ## Claude refuses to skip the tests
 
 That is the build stage's rule. If you really want to skip a test for one change, say so

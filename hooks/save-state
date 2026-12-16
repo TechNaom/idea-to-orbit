@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Idea to Orbit: PreCompact and SessionEnd hook.
+# Appends one short dated snapshot to the "## Snapshots" section of docs/orbit/STATE.md (stage, the
+# task in progress, number of uncommitted files, last commit) so the session-start hook can bring it
+# back after a compaction or in the next session. It does nothing when the repository has no
+# STATE.md. A snapshot that says the same as the last one is skipped. Text is redacted, each line is
+# cut to 300 characters, and only the last ORBIT_SNAPSHOTS_KEEP (default 5) snapshots are kept.
+# It never blocks a session: any problem ends quietly.
+
+set -u
+here="$(cd "$(dirname "$0")" && pwd)"
+. "$here/lib/common.sh"
+
+read_input
+project="$(orbit_project)"
+state="$project/docs/orbit/STATE.md"
+[ -f "$state" ] || exit 0
+
+case "$(json_field hook_event_name)" in
+  PreCompact) event="compact" ;;
+  SessionEnd) event="end" ;;
+  *) event="manual" ;;
+esac
+
+stage=$(state_field Stage)
+task=$(state_field Task)
+if [ -z "$task" ]; then
+  task=$(awk '/^## .*[Ii]n flight/ { on = 1; next } /^## / { on = 0 }
+    on && /^- / && !/^- [Nn]one/ { sub(/^- /, ""); print; exit }' "$state" | tr -d '\r')
+fi
+changed="n/a"; last="none"
+if git -C "$project" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  changed=$(git -C "$project" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
+  last=$(git -C "$project" log -1 --format='%h %s' 2>/dev/null || true)
+  [ -n "$last" ] || last="none"
+fi
+
+body="stage: ${stage:-unknown}; task: ${task:-none recorded}; uncommitted files: ${changed}; last commit: ${last}"
+body=$(printf '%s' "$body" | tr '\r\n\t|' '    ' | redact | cut -c1-300)
+
+# The same snapshot again is not saved again.
+previous=$(awk '/^## Snapshots/ { on = 1; next } /^## / { on = 0 } on && /^- / { l = $0 } END { print l }' "$state" | tr -d '\r')
+[ "${previous#*| }" = "$body" ] && exit 0
+
+now="${ORBIT_NOW:-$(date -u '+%Y-%m-%d %H:%M UTC')}"
+keep="${ORBIT_SNAPSHOTS_KEEP:-5}"
+case "$keep" in ''|*[!0-9]*) keep=5 ;; esac
+update_section "$state" "## Snapshots" "$keep" \
+  "Saved by the PreCompact and SessionEnd hooks. The session-start hook shows the last one. Only the last ${keep} are kept." \
+  "- ${now} (${event}) | ${body}" || true
+exit 0

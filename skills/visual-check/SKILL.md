@@ -47,6 +47,10 @@ commits):
 5. Keep the accessibility checks green: contrast, focus visible, names for controls. A look
    that fails them is not done either.
 
+Give the screenshot pair and the approved design to the `ui-checker` agent (read-only, with
+accessibility basics: contrast, focus order, labels, keyboard use). Its report is evidence;
+the owner still looks.
+
 ## Red flags: stop if you think
 
 | Thought | What to do instead |

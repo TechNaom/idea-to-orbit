@@ -69,6 +69,10 @@ both checks, then release it), **feature** (a short ignite for the feature, card
 release) or **hotfix** (stabilise first, then the fix lane, then an RCA). List it under
 **In flight** in `STATE.md`. Never patch the live product directly.
 
+For the cause of an incident, use the `incident-investigator` agent. Give it only the symptom,
+the logs and how to reproduce it, never your guess at the cause: it forms its own, and a
+second opinion that starts from yours is not one.
+
 ## Retiring a product or an agent
 
 Switching something off is a change to a live product, with the owner's yes. Write
