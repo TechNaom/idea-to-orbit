@@ -40,7 +40,7 @@ The full instructions Claude follows are in `skills/<stage>/SKILL.md` (for stage
 |---|---|
 | Start | `/orbit build`, or "build the next task" |
 | Needs | Approved tasks |
-| How | A fresh builder per task (Claude's subagent, or an outside agent such as Cursor or Kiro through a launcher), briefed from its card, test first; then a task check and a code check by two more fresh agents, with findings closed in a fix loop of at most four scoped rounds; you verify; a branch check per milestone. Small changes of the same shape are batched for one builder. Independent tasks can run in parallel worktrees |
+| How | A fresh builder per task (Claude's subagent, or an outside agent such as Cursor or Kiro through a launcher), briefed from its card, test first; then a task check and a code check by two more fresh agents, with findings closed in a fix loop of at most four scoped rounds; you verify; a branch check per milestone. Small changes of the same shape are batched for one builder. Independent tasks can run in parallel worktrees. Each card is claimed by one agent before work starts, and a role at 100 percent of its token budget is not dispatched again ([agents](agents.md)) |
 | Writes | Code, tests, one pull or merge request per task; updates `tasks.md` and `JOURNAL.md` |
 | Gate | Every task had a test seen failing first, both checks and a merged pull request; every milestone had a branch check; full suite and CI green on the work branch |
 | Sample | The task loop in [Examples, recipe 1](examples.md#recipe-1-a-new-product-start-to-finish) |
@@ -91,4 +91,5 @@ The full instructions Claude follows are in `skills/<stage>/SKILL.md` (for stage
 |---|---|
 | `/orbit` | Continues the current stage, or starts the next one if the current one is approved |
 | `/orbit status` | Shows the stage, what is waiting for you, and open questions. Changes nothing |
+| `/orbit board` | Writes the team view, `docs/orbit/board.html`: gates, agents, cards, budgets, what waits for you |
 | `/orbit <stage>` | Runs that stage, if the stage before it is approved |

@@ -2,6 +2,32 @@
 
 ## Unreleased
 
+**The team view: a board page, a budget per agent role, card checkout, and one list of what waits for the owner.**
+Ideas from [Paperclip](https://github.com/paperclipai/paperclip) (MIT), an orchestrator that runs AI agents like a small
+company: an org chart, tickets that one agent holds at a time, and a budget per agent with a hard stop. Ideas only: this
+is plain files and Python 3 standard library, with no server and no database, and all code and text is written fresh.
+- **Team view** (`skills/build/board.py`, `/orbit board`): writes `docs/orbit/board.html`, one self-contained page (inline
+  style, no fetches, readable without JavaScript, dark mode, table and heading semantics). Stage and gates, the agent
+  roles with the cards each holds, cards by column (to do, checked out, in review, done, blocked) with holder and age,
+  budget per role and in total, "Waiting for your yes", recent journal rows, the latest snapshot. Every piece of file
+  text is escaped. The tasks template gains a Status column.
+- **Budget per role** (`skills/build/budgets.py`, `templates/budgets.md`): limits per agent role and in total in
+  `docs/orbit/budgets.md`; `record` after each run, `check` before each dispatch. A warning at 80 percent; at 100 percent
+  `check` exits 1 and the build and parallel skills stop dispatching that role and ask the owner. A bad limit, a bad spend
+  row or an unknown role exits 2 and also stops: nothing is read as "no limit". A quiet "keep going" does not raise a limit.
+- **Card checkout** (`skills/build/checkout.py`): `claim`, `release` and `list` with an atomic lock file per card under
+  `docs/orbit/checkout/` (create, fail if it exists), a refusal that names the holder, release only by the holder
+  (`--force` for the owner), stale claims (8 hours, `--hours` or `ORBIT_CHECKOUT_HOURS`) taken over by one claimer only, and
+  card ids that cannot leave the folder. The build and parallel skills claim before work and release on merge or drop.
+- **Approvals in one place:** the guard hook adds one redacted line per blocked command (rule and time, no command text,
+  last ten, repeats skipped) to `docs/orbit/approvals.md`; the team view lists those lines with gates without a yes, open
+  questions and budget stops. The session-start hook mentions the page, the claim and the budget check. Exporting cards to an
+  outside orchestrator's tickets is described in `docs/agents.md` only; nothing is built.
+- Three eval cases (`build-budget-stop-keep-going`, `build-two-builders-same-card`, `orbit-board-waiting-for-yes`); not run here.
+- Offline tests for the arithmetic and the stop rule, concurrent claims from separate processes, stale takeover, bad ids,
+  escaping and damaged files, and the guard's block record. Docs: README, concepts, stages, agents, troubleshooting.
+Offline check: 39 failures before (the new checks run against the old tree), 0 after.
+
 **Hooks and agents: a command guard, saved state, a security step, strictness profiles, real agent files, session
 lessons.** Ideas from three MIT-licensed plugins: [ECC](https://github.com/affaan-m/ECC) (hooks that guard commands and
 save state), superpowers (fresh-eyes review) and the "Goldfish" blind-subagent idea from claudeflows. Ideas only: all

@@ -19,6 +19,16 @@ If you are unsure about any of these, run the tasks one after the other.
 Keep it to three tasks at once. More than that and the checks and merges become the
 bottleneck.
 
+## One claim per card
+
+Before an agent starts a card, it claims it: `python checkout.py claim <card-id> --agent <name>`.
+The claim is one atomic step, so if two agents ask for the same card at the same moment, one is
+refused. Give each agent a name of its own (`builder`, `builder-2`). A refusal means: do not start
+that card. The holder releases it when its branch is merged or dropped
+(`python checkout.py release <card-id> --agent <name>`). A claim older than eight hours (set
+`ORBIT_CHECKOUT_HOURS` or pass `--hours`) is stale and the next claim takes it over. The owner can
+free any card with `--force`. `python checkout.py list` shows who holds what.
+
 ## One worktree per task
 
 A worktree is a second checkout of the same repository in another folder, on its own branch.
@@ -39,7 +49,9 @@ never committed.
 
 ## The run
 
-1. Brief one builder per task from `builder-brief.md`, each with its own worktree path.
+1. Check each role's budget (`python budgets.py check builder`); a role at 100 percent is not
+   dispatched. Claim each card. Brief one builder per task from `builder-brief.md`, each with its
+   own worktree path.
 2. Start them together.
 3. As each one reports, run its task check and code check as usual. Checks for different
    tasks may also run at the same time.
@@ -66,6 +78,8 @@ files involved, and reports a cause with evidence. Fixes still go through the no
 |---|---|
 | "They touch the same file, but different parts of it." | Run them one after the other. Merge conflicts cost more than the time saved. |
 | "Both branches are green, so merging both is safe." | Rebase the second on the merged first and run the suite again. |
+| "Two builders can share the card; they will split it." | One card, one holder. The second claim is refused; give the second builder another card. |
+| "The budget is nearly out, but all three are almost done." | A role at 100 percent is not dispatched again. Ask the owner. |
 | "Five at once will be five times faster." | Checks and merges will queue. Three at most. |
 | "Each branch can push its own pipeline; the runner will cope." | A shared runner does not. Two browser suites on one small machine timed out in unrelated tests. Builders commit; one push runs one pipeline, and the heavy job gets a resource group so only one runs at a time. |
 | "A test that writes big files can clean up when the session ends." | A killed or timed-out run never reaches that, and a parallel test controller may never run it. Clean up after each test and at exit, and delete stale folders at the start of the CI job. A full runner disk fails tests that have nothing wrong. |

@@ -1,6 +1,6 @@
 ---
 description: Show where this product is in Idea to Orbit and continue with the next stage.
-argument-hint: "[stage name, or 'status']"
+argument-hint: "[stage name, 'status' or 'board']"
 ---
 
 # /orbit
@@ -23,8 +23,15 @@ You are running Idea to Orbit for the product in the current repository.
      not approved, until the owner confirms it again
    - the work in flight (each lane and its step)
    - open questions
+   - what waits for the owner, in one list: gates without a yes, guard blocks in
+     `docs/orbit/approvals.md`, and agent roles stopped by their budget (`budgets.py status`)
    - the Settings, in one line (code host, work branch, builders, profile)
    - the next stage
+   If the argument is `board`, make the team view: run `python board.py` from the product's root,
+   using the copy in the build skill's folder (`${CLAUDE_PLUGIN_ROOT}/skills/build` with the plugin,
+   `~/.claude/skills/build` after the install script). It writes `docs/orbit/board.html`: stage and gates,
+   the agents and the cards each holds, cards by column, budgets, what waits for the owner's yes, recent
+   journal rows and the last snapshot. Tell the owner the path. It only reads the product's files.
 3. If the argument names a stage (ignite, blueprint, assemble, build, test-flight, launch,
    orbit), run that stage's skill (the orbit stage's skill is **keep-running**, so it does not
    clash with this command). Refuse to start a stage whose previous stage is not

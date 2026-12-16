@@ -57,6 +57,10 @@ How they hold:
   investigator, a builder and a build fixer. Checkers are read-only and see only the artifact.
 - **A security check before go-live:** a secret scan of the diff and history, a dependency audit and
   a short web checklist, with the evidence in the go/no-go record.
+- **A team view:** `/orbit board` writes one HTML page, `docs/orbit/board.html`, with the stage and
+  gates, the agents and the cards each holds, cards by column, token budgets, and everything that
+  waits for your yes. A limit per agent role stops dispatching that role at 100 percent, and a card
+  has one holder at a time. No server, no database: plain files and Python 3.
 - **State survives compaction:** a snapshot of the stage, task and uncommitted files is saved
   before a compaction and at session end, and shown at the next start. Lesson candidates from a
   session are collected into the journal, redacted, for the learn skill.
@@ -129,6 +133,10 @@ docs/orbit/
   architecture.md     the design, with diagrams
   adr/                one file per architecture decision
   tasks.md            the ordered task list
+  board.html          the team view: cards, holders, budgets and what waits for you (made by /orbit board)
+  budgets.md          token limits per agent role and for the whole product, and the spend so far
+  approvals.md        commands the guard stopped, waiting for your yes
+  checkout/           one small file per card that an agent is working on
   release.md          the release gate checklist and its result
   deploy-plan.md      where and how it runs, what it costs
   runbook.md          how it is watched, healed and rolled back

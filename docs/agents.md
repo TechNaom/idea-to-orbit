@@ -33,8 +33,68 @@ file here is written fresh.
 | `ui-checker` | visual-check | Screenshots against the approved design, accessibility basics | No |
 | `incident-investigator` | Orbit | Finds the cause from the symptom, logs and a repro only, never the main session's guess | No |
 
+## Budgets: a limit per role
+
+The owner can cap the tokens each role may use, and the whole product, in `docs/orbit/budgets.md`
+(copy `skills/build/templates/budgets.md`). Tokens are fresh tokens, as the token meter counts them.
+
+```
+python skills/build/budgets.py record builder 42000 --task T3   # after each run
+python skills/build/budgets.py check builder                    # before each dispatch
+python skills/build/budgets.py status
+```
+
+| `check` exits | Meaning | What the skill does |
+|---|---|---|
+| 0 | Within budget (a `WARN` line at 80 percent) | Dispatch; tell the owner about a warning |
+| 1 | The role, or the whole product, is at 100 percent or more | Do not dispatch that role. Say which limit, ask the owner for a new number or to stop |
+| 2 | The file or the role name cannot be read (a limit of 0 or below, a word instead of a number, an unknown role) | Same as 1: fix the file first |
+
+No file means no limits. A bad line is never read as "no limit": it stops the dispatch until it is
+fixed. When the owner says to go on, they give a new number; it goes in `budgets.md` with a Decision
+row in the journal. "Keep going" without a number does not raise a limit.
+
+## Checkout: one holder per card
+
+An agent claims a card before it works on it, and releases it when the work is merged or dropped:
+
+```
+python skills/build/checkout.py claim T5 --agent builder-2
+python skills/build/checkout.py release T5 --agent builder-2
+python skills/build/checkout.py list
+```
+
+The claim is a small file, `docs/orbit/checkout/t5.lock`, created in one atomic step: of two agents that
+claim at the same moment, one wins and the other is told who holds the card. Give every running agent
+its own name (`builder`, `builder-2`); the part before a trailing number is its role. Only the holder
+releases a card (the owner may use `--force`). A claim older than eight hours is stale and the next
+claim takes it over; change that with `--hours` or `ORBIT_CHECKOUT_HOURS`. Card ids are letters, digits,
+`-` and `_` only, so a name like `../x` is refused.
+
+## Waiting for your yes, in one place
+
+Everything that needs the owner is listed under **Waiting for your yes** in the team view. It comes
+from four places, all plain files:
+
+| Kind | Source |
+|---|---|
+| Gate | A gate in `STATE.md` that is waiting for approval, needs review, or says approved with no recorded yes |
+| Question | Open questions in `STATE.md` |
+| Guard block | A line in `docs/orbit/approvals.md`, added by the guard hook when it blocks a command |
+| Budget stop | A role or the total at 100 percent in `budgets.md`, or a budget file that cannot be read |
+
+The page cannot tell whether an approved document changed since its yes; `/orbit status` checks
+that by hashing the files.
+
+## Later: other orchestrators
+
+Not built. A later version could export `tasks.md` cards as tickets for an outside agent
+orchestrator, and read their status back into the card column. The card file format (an ID, a title,
+a size, dependencies, a status) is already plain enough to map.
+
 ## Without the plugin
 
-The install script copies the skills, `/orbit` and the session-start hook, not the agent files.
+The install script copies the skills, `/orbit` and the session-start hook, not the agent files (the team
+view then lists the same eleven role names without their job text).
 The skills then say to use a general-purpose agent with the same brief (the briefs are in
 `skills/review/` and `skills/build/`), or to do the pass yourself as a separate step.

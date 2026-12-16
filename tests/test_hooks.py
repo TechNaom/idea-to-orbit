@@ -309,6 +309,51 @@ class GuardTests(unittest.TestCase):
 
 
 @unittest.skipUnless(BASH, "bash not found")
+class BlockRecordTests(unittest.TestCase):
+    """A blocked command leaves one line in docs/orbit/approvals.md for the team view."""
+
+    def blocks(self, repo: pathlib.Path) -> list:
+        text = (repo / "docs" / "orbit" / "approvals.md").read_text(encoding="utf-8")
+        return [l for l in text.split("## Guard blocks", 1)[-1].splitlines() if l.startswith("- ")]
+
+    def test_a_block_is_recorded_once_and_redacted(self):
+        repo = make_repo("repo-rec", "feature/rec", state_text())
+        cmd = "git push --force origin feat --token ghp_" + "A" * 20
+        for _ in range(2):  # the same retry does not add a second line
+            self.assertEqual(rule_of(guard(cmd, repo, {"ORBIT_NOW": "2026-12-01 10:00 UTC"})), "force-push")
+        lines = self.blocks(repo)
+        self.assertEqual(len(lines), 1, lines)
+        self.assertIn("2026-12-01 10:00 UTC | force-push", lines[0])
+        self.assertNotIn("ghp_", lines[0])
+        self.assertEqual(rule_of(guard("git commit -m x --no-verify", repo)), "no-verify")
+        self.assertEqual(len(self.blocks(repo)), 2)
+
+    def test_only_the_last_few_are_kept(self):
+        repo = make_repo("repo-rec-keep", "feature/rec", state_text())
+        for cmd in ["git push --force origin feat", "git commit --no-verify -m x", "git add .env", "git reset --hard origin/main"]:
+            guard(cmd, repo, {"ORBIT_BLOCKS_KEEP": "3"})
+        lines = self.blocks(repo)
+        self.assertEqual(len(lines), 3)
+        self.assertNotIn("force-push", " ".join(lines))
+        self.assertIn("hard-reset", lines[-1])
+
+    def test_nothing_written_without_a_product_or_when_allowed_or_light(self):
+        plain = make_repo("repo-rec-none", "feature/rec")
+        self.assertEqual(rule_of(guard("git push -f origin feat", plain)), "force-push")
+        self.assertFalse((plain / "docs").exists())
+        repo = make_repo("repo-rec-ok", "feature/rec", state_text())
+        guard("git push -f origin feat # orbit-allow: force-push", repo)
+        guard("git push -f origin feat", repo, {"ORBIT_PROFILE": "light"})
+        guard("git status", repo)
+        self.assertFalse((repo / "docs" / "orbit" / "approvals.md").exists())
+
+    def test_an_unwritable_file_never_changes_the_block(self):
+        repo = make_repo("repo-rec-bad", "feature/rec", state_text())
+        (repo / "docs" / "orbit" / "approvals.md").mkdir()  # a folder where the file should be
+        self.assertEqual(rule_of(guard("git push -f origin feat", repo)), "force-push")
+
+
+@unittest.skipUnless(BASH, "bash not found")
 class SnapshotTests(unittest.TestCase):
     def snap(self, repo, event="PreCompact", env=None):
         return run_hook("save-state", {"hook_event_name": event, "session_id": "s1"}, repo, env)

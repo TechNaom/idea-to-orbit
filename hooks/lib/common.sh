@@ -89,3 +89,26 @@ update_section() {
   cat "$tmp" > "$file"
   rm -f "$tmp"
 }
+
+# record_block <rule> <what>: one line about a blocked command under "## Guard blocks" in
+# docs/orbit/approvals.md, so the team view can list what waits for the owner's yes. Only in a product
+# (docs/orbit/ exists). Redacted, cut to 200 characters, the last ORBIT_BLOCKS_KEEP (default 10) kept.
+# Any problem ends quietly: the block itself must still happen.
+record_block() {
+  local dir file body now keep previous
+  dir="$(orbit_project)/docs/orbit"
+  [ -d "$dir" ] || return 0
+  file="$dir/approvals.md"
+  if [ ! -f "$file" ]; then
+    printf '# Approvals\n\nWhat waits for the owner. The guard hook adds a line here when it blocks a command. Delete a line\nonce you have answered it. The team view (board.html) lists these.\n' > "$file" 2>/dev/null || return 0
+  fi
+  body=$(printf '%s | %s' "$1" "$2" | tr '\r\n\t|' '    ' | redact | cut -c1-200)
+  previous=$(awk '/^## Guard blocks/ { on = 1; next } /^## / { on = 0 } on && /^- / { l = $0 } END { print l }' "$file" | tr -d '\r')
+  [ "${previous#*| }" = "$body" ] && return 0
+  now="${ORBIT_NOW:-$(date -u '+%Y-%m-%d %H:%M UTC')}"
+  keep="${ORBIT_BLOCKS_KEEP:-10}"
+  case "$keep" in ''|*[!0-9]*) keep=10 ;; esac
+  update_section "$file" "## Guard blocks" "$keep" \
+    "Commands the guard stopped. Only the last ${keep} are kept." \
+    "- ${now} | ${body}" 2>/dev/null || true
+}

@@ -45,6 +45,23 @@ a drive root), `no-verify` and `secret-file` (`.env`, `*.pem`, `*.key`, `id_rsa`
   session-start hook on Windows; `collect-lessons` also needs `python`, `python3` or `py` (a
   Python 3 that really runs, not the Store shortcut) and does nothing without one.
 
+## The team view is empty or out of date
+
+`board.html` is a snapshot. Run `/orbit board` (or `python skills/build/board.py` from the product's
+root) for a fresh one; it only reads the product's files. It needs Python 3 and a `docs/orbit/STATE.md`.
+No cards means `tasks.md` has no table with an `ID` and a `Task` column. No budget section means there
+is no `budgets.md`. Cards show as checked out only while a claim file exists in `docs/orbit/checkout/`.
+
+## An agent says a card is held, or a role is stopped
+
+- **A card is held** by an agent that is gone: run `python skills/build/checkout.py list`. A claim older
+  than eight hours is stale and the next claim takes it over. To free it sooner, the owner runs
+  `release <card-id> --agent <holder> --force`.
+- **A role is stopped by its budget**: `python skills/build/budgets.py status` shows the numbers. Raise
+  the limit in `docs/orbit/budgets.md` (and add a Decision row to the journal), or stop. Exit code 2
+  from `check` means the file itself has a bad line (a limit of 0, a word, an unknown role); the
+  message names the line. Fix it; it is not read as "no limit".
+
 ## Claude refuses to skip the tests
 
 That is the build stage's rule. If you really want to skip a test for one change, say so

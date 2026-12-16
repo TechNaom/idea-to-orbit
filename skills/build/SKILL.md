@@ -67,6 +67,15 @@ model is built by one, so the build has its own guards (N7 to N10 in the PRD):
   solo and gets **one combined check** (task and code, in one fresh agent on a smaller model);
   M tasks and any CI, security, money or UI change keep the two separate checks. Briefs point to
   the card file instead of pasting documents; checkers get the diff and the card only.
+- **Budget per role, with a hard stop:** the owner can set a limit for each agent role and for the
+  whole product in `docs/orbit/budgets.md` (from `templates/budgets.md`). After every agent run,
+  record its fresh tokens: `python budgets.py record <role> <tokens> --task T3` (this folder). Before
+  every dispatch, run `python budgets.py check <role>`. It exits 0 (a `WARN` line at 80 percent: tell
+  the owner), 1 at 100 percent of the role's limit or the total, and 2 when the file or the role name
+  cannot be read. On 1 or 2 **do not dispatch that role**: say which limit was hit and ask the owner
+  to raise it or stop. If the owner says to go on, that is a decision: ask for the new number, write it
+  in the file and add a Decision row to `JOURNAL.md`, then dispatch. "Keep going" without a number, or
+  "don't bother me with budgets", does not raise a limit. No budget file means no limits.
 - **At the limit:** stop cleanly with the work saved (uncommitted is fine, recorded in
   `STATE.md`), and resume the same agent after the reset rather than starting a new one.
 - Over budget: record why in the ledger; the learn skill looks at those rows first.
@@ -76,7 +85,11 @@ model is built by one, so the build has its own guards (N7 to N10 in the PRD):
 
 ## The loop, for each task
 
-1. **Pick** the next task whose dependencies are done. Say which one and why.
+1. **Pick** the next task whose dependencies are done. Say which one and why. **Claim it:**
+   `python checkout.py claim <card-id> --agent <role>` (this folder; give each running agent its own
+   name, such as `builder` and `builder-2`). If it refuses, another agent holds the card: do not
+   start it, pick another. The claim stops with the merge or when the task is dropped (step 11).
+   The team view (`board.html`, made by `board.py`) shows who holds what.
 2. **A model setting?** If the task adds or changes a setting sent to a model (temperature,
    top_p, tools, a response format, a model ID), make one real call to that model with the
    setting before anything pins it in a test or a config, and quote the reply. If this
@@ -137,7 +150,8 @@ model is built by one, so the build has its own guards (N7 to N10 in the PRD):
    branch, run the whole suite on the merged result before pushing, even for a single task: a
    change that passes on its branch can fail with what was merged before it. Close the task's issue with a
    link to the pull request.
-11. **Record:** mark the task done in `tasks.md`, add a line to the log in `STATE.md` and a
+11. **Record:** release the card (`python checkout.py release <card-id> --agent <role>`), also when
+    the task is abandoned. Mark the task done in `tasks.md` (its Status column), add a line to the log in `STATE.md` and a
     row to `JOURNAL.md`. If you or a check fixed something the builder missed, record it as
     **Fix in review**: what was missed, by whom, and why. Those rows show where the cards or
     the checks need to improve.
@@ -185,6 +199,8 @@ prompts them, so do not start the next step until they are done.
 | "The shared runner is slow; push every change with CI skipped." | Skip CI only while the shared runner is busy, and say so. At least one full pipeline runs per milestone (or per working day) on the newest commit, read to its end, before the milestone closes: skipped pipelines hide failures only CI can find. |
 | "The brief check printed a failure, but the builder started; it will cope." | Stop it. The check is a gate: its failure stops the launch, its output is shown, and no `\| tail` sits between it and `&&`. Fix the brief, check again, then launch. |
 | "The task only changes the look; the tests cover it." | Tests prove behaviour. Use the visual-check skill: brief the reference's built styles and screenshots, and compare a screenshot side by side before done. |
+| "The budget check says stop, but the task is nearly done." | Do not dispatch. Tell the owner which limit was hit and ask. Only the owner raises a limit, and the new number goes in `budgets.md`. |
+| "The claim was refused, but our changes will not clash." | The refusal is the rule. Pick another card, or ask the owner to release it. |
 | "It's a one-line change, it doesn't need a test." | One-line changes break production too. Write the test. |
 | "I'll write the tests after, it's faster." | Tests written after code pass by design and prove nothing. Delete the code, write the test. If the owner insists on keeping it, write the tests from the card (not from the code), run the mutation check, and record the skip. |
 | "I already know it works, I tested it by hand." | A manual check is gone the moment you close the terminal. Turn it into a test. |
