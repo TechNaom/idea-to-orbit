@@ -36,6 +36,13 @@ not apply to this task.>
   and is green now. <If the full suite is slow: run these test files instead: <list>; the
   supervisor runs the full suite.>
 - Tests that read the files you change: <every one, from a repository-wide search>. Run them.
+- Guard tests (rules that scan every file: build standard, inline styles, raw colours, region or account
+  literals, secret patterns, docs tools): <their commands>. Run them in full, whatever you changed. A focused
+  run never picks them.
+- If your change alters visible text, a label or a test id: search every browser test for the old text, and
+  rebuild the web bundle before a local browser run.
+- Before trusting a run in a worktree, print the path the code under test was imported from; it must be inside
+  this worktree.
 - Conventions: <language version, formatter, test framework, folder layout>.
 
 ## The rule
