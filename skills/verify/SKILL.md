@@ -41,6 +41,22 @@ report and "it should work" are not evidence.
 | Gate approved | The owner's yes, in this conversation | The owner seemed happy |
 | A pipeline, CI job or background task passed or failed | Its final state (success, failed, canceled), read after it ended; until then, say "still pending" or "still running" and keep following it | The job was started, or it was pending when the watcher stopped |
 
+## Reading a CI run
+
+A green pipeline is not a green result. Read every job, including those allowed to fail: a job allowed to fail
+can hold the only red test in the run. Then sort each failure before acting on it:
+
+- **The runner:** the log says the disk is full, a worker crashed, or a browser could not be downloaded; or
+  unrelated tests in several files time out on the same page load; or the same test passes on the next commit.
+  Re-run the job once, record the row, and fix the runner's load or cleanup if it repeats.
+- **The change:** the failing test runs code you changed, or a rule that scans every file. Fix it. Do not call
+  it a flake.
+- **Unknown:** run that test on the base branch at the same time, then alone, then in the suite's order. A test
+  that fails only after another one ran is a shared-state bug, not the runner.
+
+Read a failing checker (an audit, a judge, a guard) before blaming the thing it checks: in one run set, most
+audit failures were the audit's own gaps. A failure of the same eval cases twice is a cause to find, not variance.
+
 ## Status from code
 
 A status claim about a feature needs code evidence from this session, feature by feature: the
@@ -90,6 +106,8 @@ claim.
 | "I pushed it, let me try it on the live site." | Read the running version first. Until it matches the commit, every result is about the old code, and the next push waits for this deploy to finish. |
 | "CI will run the rest." | Then the claim waits for CI. Say "pushed, CI running", not "passing". |
 | "The build exited 0." | Check its artifact exists and is fresh (delete it before the build, or compare times), and never send build output to `/dev/null`. A build that fails quietly leaves the old artifact, and every later check passes on it. |
+| "The pipeline is green." | Green can hide a job allowed to fail. Open each one, and say which jobs ran and what each said. |
+| "That job failed once and passed on re-run; it's a flake." | Only if the log shows the runner (disk, crash, load) or the test passes on the base branch too. Otherwise it is order or shared state. Write the row either way. |
 | "CI is green, so the report is there." | Open the artifact or output the done check names. An upload told to ignore missing files turns an empty report green: make it fail when no files are found. |
 | "There is no failure in the log, so it passed." | The log may not exist yet. Gate a merge on what the tool says about the run itself: completed, successful, and on the exact commit being merged. Anything else means not merging. |
 | "All the tests pass, so the screen is done." | For anything people see, open a picture of it at every size and look. Tests pass on things that are invisible, too small, off the edge or in the wrong place. Then write the test that would have caught it. |

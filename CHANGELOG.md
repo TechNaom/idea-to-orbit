@@ -2,6 +2,24 @@
 
 ## Unreleased
 
+**Guard tests, allowed-to-fail jobs, runner or change, permissions only the cloud enforces, old data, worktree paths** (Dec 2026). Lessons from the
+journals of two regulated AI product builds, about two weeks each, read with the learn skill (about 90 roadblock and
+fix rows, grouped by cause).
+- Build: the tests that scan every file (build standard, inline styles, raw colours, region literals, secret patterns,
+  docs tools) are run in full before every push and listed in the builder brief; about a dozen failed pipelines came
+  from a focused run that never picked them. A change to visible text means searching every browser test for the old
+  text and rebuilding the bundle first. A pass in a worktree needs the code's import path printed. A feature that adds
+  a field is tried on a record made before it.
+- Good tests: a section on rules only the real cloud enforces (a role with no delete, a handler never wired to its
+  trigger): assert on the synthesised policy and click each write path live.
+- Parallel: heavy jobs get a resource group; tests that write big files clean up per test and at exit (four full-disk
+  failures from one leftover-folder bug).
+- Verify: a new "Reading a CI run" section. Green hides jobs allowed to fail; a failure is sorted into runner, change
+  or unknown before anyone says "flake"; a failing checker is read before the thing it checks.
+- Debug: the same eval cases failing twice is a cause, not variance.
+Four eval cases: `build-guard-tests-not-touched`, `verify-green-hides-allowed-failure`,
+`build-permission-only-in-cloud`, `debug-eval-variance`. Offline check: 0 failures.
+
 **A new helper, `visual-check`; the brief check is a gate; CI skipped only while the runner is busy; "proceed" is
 not agreement** (issues #30, #31, #32, #33). Lessons from one product build day.
 - `visual-check` (new helper skill): a redesign passed every test for three rounds and the owner called it below
