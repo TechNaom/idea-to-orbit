@@ -1,6 +1,7 @@
+# Hook scripts and their helpers must keep LF line endings on every platform.
+hooks/** text eol=lf
+agents/*.md text eol=lf
 # The hook launcher is read by cmd.exe, which needs CRLF. Its first line ends in a comment,
-# so the CR is harmless to a shell.
+# so the CR is harmless to a shell. This rule comes after hooks/** so it wins.
 hooks/run.cmd text eol=crlf
-# Shell scripts must keep LF line endings on every platform.
-hooks/session-start text eol=lf
 *.sh text eol=lf

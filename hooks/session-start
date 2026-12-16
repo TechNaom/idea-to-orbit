@@ -9,23 +9,9 @@ set -u
 project="${CLAUDE_PROJECT_DIR:-$PWD}"
 state="$project/docs/orbit/STATE.md"
 
-json_escape() {
-  # Escape backslash, quote and tab, drop CR, and join lines with \n, for a JSON string.
-  printf '%s' "$1" | awk 'BEGIN { ORS = "" }
-    {
-      gsub(/\r/, "")
-      gsub(/\\/, "\\\\")
-      gsub(/"/, "\\\"")
-      gsub(/\t/, "\\t")
-      if (NR > 1) print "\\n"
-      print
-    }'
-}
+. "$(cd "$(dirname "$0")" && pwd)/lib/common.sh"
 
-field() {
-  # The value after "- <name>:" on the first matching line, without an HTML comment.
-  sed -n "s/^- $1:[[:space:]]*//p" "$state" | head -n 1 | sed 's/[[:space:]]*<!--.*//' | tr -d '\r'
-}
+field() { state_field "$1"; }
 
 if [ -f "$state" ]; then
   product=$(sed -n 's/^# Product state:[[:space:]]*//p' "$state" | head -n 1 | tr -d '\r')
@@ -54,13 +40,27 @@ if [ -f "$state" ]; then
   skill="${stage%%[[:space:]]*}"
   [ "$skill" = "orbit" ] && skill="keep-running"
 
+  strictness=$(orbit_profile)
+  if [ "$strictness" = "light" ]; then
+    gate_rule="2. A stage starts only when the stage before it is approved in STATE.md. A gate passes only on the owner's explicit yes in this conversation; a question, a comment or silence is not a yes. Strictness is light (R&D): the owner may approve several gates in one yes if they name them, and each is still recorded on its own row."
+    strict_line="Strictness: light (R&D). The command guard warns instead of blocking; gates may be approved in a batch when the owner names them."
+  else
+    gate_rule="2. A stage starts only when the stage before it is approved in STATE.md. A gate passes only on the owner's explicit yes in this conversation; a question, a comment or silence is not a yes. Every gate needs its own yes."
+    strict_line="Strictness: strict (release). The command guard blocks force-push, pushes to main or master, git reset --hard on shared branches, recursive deletes of the repository root or home, --no-verify and staging .env or key files until the owner says yes; every gate needs its own yes."
+  fi
+  snapshot=$(awk '/^## Snapshots/ { on = 1; next } /^## / { on = 0 } on && /^- / { l = $0 } END { print l }' "$state" | tr -d '\r')
+  snap_line=""
+  [ -n "$snapshot" ] && snap_line="
+Last saved snapshot (written by the PreCompact or SessionEnd hook; check it against git status before relying on it): ${snapshot#- }"
+
   text="This repository is a product built with Idea to Orbit: ${product:-unnamed}.
 Stage: ${stage}. Status: ${status}. Open questions: ${questions}.
 ${settings}
+${strict_line}${snap_line}
 
 These rules hold for this whole session:
 1. Before working on this product, read docs/orbit/STATE.md and use the skill for the current stage (${pre}${skill}). Follow its steps and stop at its red flags.
-2. A stage starts only when the stage before it is approved in STATE.md. A gate passes only on the owner's explicit yes in this conversation; a question, a comment or silence is not a yes.
+${gate_rule}
 3. No production code without a failing test that you ran and watched fail first. This holds in every stage, for every change, however small or urgent.
 4. When something breaks, use ${pre}debug and find the cause before changing code.
 5. Before saying that anything is done, fixed, passing or deployed, run the check and show its output (${pre}verify).

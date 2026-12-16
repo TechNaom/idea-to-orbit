@@ -23,7 +23,7 @@ Idea to Orbit is a Claude Code plugin:
   and `skills/review/*-check.md`.
 - **One command**, `/orbit`, in `commands/orbit.md`. It reads the product's state and starts
   or continues the right stage.
-- **One hook**, at session start, in `hooks/`. It reads the product's state and puts the
+- **Hooks** in `hooks/`: session start, a command guard, state snapshots and lesson candidates (see `docs/concepts.md`). The session-start hook reads the product's state and puts the
   stage and the session rules in front of Claude before the first message.
 
 All output goes into the product's own repository under `docs/orbit/`, so the plan, the

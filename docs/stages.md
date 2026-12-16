@@ -51,7 +51,7 @@ The full instructions Claude follows are in `skills/<stage>/SKILL.md` (for stage
 |---|---|
 | Start | `/orbit test-flight`, or "is it ready to release?" |
 | Needs | Built product on the release branch |
-| Writes | `release.md` with a go or no-go; the owner's screen checklist and its results, for a product with a UI |
+| Writes | `release.md` with a go or no-go, including the security evidence (secret scan of the diff and history, dependency audit, and for a web app the short checklist); the owner's screen checklist and its results, for a product with a UI |
 | Gate | Your approval of a **go**; a no-go sends the product back to Build with new tasks |
 | Sample | [release gate](../examples/repo-pulse/docs/orbit/release.md) |
 

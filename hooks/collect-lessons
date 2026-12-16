@@ -1,0 +1,47 @@
+#!/usr/bin/env bash
+# Idea to Orbit: SessionEnd hook.
+# When the product has a journal (docs/orbit/JOURNAL.md), reads the session that just ended and adds
+# short candidate lesson lines under "## Candidates": commands that failed and were run again, tools
+# that were refused, errors seen twice, and the owner's corrections. The learn skill groups them
+# later. Every line is redacted by skills/learn/scan_sessions.py first. A line already in the journal
+# is not added again, and only the last ORBIT_CANDIDATES_KEEP (default 40) lines are kept. It does
+# nothing without a journal, a transcript or Python 3, and it never blocks a session.
+
+set -u
+here="$(cd "$(dirname "$0")" && pwd)"
+. "$here/lib/common.sh"
+
+read_input
+project="$(orbit_project)"
+journal="$project/docs/orbit/JOURNAL.md"
+[ -f "$journal" ] || exit 0
+
+transcript=$(json_field transcript_path)
+[ -n "$transcript" ] && [ -f "$transcript" ] || exit 0
+
+py=$(find_python) || exit 0
+scanner="$here/../skills/learn/scan_sessions.py"
+[ -f "$scanner" ] || exit 0
+
+found=$("$py" "$scanner" --transcript "$transcript" --candidates 2>/dev/null) || exit 0
+[ -n "$found" ] || exit 0
+
+today="${ORBIT_NOW:-$(date '+%Y-%m-%d')}"
+fresh=""
+while IFS= read -r line; do
+  [ -n "$line" ] || continue
+  line=$(printf '%s' "$line" | tr '\r\t' '  ' | redact | cut -c1-300)
+  grep -qF -- "$line" "$journal" && continue
+  fresh="${fresh}${fresh:+
+}- ${today} ${line}"
+done <<EOT
+$found
+EOT
+[ -n "$fresh" ] || exit 0
+
+keep="${ORBIT_CANDIDATES_KEEP:-40}"
+case "$keep" in ''|*[!0-9]*) keep=40 ;; esac
+update_section "$journal" "## Candidates" "$keep" \
+  "Collected by the session-end hook, for the learn skill to group by cause. Add journal rows to the table above, not here. Delete a line once it is handled." \
+  "$fresh" || true
+exit 0

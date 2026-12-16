@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Idea to Orbit: PreToolUse hook for the Bash and PowerShell tools.
+# Stops the few commands that are hard to undo until the owner says yes in the conversation:
+# force-push, a push straight to main or master, git reset --hard on a shared branch, a recursive
+# delete of the repository root or the home folder, --no-verify, and adding .env or key files.
+# Strict profile: the command is blocked (exit 2) and Claude is told to ask. Light profile: Claude
+# gets a warning and the command runs. ORBIT_GUARD=off turns the guard off. It never blocks on its
+# own errors: if anything is missing the command goes through.
+
+set -u
+here="$(cd "$(dirname "$0")" && pwd)"
+. "$here/lib/common.sh"
+
+[ "${ORBIT_GUARD:-on}" = "off" ] && exit 0
+read_input
+[ -n "$INPUT" ] || exit 0
+
+project="$(orbit_project)"
+state="$project/docs/orbit/STATE.md"
+cwd=$(json_field cwd)
+[ -d "$cwd" ] || cwd="$project"
+
+valid_branch() { printf '%s' "$1" | grep -Eq '^[A-Za-z0-9._/-]+$'; }
+prot="${ORBIT_PROTECTED_BRANCHES:-main master}"
+shared="$prot"
+rel=$(state_field "Release branch"); work=$(state_field "Work branch")
+if [ -n "$rel" ] && valid_branch "$rel"; then prot="$prot $rel"; shared="$shared $rel"; fi
+if [ -n "$work" ] && valid_branch "$work"; then shared="$shared $work"; fi
+
+cur=""
+if printf '%s' "$INPUT" | grep -q 'git'; then
+  cur=$(git -C "$cwd" rev-parse --abbrev-ref HEAD 2>/dev/null || true)
+  [ "$cur" = "HEAD" ] && cur=""
+fi
+
+found=$(printf '%s' "$INPUT" | ORBIT_CUR="$cur" ORBIT_PROT="$prot" ORBIT_SHARED="$shared" \
+  ORBIT_HOME="${HOME:-}" ORBIT_HOME2="${USERPROFILE:-}" ORBIT_ROOT="$project" \
+  awk -f "$here/lib/guard.awk" 2>/dev/null) || exit 0
+[ -n "$found" ] || exit 0
+
+rule="${found%%$'\t'*}"
+what="${found#*$'\t'}"
+profile=$(orbit_profile)
+ask="Idea to Orbit guard: ${what} (rule ${rule}). Ask the owner for an explicit yes in this conversation before running it, and say what could go wrong. Only after a clear yes, run the same command again with this comment at the end: # orbit-allow: ${rule}"
+
+if [ "$profile" = "light" ]; then
+  warn="Idea to Orbit guard (light profile, a warning, not a block): ${what} (rule ${rule}). Be sure the owner wants this; it is hard to undo."
+  printf '{"hookSpecificOutput":{"hookEventName":"PreToolUse","additionalContext":"%s"}}\n' "$(json_escape "$warn")"
+  exit 0
+fi
+printf '%s\n' "$ask" >&2
+exit 2

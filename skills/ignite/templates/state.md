@@ -7,6 +7,7 @@ Started: <YYYY-MM-DD>
 - Stage: ignite
 - Status: in progress   <!-- in progress | waiting for approval | approved | needs review -->
 - Profile: startup   <!-- startup | enterprise: see the blueprint skill, Profiles -->
+- Strictness: strict   <!-- strict (release: the guard blocks, every gate needs a yes) | light (R&D: the guard warns, gates may be approved in a batch); ORBIT_PROFILE overrides -->
 
 ## Settings
 

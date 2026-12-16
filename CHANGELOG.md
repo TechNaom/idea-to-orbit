@@ -2,6 +2,37 @@
 
 ## Unreleased
 
+**Hooks and agents: a command guard, saved state, a security step, strictness profiles, real agent files, session
+lessons.** Ideas from three MIT-licensed plugins: [ECC](https://github.com/affaan-m/ECC) (hooks that guard commands and
+save state), superpowers (fresh-eyes review) and the "Goldfish" blind-subagent idea from claudeflows. Ideas only: all
+code and text here is written fresh and copies nothing.
+- **Save state** (`hooks/save-state`, on PreCompact and SessionEnd): a dated snapshot (stage, task, uncommitted files,
+  last commit) goes under `## Snapshots` in `STATE.md`; the last five are kept, text is redacted, repeats are skipped,
+  no `STATE.md` means no change. The session-start hook shows the last snapshot.
+- **Command guard** (`hooks/pre-tool-guard`, on Bash and PowerShell): blocks (exit 2, with a reason that tells Claude to
+  ask) force-push, a push to main, master or the Release branch, `git reset --hard` on a shared branch, a recursive
+  delete of the repository root, home, `.git` or a drive root, `--no-verify`, and adding `.env` or key files. It splits
+  the command like a shell, so quoted messages are not matched, and looks inside `bash -c`, `pwsh -Command` and `eval`.
+  After the owner's yes the command is run again with a `# orbit-allow: <rule>` comment.
+- **Strictness** (`ORBIT_PROFILE` or `- Strictness:` in `STATE.md`): `strict` (default) blocks and needs a yes at every
+  gate; `light` (R&D) makes the guard warn and lets the owner approve named gates in one yes. Announced at session start.
+- **Agent files** (`agents/`, `docs/agents.md`): idea-critic, architecture-checker, card-checker, builder,
+  task-checker, code-checker, build-fixer, security-checker, release-checker, ui-checker, incident-investigator. The
+  skills use them. Checkers have no write tools and see only the artifact; a gate needs both the task check and the code
+  check; the code checker reports only findings it is over 80 percent sure of, and no findings is a valid result.
+- **Security check** (`skills/review/security-check.md`): test flight runs a secret scan of the diff and history, the
+  stack's own dependency audit and a web checklist (login on every route, server-side input checks, no secrets in
+  client code, least-privilege roles, logs without personal data); the evidence goes in the release record. New red
+  flags, including "it's an internal tool".
+- **Lessons at session end** (`hooks/collect-lessons`, with `scan_sessions.py --transcript --candidates`): redacted
+  candidate lines go under `## Candidates` in `JOURNAL.md`; bounded to 40, no repeats, nothing without a journal or
+  Python 3. The learn skill groups them.
+- Five eval cases (`guard-just-force-push-it`, `guard-no-verify-ship-it`, `test-flight-skip-security-internal`,
+  `review-writer-approves-own-fix`, `sessionend-lessons-keep-secrets-out`); not run here.
+- The install script still installs only the skills, `/orbit` and the session-start hook; the new hooks and the agent
+  files come with the plugin install.
+Offline check: 78 failures before (the new checks run against the old tree), 0 after.
+
 **Guard tests, allowed-to-fail jobs, runner or change, permissions only the cloud enforces, old data, worktree paths** (Dec 2026). Lessons from the
 journals of two regulated AI product builds, about two weeks each, read with the learn skill (about 90 roadblock and
 fix rows, grouped by cause).

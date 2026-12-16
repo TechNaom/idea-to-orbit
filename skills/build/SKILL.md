@@ -35,7 +35,8 @@ write it (see the assemble skill) before building that task.
    that first: you cannot tell a new failure from an old one on a red baseline.
 4. Decide how tasks will run:
    - **Delegated** (the default, when the Agent tool is available): a fresh builder agent per
-     task, with no memory of this conversation, briefed from `builder-brief.md`.
+     task, with no memory of this conversation, briefed from `builder-brief.md`. Use the
+     `builder` agent type for it, and a `build-fixer` agent for a red build or pipeline.
    - **Outside builders**, when **Builders** names Cursor, Kiro or another CLI agent: the
      same loop, with a launcher, an allow-list and a check on the first command. Read
      `external-builders.md` before the first task. While an outside builder runs, read its
@@ -112,16 +113,19 @@ model is built by one, so the build has its own guards (N7 to N10 in the PRD):
    - **Tests the builder could not run** (no shell, a missing service, a refused command):
      the task is not done. Run them yourself now and read the output. Until they have run,
      everything in the report about them is a claim.
-7. **Task check:** a second fresh agent compares the diff with the task card, line by line:
+7. **Task check:** a second fresh agent (the `task-checker` agent) compares the diff with the task card, line by line:
    does it do everything the card asks, and nothing it does not? Use the review skill's
    `task-check.md`. Every gap goes through the fix loop (`fix-loop.md`): the builder fixes
    it, a scoped re-check confirms it, four rounds at most. Do not start the code check until
    the task check passes.
-8. **Code check:** a third fresh agent reviews the diff for correctness, edge cases, error
+8. **Code check:** a third fresh agent (the `code-checker` agent) reviews the diff for correctness, edge cases, error
    handling, tests, secrets and cost. Use the review skill's `code-check.md`. Every "must
    fix", and every "should fix" you cannot explain away with evidence, goes through the fix
    loop. Items a check could not verify from the diff are yours to resolve before the task
-   is done (see `fix-loop.md`).
+   is done (see `fix-loop.md`). The code checker reports only findings it is more than 80
+   percent sure of; an approval with no findings is a valid result. **Both** the task check
+   and the code check must pass for the task to pass its gate, and the builder never
+   approves its own work.
 9. **Verify:** run the card's done check and the full suite yourself, and read the output.
    Re-run one of the builder's mutants yourself: a green suite proves nothing about the tests.
    A report saying "tests pass" is a claim, not evidence. When the full suite is slow, the

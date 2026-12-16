@@ -65,7 +65,8 @@ The approved `docs/orbit/prd.md`. Check `STATE.md`: ignite must be `approved`.
    says otherwise. See below.
 5. **Mockup,** when the product has screens: see Screens below.
 6. **Cold read of the design.** Send `prd.md` and `architecture.md` to a fresh agent with the
-   review skill's `cold-read.md` (the design version). It lists where someone planning the
+   review skill's `cold-read.md` (the design version), and to the `architecture-checker`
+   agent (cost, security, scale, failure paths, a simpler option). It lists where someone planning the
    tasks would have to guess. Answer every important question in the documents themselves,
    not in chat.
 7. Run the gate.

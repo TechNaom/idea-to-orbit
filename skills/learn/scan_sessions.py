@@ -10,7 +10,10 @@ and user paths become placeholders. Nothing is written or sent anywhere.
 Usage:
   python scan_sessions.py --project <path to the product's repository>
   python scan_sessions.py --dir <folder of .jsonl transcripts>
+  python scan_sessions.py --transcript <one .jsonl file> --candidates
 Options: --days N (only sessions changed in the last N days), --top N (rows per table).
+--candidates prints one short redacted line per finding in one session, for the session-end hook
+to add to the journal's Candidates section (the learn skill groups them later).
 Standard library only; Python 3.8 or later.
 """
 
@@ -162,14 +165,41 @@ def report(found: dict, top: int) -> str:
     return "\n".join(out)
 
 
+def candidates(found: dict, session: str, top: int = 8) -> list:
+    """One redacted line per finding of one session: a command that failed and was run three times, a tool
+    that was refused, an error seen twice, an owner correction. Already redacted by shape()."""
+    out = []
+    for key, n in found["retried"].most_common(top):
+        out.append(f"[s:{session}] command run {n} times, at least one failed: `{key}`")
+    refused, _ = found["refused"]
+    for key, n in refused.most_common(top):
+        out.append(f"[s:{session}] refused{f' {n} times' if n > 1 else ''}: `{key}`")
+    errors, _ = found["errors"]
+    for key, n in errors.most_common(top):
+        if n >= 2:
+            out.append(f"[s:{session}] error seen {n} times: `{key}`")
+    for _s, text in found["corrections"][:3]:
+        out.append(f"[s:{session}] owner corrected: {text}")
+    return [ln.replace("|", "/") for ln in out]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--transcript", help="one .jsonl session transcript (use with --candidates)")
     src.add_argument("--project", help="path to the product's repository")
     src.add_argument("--dir", help="folder of .jsonl session transcripts")
     ap.add_argument("--days", type=int, default=0, help="only sessions changed in the last N days")
     ap.add_argument("--top", type=int, default=15, help="rows per table")
+    ap.add_argument("--candidates", action="store_true", help="print candidate lesson lines for one session")
     args = ap.parse_args(argv)
+    if args.candidates or args.transcript:
+        path = Path(args.transcript or "")
+        if not args.transcript or not args.candidates or not path.is_file():
+            print("--candidates needs --transcript with the path of one .jsonl file.", file=sys.stderr)
+            return 1
+        print("\n".join(candidates(scan([path]), path.stem[:8])))
+        return 0
     folder = Path(args.dir) if args.dir else project_folder(args.project)
     if not folder.is_dir():
         print(f"No session folder at {redact(str(folder))}. Pass --dir with the right folder.", file=sys.stderr)

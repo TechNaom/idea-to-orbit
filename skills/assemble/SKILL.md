@@ -42,7 +42,8 @@ before writing any task.
    maps to an acceptance check on a task that tries the limit and one past it. List any gaps.
 6. Write `docs/orbit/tasks.md`.
 7. **Cold read.** Send the first milestone's cards to a fresh agent with the review skill's
-   `cold-read.md`. Answer every question it ranks as important by fixing the card, not by
+   `cold-read.md`, and to the `card-checker` agent (small, acceptance checks, a failing test
+   first, negative cases). Answer every question it ranks as important by fixing the card, not by
    explaining it to the agent; a builder will have the same question. Point the reader at the
    **real code** each card names (data files, config, the gate scripts, the bundler) as well as
    the documents: a card's guesses hide where it meets existing code. A limit with no

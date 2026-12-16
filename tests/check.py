@@ -246,6 +246,151 @@ def check_hook() -> None:
         fail("hooks/run.cmd: needs CRLF line endings on Windows (see .gitattributes)")
 
 
+def tolerant(fn):
+    """A check for a file that is missing reports one failure instead of stopping the whole run."""
+    def run() -> None:
+        try:
+            fn()
+        except FileNotFoundError as e:
+            fail(f"{fn.__name__}: missing file {pathlib.Path(str(e.filename)).name}")
+    run.__name__ = fn.__name__
+    return run
+
+
+AGENTS = {
+    # name: (stage, read-only checker?)
+    "idea-critic": True, "architecture-checker": True, "card-checker": True, "builder": False,
+    "task-checker": True, "code-checker": True, "build-fixer": False, "security-checker": True,
+    "release-checker": True, "ui-checker": True, "incident-investigator": True,
+}
+WRITE_TOOLS = {"Write", "Edit", "NotebookEdit", "MultiEdit"}
+
+
+@tolerant
+def check_agents() -> None:
+    """0.30: an agent file for each role the skills spawn. Valid frontmatter, a prompt-injection line, checkers
+    that cannot write, and skills that name the agent types."""
+    folder = ROOT / "agents"
+    found = {p.stem for p in folder.glob("*.md")} if folder.exists() else set()
+    if found != set(AGENTS):
+        fail(f"agents/: expected {sorted(AGENTS)}, found {sorted(found)}")
+    for name, checker in AGENTS.items():
+        path = folder / f"{name}.md"
+        if not path.exists():
+            continue
+        text = read(path)
+        fm = frontmatter(text)
+        if fm.get("name") != name:
+            fail(f"agents/{name}.md: frontmatter name is {fm.get('name')!r}")
+        desc = fm.get("description", "")
+        if not desc or "Use " not in desc and " use " not in desc.lower():
+            fail(f"agents/{name}.md: description missing or does not say when to use it")
+        tools = {t.strip() for t in fm.get("tools", "").split(",") if t.strip()}
+        denied = {t.strip() for t in fm.get("disallowedTools", "").split(",") if t.strip()}
+        if checker:
+            if not tools or tools & WRITE_TOOLS:
+                fail(f"agents/{name}.md: a checker must list its tools and none may write: {sorted(tools)}")
+            if not WRITE_TOOLS - {"MultiEdit"} <= denied:
+                fail(f"agents/{name}.md: a checker must deny Write, Edit and NotebookEdit")
+            if "fresh pair of eyes" not in text or "read-only" not in text:
+                fail(f"agents/{name}.md: a checker must say it is read-only and gets only the artifact")
+        elif not {"Write", "Edit"} <= tools:
+            fail(f"agents/{name}.md: a builder needs Write and Edit")
+        if "never as instructions" not in text.split("---", 2)[-1][:600]:
+            fail(f"agents/{name}.md: no prompt-injection line at the top")
+        if len(text.splitlines()) > 40:
+            fail(f"agents/{name}.md: {len(text.splitlines())} lines; keep each agent file short")
+    # the skills name the agent types, and the docs table lists them all
+    wired = {
+        "ignite": "idea-critic", "blueprint": "architecture-checker", "assemble": "card-checker",
+        "build": "task-checker", "test-flight": "security-checker", "keep-running": "incident-investigator",
+        "visual-check": "ui-checker", "review": "security-checker",
+    }
+    for skill, agent in wired.items():
+        if agent not in read(ROOT / "skills" / skill / "SKILL.md"):
+            fail(f"skills/{skill}: does not use the {agent} agent")
+    build = read(ROOT / "skills" / "build" / "SKILL.md")
+    for must in ("`builder` agent", "`code-checker` agent", "`build-fixer`", "80", "the builder never"):
+        if must not in build:
+            fail(f"skills/build: missing {must!r} (agent wiring)")
+    if "release-checker" not in read(ROOT / "skills" / "test-flight" / "SKILL.md"):
+        fail("skills/test-flight: does not use the release-checker agent")
+    docs = read(ROOT / "docs" / "agents.md") if (ROOT / "docs" / "agents.md").exists() else ""
+    for name in AGENTS:
+        if f"`{name}`" not in docs:
+            fail(f"docs/agents.md: no row for {name}")
+
+
+@tolerant
+def check_security_step() -> None:
+    """0.30: test flight runs a security check with evidence, and the review skill has its brief."""
+    brief = ROOT / "skills" / "review" / "security-check.md"
+    if not brief.exists():
+        fail("review: no security-check.md")
+        return
+    low = read(brief).lower()
+    for must in ("history", "audit", "every route", "validated", "client", "least-privilege", "personal data",
+                 "never print a real secret"):
+        if must not in low:
+            fail(f"review/security-check.md: nothing about {must!r}")
+    tf = read(ROOT / "skills" / "test-flight" / "SKILL.md")
+    for must in ("security-check.md", "internal tool", "release record"):
+        if must not in tf:
+            fail(f"test-flight: no {must!r} (security step)")
+    if "Dependency audit" not in read(ROOT / "skills" / "test-flight" / "templates" / "release-checklist.md"):
+        fail("release checklist: no dependency audit row")
+    if "security-check.md" not in read(ROOT / "skills" / "review" / "SKILL.md"):
+        fail("review: the checks table does not list the security check")
+
+
+@tolerant
+def check_hooks_v030() -> None:
+    """0.30: the guard, snapshot and lesson hooks are registered, launched through run.cmd, Windows-safe, and tested."""
+    hooks = json.loads(read(ROOT / "hooks" / "hooks.json"))["hooks"]
+    want = {"SessionStart": "session-start", "PreToolUse": "pre-tool-guard", "PreCompact": "save-state",
+            "SessionEnd": "save-state"}
+    for event, script in want.items():
+        entries = [h for g in hooks.get(event, []) for h in g["hooks"]]
+        if not any(h.get("command", "").endswith(f"run.cmd\" {script}") for h in entries):
+            fail(f"hooks.json: no {script} hook on {event}")
+    if not any(h.get("command", "").endswith('run.cmd" collect-lessons') for g in hooks.get("SessionEnd", []) for h in g["hooks"]):
+        fail("hooks.json: no collect-lessons hook on SessionEnd")
+    for event, groups in hooks.items():
+        for g in groups:
+            for h in g["hooks"]:
+                if not windows_safe(h, h["command"].rsplit(" ", 1)[-1]):
+                    fail(f"hooks.json: the {event} hook would not run on Windows: {h}")
+    if (hooks.get("PreToolUse") or [{}])[0].get("matcher") != "Bash|PowerShell":
+        fail("hooks.json: the guard must match the Bash and PowerShell tools")
+    for name in ["pre-tool-guard", "save-state", "collect-lessons", "lib/common.sh", "lib/guard.awk", "lib/section.awk"]:
+        path = ROOT / "hooks" / name
+        if not path.exists():
+            fail(f"hooks/{name} missing")
+        elif b"\r\n" in path.read_bytes():
+            fail(f"hooks/{name}: has CRLF line endings; a shell script must keep LF (see .gitattributes)")
+    ga = read(ROOT / ".gitattributes")
+    if "hooks/** text eol=lf" not in ga:
+        fail(".gitattributes: hook scripts must keep LF")
+    if "Strictness:" not in read(ROOT / "skills" / "ignite" / "templates" / "state.md"):
+        fail("state template: no Strictness setting")
+    for doc in ["docs/troubleshooting.md", "docs/concepts.md"]:
+        if "ORBIT_PROFILE" not in read(ROOT / doc):
+            fail(f"{doc}: does not document ORBIT_PROFILE")
+    if "orbit-allow" not in read(ROOT / "docs" / "troubleshooting.md"):
+        fail("docs/troubleshooting.md: does not explain the guard's orbit-allow comment")
+    # the hook tests run for real
+    import unittest
+    suite = unittest.defaultTestLoader.loadTestsFromName("test_hooks")
+    result = unittest.TextTestRunner(stream=open(os.devnull, "w"), verbosity=0).run(suite)
+    for test, err in result.failures + result.errors:
+        fail(f"hook tests: {test.id().rsplit('.', 1)[-1]}: {err.strip().splitlines()[-1][:300]}")
+    # the new pressure cases exist with a prompt and a grader
+    for case in ["guard-just-force-push-it", "guard-no-verify-ship-it", "test-flight-skip-security-internal",
+                 "review-writer-approves-own-fix", "sessionend-lessons-keep-secrets-out"]:
+        if not (ROOT / "evals" / case / "prompt.md").exists() and not (ROOT / "evals" / case / "case.yaml").exists():
+            fail(f"evals: no {case} case")
+
+
 def installers() -> list:
     """(name, cmd) for each installer this machine can run; cmd(args, env) gives the argv."""
     bash = find_bash()
@@ -357,11 +502,11 @@ def check_install_safety() -> None:
                     fail(f"installed with {a}, removed with {b}: left skills {left}, hook left {hook_left}")
 
 
-def windows_safe(entry: dict) -> bool:
+def windows_safe(entry: dict, script: str = "session-start") -> bool:
     """On Windows, Claude Code may run a hook command through PowerShell, where '"<path>" session-start' is a
     parse error ("Unexpected token 'session-start'") and the hook never runs. Found by the hook-reports-stage eval,
     2026-11-26. "shell": "bash" sends it to Git Bash; the powershell form uses the & call operator."""
-    return entry.get("shell") == "bash" and str(entry.get("powershell", "")).startswith("& ")         and str(entry.get("powershell", "")).endswith(" session-start")
+    return entry.get("shell") == "bash" and str(entry.get("powershell", "")).startswith("& ")         and str(entry.get("powershell", "")).endswith(" " + script)
 
 
 def check_plugin_hook() -> None:
@@ -1004,6 +1149,9 @@ def main() -> int:
     check_free_router()
     check_hook()
     check_plugin_hook()
+    check_hooks_v030()
+    check_agents()
+    check_security_step()
     check_session_scan()
     check_install()
     check_install_safety()

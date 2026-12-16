@@ -1,5 +1,5 @@
 {
-  "description": "Idea to Orbit: at the start of every session, tell Claude where the product is and which rules apply.",
+  "description": "Idea to Orbit: tell Claude where the product is at the start of every session, guard the commands that are hard to undo, save the product's state before a compaction and at the end of a session, and collect lesson candidates for the learn skill.",
   "hooks": {
     "SessionStart": [
       {
@@ -11,6 +11,53 @@
             "powershell": "& \"${CLAUDE_PLUGIN_ROOT}/hooks/run.cmd\" session-start",
             "shell": "bash",
             "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/run.cmd\" pre-tool-guard",
+            "powershell": "& \"${CLAUDE_PLUGIN_ROOT}/hooks/run.cmd\" pre-tool-guard",
+            "shell": "bash",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/run.cmd\" save-state",
+            "powershell": "& \"${CLAUDE_PLUGIN_ROOT}/hooks/run.cmd\" save-state",
+            "shell": "bash",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/run.cmd\" save-state",
+            "powershell": "& \"${CLAUDE_PLUGIN_ROOT}/hooks/run.cmd\" save-state",
+            "shell": "bash",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/run.cmd\" collect-lessons",
+            "powershell": "& \"${CLAUDE_PLUGIN_ROOT}/hooks/run.cmd\" collect-lessons",
+            "shell": "bash",
+            "timeout": 15
           }
         ]
       }
