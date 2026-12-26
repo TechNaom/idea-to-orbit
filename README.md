@@ -1,3 +1,8 @@
+<a href="https://github.com/TechNaom"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/brand/logo-dark.svg">
+  <img src="https://raw.githubusercontent.com/TechNaom/TechNaom/main/assets/brand/logo-light.svg" alt="TechNaom AI R&amp;D Lab" height="44">
+</picture></a>
+
 # Idea to Orbit
 
 [![check](https://github.com/TechNaom/idea-to-orbit/actions/workflows/check.yml/badge.svg)](https://github.com/TechNaom/idea-to-orbit/actions/workflows/check.yml)
@@ -9,7 +14,7 @@ product, and then keeps it running. It plans, designs the architecture, breaks t
 tasks, builds test-first, checks the release, deploys within a budget and watches the product
 in production. The owner approves every stage before the next one starts.
 
-A TechNaom AI R&D Labs project.
+A TechNaom AI R&D Lab project.
 
 ## The seven stages
 
