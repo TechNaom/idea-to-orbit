@@ -17,8 +17,9 @@ change with no memory of how it was made. Without the Agent tool, Claude does ea
 separate pass instead.
 
 **Can I turn off the session-start hook?**
-Yes: `/plugin` lets you disable the plugin. The hook only reads `STATE.md` and prints text;
-it never changes a file.
+Yes: `/plugin` lets you disable the plugin, or run the install script with `--uninstall` if you used
+that. The session-start hook only reads `STATE.md` and prints text; it never changes a file. To turn
+off only the command guard, set `ORBIT_GUARD=off`.
 
 **What counts as approval?**
 Clear words like "approved", "go", "yes, proceed". A question, a comment, "looks good but..."

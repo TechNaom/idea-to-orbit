@@ -109,7 +109,7 @@ hook says which one is active. The test-first rule, evidence rule and the rest d
 
 ## Hooks
 
-Four hooks come with the plugin:
+Four hooks come with the plugin and with the install script:
 
 - **session-start** tells Claude the stage, the strictness and the rules, and shows the last saved snapshot.
 - **pre-tool-guard** (before any Bash or PowerShell command) stops force-push, a push straight
@@ -123,7 +123,8 @@ Four hooks come with the plugin:
 When the guard blocks a command, it also adds one line (the rule, the time, no command text) to
 `docs/orbit/approvals.md`, so the team view can list it. Delete the line once you have answered it.
 
-All four do nothing in a repository that has no `docs/orbit/` product, and none can block a session.
+The guard works in every repository; `ORBIT_GUARD=off` turns it off. The other three do nothing in a
+repository that has no `docs/orbit/` product. None can block a session.
 
 ## The team view
 

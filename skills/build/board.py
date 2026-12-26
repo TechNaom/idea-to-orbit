@@ -154,6 +154,13 @@ def parse_blocks(text: str) -> list[str]:
     return [plain(l[2:]) for l in sections(text).get("guard blocks", []) if l.startswith("- ")]
 
 
+def agents_folder() -> Path:
+    """Our agent files. The install script keeps its own copy, so an owner's other agents are not listed as roles."""
+    root = Path(__file__).resolve().parents[2]
+    copied = root / "idea-to-orbit" / "agents"
+    return copied if copied.is_dir() else root / "agents"
+
+
 def agent_roles(plugin_agents: Path) -> list[dict]:
     """Name, job and whether it can write, from the agent files; the fixed list if they are not there."""
     out = []
@@ -204,7 +211,7 @@ def collect(root: Path, now: float | None = None) -> dict:
         c["stale"] = bool(h and h["stale"])
         c["column"] = column_of(c, bool(h))
     b = bud.load(root)
-    roles = agent_roles(Path(__file__).resolve().parents[2] / "agents")
+    roles = agent_roles(agents_folder())
     names = [r["name"] for r in roles]
     for r in roles:
         r["cards"] = [c["id"] for c in cards if c["owner"] and role_of(c["owner"], names) == r["name"]
