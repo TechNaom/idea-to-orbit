@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+**The install scripts install everything.** They left out the command guard, the saved state, the session lessons and
+all eleven agent files, and the README did not say so: anyone without `/plugin` (VS Code) had no guard.
+- `install.sh` and `install.ps1` now register every hook in `hooks/hooks.json`, read from that file so the two cannot
+  drift apart again, and copy the agent files. An agent of yours with the same name stops the install before anything
+  changes. Running the script again updates an older install; `--uninstall` still removes only what it added.
+- The session-end hook finds the learn skill's scanner in a script install, and the team view lists only our agents
+  there, not your own.
+- `install.sh` was not executable, so `./install.sh` from the README stopped with "Permission denied" on macOS and Linux.
+- The docs said the guard does nothing outside a product. It works in every repository; corrected, with how to turn it off.
+- The offline check compares the installed hooks and agents with the plugin's, runs the installed guard on a real
+  force-push command, and covers name clashes, updates and uninstall. It fails on the old scripts.
+
 **The team view: a board page, a budget per agent role, card checkout, and one list of what waits for the owner.**
 Ideas from [Paperclip](https://github.com/paperclipai/paperclip) (MIT), an orchestrator that runs AI agents like a small
 company: an org chart, tickets that one agent holds at a time, and a budget per agent with a hard stop. Ideas only: this

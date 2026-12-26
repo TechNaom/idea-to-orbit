@@ -1,7 +1,7 @@
 # Agents
 
 Idea to Orbit ships an agent file for every role its skills hand to a fresh agent. They live in
-`agents/`. Installed as a plugin, each is named `idea-to-orbit:<name>`; the skills say which to
+`agents/`. Installed as a plugin, each is named `idea-to-orbit:<name>` (with the install script, just `<name>`); the skills say which to
 use and when. Ideas for the set come from other MIT-licensed plugins (see the changelog); every
 file here is written fresh.
 
@@ -94,7 +94,8 @@ a size, dependencies, a status) is already plain enough to map.
 
 ## Without the plugin
 
-The install script copies the skills, `/orbit` and the session-start hook, not the agent files (the team
-view then lists the same eleven role names without their job text).
-The skills then say to use a general-purpose agent with the same brief (the briefs are in
-`skills/review/` and `skills/build/`), or to do the pass yourself as a separate step.
+The install script copies the agent files to the `agents` folder of your Claude config folder, so each
+is named plainly, such as `builder`. If one of yours already has that name, the script stops and tells
+you. Where no agent type is available at all, the skills say to use a general-purpose agent with the
+same brief (the briefs are in `skills/review/` and `skills/build/`), or to do the pass yourself as a
+separate step.

@@ -663,6 +663,123 @@ def check_install() -> None:
                 fail(f"{name}: overwrote a different skill named 'build' (exit {r.returncode})")
 
 
+def installed_entries(settings: dict) -> dict:
+    """event -> our hook entries in a settings.json, found by the installed path they run."""
+    return {event: [(g.get("matcher"), h) for g in groups for h in g.get("hooks", [])
+                    if "idea-to-orbit/hooks/run.cmd" in h.get("command", "")]
+            for event, groups in settings.get("hooks", {}).items()}
+
+
+def check_install_complete() -> None:
+    """The install scripts give the same protection as the plugin: every hook in hooks/hooks.json (the command guard
+    included) and every agent file, working from the installed folder; the owner's own files are never touched."""
+    wanted = {event: [(g.get("matcher"), h["command"].rsplit(" ", 1)[1], h["timeout"]) for g in groups for h in g["hooks"]]
+              for event, groups in json.loads(read(ROOT / "hooks" / "hooks.json"))["hooks"].items()}
+    agents = sorted(p.name for p in (ROOT / "agents").glob("*.md"))
+    bash = find_bash()
+    if os.name != "nt" and not os.access(ROOT / "install.sh", os.X_OK):
+        fail("install.sh is not executable: ./install.sh, as the README says, would stop with 'Permission denied'")
+
+    def run(cmd, cfg: pathlib.Path, *args: str) -> subprocess.CompletedProcess:
+        env = dict(os.environ, CLAUDE_CONFIG_DIR=str(cfg))
+        return subprocess.run(cmd(args, env), env=env, capture_output=True, text=True, timeout=60)
+
+    def settings_of(cfg: pathlib.Path) -> dict:
+        return json.loads((cfg / "settings.json").read_text(encoding="utf-8-sig"))
+
+    for name, cmd in installers():
+        with tempfile.TemporaryDirectory(prefix="orbit install ") as tmp:  # a space in the path, on purpose
+            cfg = pathlib.Path(tmp) / "claude"
+            (cfg / "agents").mkdir(parents=True)
+            (cfg / "agents" / "my-agent.md").write_text("mine", encoding="utf-8")
+            own = {"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [{"type": "command", "command": "echo mine"}]}]}}
+            (cfg / "settings.json").write_text(json.dumps(own), encoding="utf-8")
+            for attempt in (1, 2):
+                r = run(cmd, cfg)
+                if r.returncode != 0:
+                    fail(f"{name} run {attempt}: exit {r.returncode}: {r.stderr[-300:]}")
+                got = {e: [(m, h["command"].rsplit(" ", 1)[1], h.get("timeout")) for m, h in v]
+                       for e, v in installed_entries(settings_of(cfg)).items() if v}
+                if got != wanted:
+                    fail(f"{name} run {attempt}: the hooks are not the plugin's: expected {wanted}, found {got}")
+                for entries in installed_entries(settings_of(cfg)).values():
+                    for _, h in entries:
+                        if not windows_safe(h, h["command"].rsplit(" ", 1)[1]):
+                            fail(f"{name}: a hook entry would not run on Windows: {h}")
+                missing = [a for a in agents if not (cfg / "agents" / a).exists()
+                           or (cfg / "agents" / a).read_bytes() != (ROOT / "agents" / a).read_bytes()]
+                if missing:
+                    fail(f"{name} run {attempt}: agent files not installed: {missing}")
+            # The installed guard really stops a force-push, and lets a harmless command through.
+            guard = [h for _, h in installed_entries(settings_of(cfg)).get("PreToolUse", [])]
+            if bash and guard:
+                for command, want in (("git push --force origin main", 2), ("git status", 0)):
+                    r = subprocess.run([bash, "-c", guard[0]["command"]], cwd=tmp, capture_output=True, text=True, timeout=30,
+                                       env={**{k: v for k, v in os.environ.items() if not k.startswith("ORBIT_")},
+                                            "CLAUDE_PROJECT_DIR": tmp},
+                                       input=json.dumps({"tool_name": "Bash", "tool_input": {"command": command}, "cwd": tmp}))
+                    if r.returncode != want:
+                        fail(f"{name}: the installed guard gave exit {r.returncode} for {command!r}, expected {want}: {r.stderr[:200]}")
+            # The installed session-end hook finds the scanner in the installed learn skill.
+            end = [h for _, h in installed_entries(settings_of(cfg)).get("SessionEnd", []) if h["command"].endswith("collect-lessons")]
+            if bash and end:
+                proj = pathlib.Path(tmp) / "proj"
+                (proj / "docs" / "orbit").mkdir(parents=True)
+                (proj / "docs" / "orbit" / "JOURNAL.md").write_text("# Journal\n", encoding="utf-8")
+                transcript = sorted((ROOT / "tests" / "fixtures" / "sessions").rglob("*.jsonl"))[0]
+                subprocess.run([bash, "-c", end[0]["command"]], cwd=proj, capture_output=True, text=True, timeout=30,
+                               env=dict(os.environ, CLAUDE_PROJECT_DIR=str(proj)),
+                               input=json.dumps({"hook_event_name": "SessionEnd", "transcript_path": str(transcript).replace("\\", "/")}))
+                if "## Candidates" not in (proj / "docs" / "orbit" / "JOURNAL.md").read_text(encoding="utf-8"):
+                    fail(f"{name}: the installed session-end hook collected no lessons")
+            # The installed team view lists our roles, not the owner's own agents.
+            code = ("import sys, runpy; m = runpy.run_path(sys.argv[1]); "
+                    "print(' '.join(r['name'] for r in m['agent_roles'](m['agents_folder']())))")
+            r = subprocess.run([sys.executable, "-c", code, str(cfg / "skills" / "build" / "board.py")],
+                               capture_output=True, text=True, timeout=30)
+            if sorted(r.stdout.split()) != [a[:-3] for a in agents]:
+                fail(f"{name}: the installed team view does not list exactly our agents: {r.stdout!r} {r.stderr[-200:]!r}")
+            run(cmd, cfg, "--uninstall")
+            if settings_of(cfg) != own:
+                fail(f"{name} --uninstall: settings not restored: {settings_of(cfg)}")
+            if [p.name for p in (cfg / "agents").iterdir()] != ["my-agent.md"]:
+                fail(f"{name} --uninstall: agents folder is not the owner's own again: {list((cfg / 'agents').iterdir())}")
+        # An agent of the owner's with one of our names stops the install before anything changes, and survives uninstall.
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = pathlib.Path(tmp) / "claude"
+            (cfg / "agents").mkdir(parents=True)
+            mine = cfg / "agents" / "builder.md"
+            mine.write_text("my own builder", encoding="utf-8")
+            r = run(cmd, cfg)
+            run(cmd, cfg, "--uninstall")
+            if r.returncode == 0 or (cfg / "skills").exists() or not mine.exists() or mine.read_text(encoding="utf-8") != "my own builder":
+                fail(f"{name}: did not protect the owner's own agents/builder.md (exit {r.returncode})")
+        # An update from an older install (session-start hook only) adds the rest, and uninstall still leaves nothing behind.
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = pathlib.Path(tmp) / "claude"
+            run(cmd, cfg)
+            s = settings_of(cfg)
+            s["hooks"] = {"SessionStart": s["hooks"]["SessionStart"]}
+            (cfg / "settings.json").write_text(json.dumps(s), encoding="utf-8")
+            (cfg / "idea-to-orbit" / "created-keys").write_text("hooks SessionStart\n", encoding="utf-8")
+            shutil.rmtree(cfg / "agents", ignore_errors=True)
+            shutil.rmtree(cfg / "idea-to-orbit" / "agents", ignore_errors=True)
+            run(cmd, cfg)
+            if set(settings_of(cfg)["hooks"]) != set(wanted) or not (cfg / "agents" / "builder.md").exists():
+                fail(f"{name}: updating an older install did not add the guard and the agents")
+            run(cmd, cfg, "--uninstall")
+            if settings_of(cfg) != {}:
+                fail(f"{name} --uninstall after an update: left {settings_of(cfg)}")
+        # A wrong shape in any event we use stops the install before anything is copied.
+        with tempfile.TemporaryDirectory() as tmp:
+            cfg = pathlib.Path(tmp) / "claude"
+            cfg.mkdir()
+            (cfg / "settings.json").write_text('{"hooks": {"PreToolUse": {}}}', encoding="utf-8")
+            r = run(cmd, cfg)
+            if r.returncode == 0 or (cfg / "skills").exists():
+                fail(f"{name}: a PreToolUse that is not a list must stop the install (exit {r.returncode})")
+
+
 def check_field_feedback() -> None:
     """Lessons from running real products through the plugin (Explainer Studio, Stack Scout)."""
     prd = read(ROOT / "skills" / "ignite" / "templates" / "prd.md")
@@ -1207,6 +1324,7 @@ def main() -> int:
     check_session_scan()
     check_install()
     check_install_safety()
+    check_install_complete()
     if failures:
         print(f"{len(failures)} problem(s):")
         for f in failures:

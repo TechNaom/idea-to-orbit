@@ -97,7 +97,7 @@ Or type the commands yourself:
 /plugin install idea-to-orbit@idea-to-orbit
 ```
 
-Restart Claude Code afterwards so the skills and the session-start hook load.
+Restart Claude Code afterwards so the skills, the agents and the hooks load.
 
 ### No `/plugin` command? Use the install script
 
@@ -110,10 +110,19 @@ git clone https://github.com/TechNaom/idea-to-orbit
 .\idea-to-orbit\install.ps1            # Windows PowerShell
 ```
 
-It copies the skills and `/orbit` into your Claude config folder (`~/.claude`, or
-`$CLAUDE_CONFIG_DIR`) and adds the session-start hook to its `settings.json`, keeping your own
-settings. Run it again to update. `--uninstall` removes exactly what it added. It never
-overwrites a skill of yours that happens to share a name; it stops and tells you instead.
+It gives you everything the plugin does: the skills, the eleven agents, `/orbit` and all the hooks,
+the command guard included. They go into your Claude config folder (`~/.claude`, or
+`$CLAUDE_CONFIG_DIR`) and its `settings.json`, keeping your own settings. Run it again to update.
+`--uninstall` removes exactly what it added. It never overwrites a skill or an agent of yours that
+happens to share a name; it stops and tells you instead. Use the plugin or the script, not both, or
+every hook runs twice.
+
+The command guard works in every project, not only in products made with Idea to Orbit. To turn it
+off, set `ORBIT_GUARD=off` ([more](docs/troubleshooting.md#the-guard-blocked-a-command)). On Windows
+the hooks need [Git for Windows](https://git-scm.com/downloads/win).
+
+**Installed with the script before 27 December 2026?** That version left out the guard and the agents.
+Run `git pull` in the `idea-to-orbit` folder, then the script again.
 
 ## Use
 

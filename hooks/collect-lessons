@@ -20,7 +20,8 @@ transcript=$(json_field transcript_path)
 [ -n "$transcript" ] && [ -f "$transcript" ] || exit 0
 
 py=$(find_python) || exit 0
-scanner="$here/../skills/learn/scan_sessions.py"
+scanner="$here/../skills/learn/scan_sessions.py"                              # the plugin's folder
+[ -f "$scanner" ] || scanner="$here/../../skills/learn/scan_sessions.py"      # placed by the install script
 [ -f "$scanner" ] || exit 0
 
 found=$("$py" "$scanner" --transcript "$transcript" --candidates 2>/dev/null) || exit 0

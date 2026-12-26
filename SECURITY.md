@@ -1,9 +1,10 @@
 # Security
 
-Idea to Orbit is Markdown skills, one bash hook and install scripts. The hook only reads
-`docs/orbit/STATE.md` and prints text. The install scripts add the skills and the `/orbit`
-command to your Claude config folder and one hook entry to its `settings.json`; uninstalling
-removes only those.
+Idea to Orbit is Markdown skills and agent files, a few Python helpers, four bash hooks and install
+scripts. The hooks read the command or the session they are given, block commands that are hard to
+undo, and write only short, redacted lines under `docs/orbit/` in your product. The install scripts
+add the skills, the agent files and the `/orbit` command to your Claude config folder and the hooks
+to its `settings.json`; uninstalling removes only those.
 
 ## Reporting a problem
 

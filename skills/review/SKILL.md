@@ -28,9 +28,9 @@ The plugin ships an agent file for each role (`agents/`, see `docs/agents.md`): 
 `architecture-checker`, `card-checker`, `builder`, `task-checker`, `code-checker`,
 `build-fixer`, `security-checker`, `release-checker`, `ui-checker` and
 `incident-investigator`. Start the check as that agent type (installed as a plugin, the name is
-`idea-to-orbit:<name>`). A checker is read-only and gets only the artifact and the rules, never
+`idea-to-orbit:<name>`; with the install script, just `<name>`). A checker is read-only and gets only the artifact and the rules, never
 the conversation or the writer's reasoning, so the writer never approves its own work. If the
-agent type is not available (installed with the install script, or no Agent tool), use a
+agent type is not available (or there is no Agent tool), use a
 general-purpose agent with the brief below, or do the pass yourself as step 4 says.
 
 ## Asking for a check
