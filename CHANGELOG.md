@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+**Our own R&D goes into the stages.** What the lab learned while building other tools, logged in
+[references](references/README.md) under "Our own R&D".
+- **Test flight checks the how-to-use guide:** someone follows it from a clean folder, on each system it names, before a
+  go. New step, red flag, gate line and checklist row. New case `test-flight-guide-never-followed`, not run yet.
+- **Blueprint, Screens:** five ready colour themes (`templates/themes.css`) for an owner without brand colours, and a way
+  to improve screens that already exist: one at a time, look only, before and after.
+- README: the status was out of date (four helper skills, 29 scenarios) and now says what `main` holds; links to two
+  tools that work well with this one.
+
 **The install scripts install everything.** They left out the command guard, the saved state, the session lessons and
 all eleven agent files, and the README did not say so: anyone without `/plugin` (VS Code) had no guard.
 - `install.sh` and `install.ps1` now register every hook in `hooks/hooks.json`, read from that file so the two cannot

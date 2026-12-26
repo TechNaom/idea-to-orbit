@@ -1,0 +1,77 @@
+/* Five ready colour themes for a mockup, and for the product after it.
+   Pick one: <html data-theme="light-blue">. Every theme uses the same names, so a page changes theme
+   without changing its code. For the owner's own brand, copy one block, change the codes, keep the names.
+   Cards, and text on strong colours, are white. From the TechNaom AI R&D Lab design kit (MIT). */
+
+/* light-blue: calm */
+:root, [data-theme="light-blue"] {
+  --primary: #0F5FBF; --primary-hover: #0B478F; --primary-light: #9CCBF7;
+  --accent: #0C2B57; --warn: #FFC65C; --danger: #C0351A;
+  --bg: #F3F8FD; --text: #0C2B57; --text-soft: #414B72;
+  --muted: #525B7D; --line: #E1E5F3; --track: #E6E9F6;
+  --row-hover: #F4F6FD; --menu: #D9E9FB; --menu-text: #17396B;
+  --menu-strong: #0C2B57; --menu-label: #41618C; --menu-muted: #3A5A85;
+  --menu-hover: #C3DCF8; --menu-line: #A9C9EC; --active: #0F5FBF;
+  --active-text: #FFFFFF; --on-primary-soft: #E3E8FF; --on-accent-soft: #D9E9FB;
+  --on-warn: #2B1300; --on-danger-soft: #FFE6DF; --field-line: #6F86A3;
+}
+
+/* navy: serious */
+[data-theme="navy"] {
+  --primary: #12306E; --primary-hover: #0B1B3F; --primary-light: #9DB9EE;
+  --accent: #2A64D6; --warn: #FF9A3D; --danger: #C0351A;
+  --bg: #EDF1F8; --text: #0B1B3F; --text-soft: #414B72;
+  --muted: #525B7D; --line: #E1E5F3; --track: #E6E9F6;
+  --row-hover: #F4F6FD; --menu: #0B1B3F; --menu-text: #D3D9F5;
+  --menu-strong: #FFFFFF; --menu-label: #9AA6DC; --menu-muted: #B4BDE6;
+  --menu-hover: #1A2F60; --menu-line: #2A4276; --active: #FF9A3D;
+  --active-text: #2B1300; --on-primary-soft: #E3E8FF; --on-accent-soft: #EAF1FF;
+  --on-warn: #2B1300; --on-danger-soft: #FFE6DF; --field-line: #76839F;
+}
+
+/* royal-blue: friendly but firm */
+[data-theme="royal-blue"] {
+  --primary: #2B4FAE; --primary-hover: #213F8E; --primary-light: #AABFEE;
+  --accent: #111A45; --warn: #FFC24D; --danger: #C0351A;
+  --bg: #EEF1FA; --text: #111A45; --text-soft: #414B72;
+  --muted: #525B7D; --line: #E1E5F3; --track: #E6E9F6;
+  --row-hover: #F4F6FD; --menu: #2B4FAE; --menu-text: #F1F5FF;
+  --menu-strong: #FFFFFF; --menu-label: #D2DDF8; --menu-muted: #DCE5FB;
+  --menu-hover: #23428F; --menu-line: #5674C4; --active: #FFFFFF;
+  --active-text: #213F8E; --on-primary-soft: #E3E8FF; --on-accent-soft: #DCE3FA;
+  --on-warn: #2B1300; --on-danger-soft: #FFE6DF; --field-line: #7882A6;
+}
+
+/* bright-blue: lively, with orange */
+[data-theme="bright-blue"] {
+  --primary: #2140D9; --primary-hover: #152C9C; --primary-light: #93A6F5;
+  --accent: #0B7A75; --warn: #FF9A3D; --danger: #C0351A;
+  --bg: #EEF1FA; --text: #111A45; --text-soft: #414B72;
+  --muted: #525B7D; --line: #E1E5F3; --track: #E6E9F6;
+  --row-hover: #F4F6FD; --menu: #0C1440; --menu-text: #D3D9F5;
+  --menu-strong: #FFFFFF; --menu-label: #9AA6DC; --menu-muted: #B4BDE6;
+  --menu-hover: #1C2760; --menu-line: #2A3672; --active: #FF9A3D;
+  --active-text: #2B1300; --on-primary-soft: #E3E8FF; --on-accent-soft: #E6F7F5;
+  --on-warn: #2B1300; --on-danger-soft: #FFE6DF; --field-line: #7882A6;
+}
+
+/* green: a change from blue */
+[data-theme="green"] {
+  --primary: #0B6E69; --primary-hover: #084F4B; --primary-light: #7DBDB6;
+  --accent: #3B3FB6; --warn: #F7B32B; --danger: #C0351A;
+  --bg: #EDF2F1; --text: #0B2A2E; --text-soft: #3D5559;
+  --muted: #50666A; --line: #E1E9E8; --track: #E6EDEC;
+  --row-hover: #F3F8F7; --menu: #08282B; --menu-text: #C9DEDC;
+  --menu-strong: #FFFFFF; --menu-label: #8DB1AE; --menu-muted: #A9C6C4;
+  --menu-hover: #12393B; --menu-line: #1E4A4C; --active: #F7B32B;
+  --active-text: #241700; --on-primary-soft: #DDF1EF; --on-accent-soft: #E4E5FA;
+  --on-warn: #241700; --on-danger-soft: #FFE6DF; --field-line: #7C9396;
+}
+
+/* States: say it in words too, never by colour alone. */
+.status { display: inline-block; padding: 2px 10px; border-radius: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; }
+.status-paid    { color: #1E6B45; background: #E3F2EA; }  /* finished, good */
+.status-part    { color: #0F5FBF; background: #E3EFFC; }  /* open, part paid */
+.status-pending { color: #7A4A00; background: #FFF0CF; }  /* waiting */
+.status-late    { color: #A32C14; background: #FBE7E2; }  /* late, below zero */
+.status-closed  { color: #4A5878; background: #E9EDF4; }  /* closed, inactive */

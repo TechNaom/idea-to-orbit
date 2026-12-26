@@ -168,6 +168,15 @@ docs/orbit/
   [Existing projects](docs/existing-projects.md), [FAQ](docs/faq.md),
   [Troubleshooting](docs/troubleshooting.md), [Testing the plugin](docs/testing.md).
 
+## Works well with
+
+Two more free tools from the TechNaom AI R&D Lab. You do not need them to use Idea to Orbit.
+
+- [naom-chat-vscode-loop](https://github.com/TechNaom/naom-chat-vscode-loop): checks that the commands in your how-to-use
+  guide really work, and hands tasks from Claude in the chat to Claude on your computer.
+- [naom-scraper](https://github.com/TechNaom/naom-scraper): turns a web page into clean text, a table or images, for
+  products that need data from the web.
+
 ## Principles
 
 - **The owner decides.** Each gate needs an explicit yes. Silence is not approval.
@@ -186,14 +195,17 @@ docs/orbit/
 
 ## Status
 
-Version 0.10: the seven stages and four helper skills, the session-start hook, install scripts
-for surfaces without `/plugin`, catch-up steps for products that already have code, a build
-stage with fresh-agent checks on every task, a bounded fix loop and support for outside
-builders (Cursor, Kiro), a cold read of the design and of the cards, a mockup step for screens,
-GitHub or GitLab, startup and enterprise profiles, checks for AI features, lanes for work on a
-live product, a journal and a learn skill that also reads past sessions, red flags in every
-skill, 29 pressure scenarios and an offline check that runs in CI. The docs and a complete sample product. See [CHANGELOG.md](CHANGELOG.md) for changes and [docs/DESIGN.md](docs/DESIGN.md)
-for how it works and what comes next.
+Version 0.10 is the last tagged version. Installing from GitHub gives you the newest `main`, which has more:
+
+- the seven stages, five helper skills and eleven agent files
+- the command guard, saved state and session lessons, on every install path
+- the team view, with token budgets and one agent per card
+- the security check before go-live, and checks for products that use AI models
+- support for outside builders (Cursor, Kiro), GitHub or GitLab, startup and enterprise profiles
+- 78 pressure scenarios, and an offline check that runs on Windows, macOS and Linux
+
+Not every scenario has a published result yet: [Eval results](docs/eval-results.md) shows which have been run.
+See [CHANGELOG.md](CHANGELOG.md) for every change and [docs/DESIGN.md](docs/DESIGN.md) for how it works and what comes next.
 
 ## License
 
