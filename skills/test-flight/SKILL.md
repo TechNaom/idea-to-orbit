@@ -66,9 +66,16 @@ needs evidence: a command and its output, a link to a CI run, or a screenshot.
    Both must fit the PRD's budget, or the owner must accept the risk in writing.
 9. **Rollback:** rehearse it. Deploy the release to staging, roll back to the previous
    version, and confirm it works.
-10. **Not tested:** list what could not be tested and why. Never leave this empty without
+10. **How-to-use guide:** the product has a guide a beginner can follow, in the README or
+   `docs/HOW-TO-USE.md`: install, a check that it works and what they should see, the first useful
+   result, messages they may meet and what to do, how to update. Follow it yourself from a clean
+   folder, typing only what it says, on each system it names, and fix it where it breaks. A
+   guide nobody has followed is a draft. For a public repository on GitHub,
+   [naom-chat-vscode-loop](https://github.com/TechNaom/naom-chat-vscode-loop) can run a guide's
+   commands in a fresh folder and report each step. No passwords, keys or customer names in it.
+11. **Not tested:** list what could not be tested and why. Never leave this empty without
    saying "nothing".
-11. Decide: **go** only if every must-have requirement passes and nothing in the list above
+12. Decide: **go** only if every must-have requirement passes and nothing in the list above
    is red. Otherwise **no-go**, with what must change.
 
 ## Red flags: stop if you think
@@ -78,6 +85,7 @@ needs evidence: a command and its output, a link to a CI run, or a screenshot.
 | "All the tests pass, so it's a go." | Tests are one line of the gate. Run every check on the list. |
 | "We can't test failure paths without production." | Block the dependency in staging, or in a test, and watch what happens. |
 | "Rollback is just redeploying the old version." | Rehearse it. An untested rollback fails when you need it. |
+| "The README explains it, no need to try the guide." | Follow it from a clean folder. The step you do without thinking is the one that is missing. |
 | "Nothing was left untested." | Write 'nothing' only after looking. Most releases have something. |
 | "The owner needs this live tomorrow, mark it go." | Give the honest decision. The owner may accept a risk in writing; you never hide one. |
 | "It's a small release, skip the cost check." | Small releases still add loops, retries and calls. Check the estimate. |
@@ -103,6 +111,7 @@ Exit list:
 - [ ] The cost at the expected load and at ten times it fits the budget, or the owner
   accepted the risk in writing.
 - [ ] Rollback rehearsed on staging.
+- [ ] The how-to-use guide was followed from a clean folder on each system it names, and works.
 - [ ] The not-tested list is filled in ("nothing" only after looking).
 
 Show the owner the decision, the failures if any, the cost estimate and the not-tested list,

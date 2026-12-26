@@ -29,6 +29,7 @@ Date: 2026-12-04. Commit: 5c1e9a0. Decision: **go**
 | Dependency scan | pass | No known vulnerabilities |
 | Cost at expected load: $0.00 | pass | Free tiers |
 | Cost at 10x load: $0.01 | pass | 50 emails a month |
+| How-to-use guide followed from a clean folder | pass | On Windows and Ubuntu. One step fixed: it did not say to open the project folder first |
 | Rollback rehearsed on staging | pass | Rolled back to the previous tag in 40 seconds; "hello" email received after |
 
 ## Not tested

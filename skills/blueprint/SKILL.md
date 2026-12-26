@@ -142,7 +142,9 @@ to a picture instead of a description:
    decision as a Skipped rule row in `JOURNAL.md`.
 2. Make one static HTML page with every screen from the screen list on it, in the product's
    colours and fonts, with the real labels and example data from the PRD (never lorem ipsum),
-   and the refusal each role sees where a role may not open a screen. No framework and no
+   and the refusal each role sees where a role may not open a screen. If the owner has no brand
+   colours, offer the five themes in `templates/themes.css` by name and let them pick; never leave
+   an unchosen default. No framework and no
    server: one file the owner opens in a browser or receives as a shared page. When motion is
    the point (3D, animation, scroll-driven screens), make it a **live mockup**: the same single
    page, with the motion running on example data, since a still picture hides what the owner is
@@ -150,6 +152,12 @@ to a picture instead of a description:
 3. Walk the owner through it, screen by screen. Write each change they ask for into the screen
    list and the page, and show it again.
 4. Record in `architecture.md` where the mockup is and the date the owner agreed it.
+
+**A product that already has screens** is improved, not rebuilt. One screen at a time: save a
+"before" screenshot, pick one pattern, change only that screen on a branch, try every button and
+the phone width, show the owner before and after, then start the next. Change the look only:
+routes, data, form fields and sign-in stay as they are, and a feature the new layout has no place
+for is a question for the owner, never a deletion. A new idea goes on a Later list.
 
 A screen changed in a mockup costs minutes; the same change after it is built costs a task, its
 tests and a review.
@@ -167,6 +175,7 @@ tests and a review.
 | "Pick the cheapest model that works." | Pick the one with the most value net of its errors on our own runs, above the reliability floor. A cheap model that fails one run in ten can cost more than it saves. |
 | "The agent must never refund over the limit; the prompt says so, that is enough." | A rule whose breach costs money, data or a sent message is enforced in code, with a test that fails without it. The prompt is a second line, not the first. |
 | "We'll design the screens while building." | List every screen and role now, and agree a mockup. Browser tests and the owner's checklist come from that list. |
+| "The old screens are messy, let me rebuild the whole UI." | One screen at a time, look only. A big rebuild breaks what already worked, and nobody sees it until the end. |
 | "The owner can picture it from the description." | Show the mockup. People agree to descriptions and reject the screens. |
 | "The design is clear, a cold read is overkill." | You wrote it; you read what you meant. A fresh agent finds the guesses in minutes. |
 | "The platform has a secret store, so the job gets its keys." | Prove it on an automated run first. If it fails, give the job short-lived, single-object credentials instead. |

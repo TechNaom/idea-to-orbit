@@ -32,6 +32,7 @@ Date: <YYYY-MM-DD>. Commit: <sha>. Decision: **<go | no-go>**
 | Cost at expected load: <amount> | | |
 | Cost at 10x load: <amount> | | |
 | Rollback rehearsed on staging | | |
+| How-to-use guide followed from a clean folder, on each system it names | | <systems, and what was fixed> |
 
 ## Not tested
 - <what, and why> (or "nothing")

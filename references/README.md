@@ -10,3 +10,14 @@ public repository).
 | 2026-11-29 | GitLab, *The enterprise guide to agentic AI in software development* | Mostly a product pitch. Confirms approval gates with timers, audit trails, least privilege and data classification, which we already had | Nothing new beyond the items in v0.14 and v0.15 |
 | 2026-11-29 | "AI Control Plane: from governance policy to runtime enforcement" (an infographic) | Risk-adaptive autonomy (low: run and log; medium: watch and flag; high: approval first; critical: block and escalate); tamper-evident audit evidence | Agent card Autonomy and Audit rows |
 | 2026-11-29 | phuryn/product-engineering (MIT) and the article "Build AI agents into your product" | Rules sorted by what is lost if ignored; tool kinds; identity from the session; confirm cards from stored proposals; card-vs-code test | v0.14 agent guardrails |
+
+## Our own R&D
+
+What the TechNaom AI R&D Lab learned while building other things, and where it landed here. Add one row for each
+finished piece of R&D, and a case in `evals/` when it changes what Claude does.
+
+| Added | What we built | What we learned | Where it landed |
+|---|---|---|---|
+| 2026-12-26 | [naom-chat-vscode-loop](https://github.com/TechNaom/naom-chat-vscode-loop): checks a guide's commands, and hands tasks from Claude in the chat to Claude on your computer | Guides break on the step the writer does without thinking, such as opening the folder | Test flight step 10; eval `test-flight-guide-never-followed` |
+| 2026-12-26 | A design kit for business apps: five colour themes with the same names, and a way of working | Change one screen at a time and only the look; the owner reacts better to a picture than a plan | Blueprint, Screens; `skills/blueprint/templates/themes.css` |
+| 2026-12-26 | [naom-scraper](https://github.com/TechNaom/naom-scraper): one command to turn a web page into text, a table or images | Not part of any stage: useful only when a product needs data from web pages | README, Works well with |
