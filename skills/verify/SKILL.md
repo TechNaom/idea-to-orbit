@@ -38,7 +38,9 @@ report and "it should work" are not evidence.
 | Delivered | The result seen where the user sees it: the email in the inbox, the post on the page | The send call returned 200 |
 | Requirement met | Its acceptance check from the PRD, run now | The code that should meet it exists |
 | Feature built, live or done (in a report, PRD, status page or release document) | The route, handler or job that does it, read in the code now, and a test that runs it, green now | The task list says done |
-| Gate approved | The owner's yes, in this conversation | The owner seemed happy |
+| Gate approved | The owner's yes, in this conversation, for exactly this version: write its commit or file hash beside the yes. A rebuilt file needs a new yes | The owner seemed happy; a yes to the version before |
+| Sound, film, picture or print is good | A named person listened or looked, and their words are quoted | A score from a checking tool ("all words heard right") |
+| The new product does all that the old one did | `parity.md` filled from the old screens, with no row "missing" or "ask" | "I compared them" |
 | A pipeline, CI job or background task passed or failed | Its final state (success, failed, canceled), read after it ended; until then, say "still pending" or "still running" and keep following it | The job was started, or it was pending when the watcher stopped |
 
 ## Reading a CI run
@@ -111,6 +113,9 @@ claim.
 | "CI is green, so the report is there." | Open the artifact or output the done check names. An upload told to ignore missing files turns an empty report green: make it fail when no files are found. |
 | "There is no failure in the log, so it passed." | The log may not exist yet. Gate a merge on what the tool says about the run itself: completed, successful, and on the exact commit being merged. Anything else means not merging. |
 | "All the tests pass, so the screen is done." | For anything people see, open a picture of it at every size and look. Tests pass on things that are invisible, too small, off the edge or in the wrong place. Then write the test that would have caught it. |
+| "The automatic edit ran and all the tests are green." | Read the diff of the data itself. A quick edit can overwrite a name that no test reads. |
+| "The list shows records, so it works." | Count them against the source. A choice list that loads only the first page looks right with sample data and hides most of the real records. |
+| "The numbers on the invoice are right." | Open the print, the file or the email as the person who receives it sees it. Right numbers in crooked boxes still look wrong. |
 | "That entry looks wrong, I'll correct it." | Check it at its source first, the way you would check your own claim. A confident correction of a true fact is a new error. |
 | "The estimate tool gave a total, so that is the cost." | Check each large line against the price list with the dimension that sets its price (the model, tier or edition) and against a real bill. A tool line that carries no such field can be priced as a different product that shares its usage code. |
 | "The document says the cost per unit was measured." | Label every figure as measured or budgeted, with its source. A budget kept above a measurement says by how much and why; a figure nobody measured is an assumption, and says so. |

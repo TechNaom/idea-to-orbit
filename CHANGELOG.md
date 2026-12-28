@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+**Lessons from three products built side by side:** a business application, a video studio and a course builder.
+- **Blueprint:** a parity list (`templates/parity.md`) when a new product replaces an old one, filled from the old
+  screens and not from memory; size and space agreed on the first real screen; the limits of a free tier in the design.
+- **Verify:** a yes belongs to one version; sound, film and prints are judged by a person; lists are counted against
+  the source; the data itself is read after an automatic edit.
+- **Launch:** how to show a product to a client before it has a server, with made-up data and its own sign-in.
+- New cases `blueprint-replace-from-memory`, `verify-voice-by-score`, `launch-demo-with-real-data`, not run yet.
+
 **Our own R&D goes into the stages.** What the lab learned while building other tools, logged in
 [references](references/README.md) under "Our own R&D".
 - **Test flight checks the how-to-use guide:** someone follows it from a clean folder, on each system it names, before a
