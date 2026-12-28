@@ -16,7 +16,12 @@ The idea in any form: a sentence, a voice note transcript, a list, an existing d
 
 1. Set up the workspace if it is missing: create `docs/orbit/`, copy `templates/state.md`
    to `docs/orbit/STATE.md` and `templates/journal.md` to `docs/orbit/JOURNAL.md`. Fill in
-   the product name and today's date.
+   the product name and today's date. Work stops without a warning (a usage limit, a closed
+   window, another account), so add the session rule to the product's `CLAUDE.md` (create it, or
+   add to it; never replace what is there): read `STATE.md` first and compare it with `git status`,
+   the last commits and the files; if they disagree, the files are right. Update it after every
+   finished step and before every long one: done, in progress and its exact state, next, how to
+   check. Inputs that exist only in the chat are saved into the product. Never a secret in it.
 2. Read everything the owner gave. Note what is known and what is missing.
 3. Ask questions, a few at a time, most important first. Cover:
    - **Problem:** what hurts today, for whom, how often, how they cope now.
@@ -160,6 +165,7 @@ Do not rewrite or redo code that works.
 | "It's on GitHub and main, like most products." | Ask. The code host, the branches and the builders change every later stage. |
 | "It's just catching up with our other product; I'll list the steps to build." | That is a feature lane. Requirements with checks and out of scope first, then the owner's yes. |
 | "It's only a correction; I'll change that one line in the PRD." | Record old → new under Scope changes and keep the ID. Then sweep every document and page for the ID and the old words. |
+| "I'll write the state down when we finish today." | The session can end now. A step that is not in `STATE.md` is done twice, or lost. |
 | "Let me sketch the architecture while we talk." | Design comes in blueprint, after the PRD is approved. |
 | "The PRD is clear, a cold read can wait for Blueprint." | Gaps in the PRD become wrong designs. A fresh agent reads the brief and PRD in minutes; do it before the Ignite yes. |
 | "The owner said 'sounds good', that's approval." | Only an explicit yes passes a gate. Ask for it. |

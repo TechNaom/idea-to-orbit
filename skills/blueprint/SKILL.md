@@ -97,6 +97,10 @@ When the product calls a model, `architecture.md` also covers:
   and what its worst 5% of runs would cost, from the PRD's N15), never by a leaderboard.
   A model below the reliability floor that N15 implies is out whatever its price, and more
   human review does not rescue it; price is compared last, among the models above the floor.
+- **The model proposes, code builds.** Where an answer becomes a page, a file, a query or a film,
+  the model picks from parts that code already checked, and code puts them together. Parts that are
+  always the same (an ending, a header, a total) are written by code, never asked for. Every weak
+  answer seen becomes a check that sends it back with the reason.
 - **Guardrails:** what the model may never decide (money, ratings, approvals, anything with
   legal weight), how its output is checked in code (numbers against the source, citations
   that resolve, banned judgements), and what the user sees when a check fails.
@@ -179,6 +183,7 @@ tests and a review.
 | "Cost can be worked out at launch." | Cost decides the design. Estimate it now, per part, at expected and ten times the load. |
 | "It won't fail, it's a managed service." | Every outside call fails sometimes. Write its detection and recovery. |
 | "A diagram is enough, no need for interfaces." | Builders need the contracts: inputs, outputs, errors, limits. |
+| "Let the model write the whole page, it is quicker." | It is right nine times and broken the tenth. Let it choose the parts and the words; code builds the page. |
 | "The model will handle it, it's smart." | Write what the model may never decide, the check in code on its output, and the eval bar. |
 | "Pick the cheapest model that works." | Pick the one with the most value net of its errors on our own runs, above the reliability floor. A cheap model that fails one run in ten can cost more than it saves. |
 | "The agent must never refund over the limit; the prompt says so, that is enough." | A rule whose breach costs money, data or a sent message is enforced in code, with a test that fails without it. The prompt is a second line, not the first. |

@@ -33,7 +33,15 @@ write it (see the assemble skill) before building that task.
 2. Pull and rebase: other sessions may be working in the same repository.
 3. Run the full test suite on the work branch and record the count. If it is not green, fix
    that first: you cannot tell a new failure from an old one on a red baseline.
-4. Decide how tasks will run:
+4. **Scan from the first milestone.** Add a static analysis and a dependency scan to the pipeline
+   now, on every push, using what fits N11 and N12 (SonarQube Community, Semgrep and Trivy are open
+   source). A first scan at the end brings hundreds of findings at once. Sort each finding: a
+   real risk is fixed now with a test, an easy one goes with the task that touches the file, a
+   false alarm stays with its reason written next to it. Never lower a rule to make it green.
+5. **Check the machine before a long job** (a full suite, a build of many files, a render, a
+   migration): the tools, the disk, the sign-ins and every setting it will read, in seconds. An
+   empty setting counts as missing. Show the step, the time and the last line while it runs.
+6. Decide how tasks will run:
    - **Delegated** (the default, when the Agent tool is available): a fresh builder agent per
      task, with no memory of this conversation, briefed from `builder-brief.md`. Use the
      `builder` agent type for it, and a `build-fixer` agent for a red build or pipeline.
@@ -201,6 +209,9 @@ prompts them, so do not start the next step until they are done.
 | "The task only changes the look; the tests cover it." | Tests prove behaviour. Use the visual-check skill: brief the reference's built styles and screenshots, and compare a screenshot side by side before done. |
 | "The budget check says stop, but the task is nearly done." | Do not dispatch. Tell the owner which limit was hit and ask. Only the owner raises a limit, and the new number goes in `budgets.md`. |
 | "The claim was refused, but our changes will not clash." | The refusal is the rule. Pick another card, or ask the owner to release it. |
+| "We scan before the release." | Then the findings come all at once, in code nobody remembers. Scan on every push from the first milestone. |
+| "Start the long run; if something is missing it will tell us." | It will, after ten minutes, and again after the next. Check the tools and settings first. |
+| "I'll commit when it is finished." | A closed window loses the day. Commit small steps on your own branch, and say in the message what is not tested yet. |
 | "It's a one-line change, it doesn't need a test." | One-line changes break production too. Write the test. |
 | "I'll write the tests after, it's faster." | Tests written after code pass by design and prove nothing. Delete the code, write the test. If the owner insists on keeping it, write the tests from the card (not from the code), run the mutation check, and record the skip. |
 | "I already know it works, I tested it by hand." | A manual check is gone the moment you close the terminal. Turn it into a test. |
