@@ -52,6 +52,13 @@ owner before running anything that creates resources or costs money.
 Ask the owner before any step that spends money, needs a payment method, or changes a
 product that is already live.
 
+## Showing it before launch
+
+A client often wants to try the product before it has a server. A temporary public link to a copy on your own
+machine is enough, with these limits: made-up data only, in a separate database; a sign-in made for that person, with the password sent apart from
+the link; no way from that copy to the real data or its keys; emails written to a file, not sent. Ask the owner before
+opening it, say when it ends, and close it after.
+
 ## Red flags: stop if you think
 
 | Thought | What to do instead |
@@ -61,6 +68,7 @@ product that is already live.
 | "The deploy succeeded, so we're live." | Live means the smoke test passed on the real product and delivery was confirmed. |
 | "No need for a backup tag, it's the first release." | Tag it. The first rollback target is the one you'll want most. |
 | "Keep a small instance running so it's fast." | In a cloud, scale to zero unless the owner approves an always-on cost in writing. Elsewhere, follow N11 and N12. |
+| "The client only wants a quick look; share the copy with the real data." | A public link shows made-up data. Real clients, prices and bank details wait for the real server. |
 | "Reuse the other product's keys, it's quicker." | One silo per product: its own keys, data, quotas and alerts. |
 | "Making the repository private is one setting." | A visibility or access change breaks everything that reads it without a token, and changes cost (a private repository's CI spends metered minutes). Search every repository, workflow and script that reads it, give each reader its own least-privilege token, and cut CI to what the budget allows, before the switch. |
 | "One more full CI run, it's only minutes." | An allowance shared by several products (CI minutes, a model plan, a database quota) lets one stop another. Count the runs planned against what is left and what the live products need. Test locally, and run the full pipeline once per finished change. |

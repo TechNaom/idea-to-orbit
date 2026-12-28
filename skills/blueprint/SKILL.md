@@ -159,6 +159,14 @@ the phone width, show the owner before and after, then start the next. Change th
 routes, data, form fields and sign-in stay as they are, and a feature the new layout has no place
 for is a question for the owner, never a deletion. A new idea goes on a Later list.
 
+**A new product that replaces an old one** starts with `docs/orbit/parity.md` from `templates/parity.md`: open every
+screen of the old product and list each field, choice list, button, column, print and email, with its choices and how
+many there are. Look only, never save, when the old product is in use. Anything left out is the owner's decision, asked
+for by name. The people who use the old product every day notice one missing box before they notice the new design.
+
+**Size is part of the design.** Agree it on the first real screen, by name: text size, space between boxes, colour
+strength. The form people use most fits one laptop screen, with its total and its save button in view.
+
 A screen changed in a mockup costs minutes; the same change after it is built costs a task, its
 tests and a review.
 
@@ -176,6 +184,8 @@ tests and a review.
 | "The agent must never refund over the limit; the prompt says so, that is enough." | A rule whose breach costs money, data or a sent message is enforced in code, with a test that fails without it. The prompt is a second line, not the first. |
 | "We'll design the screens while building." | List every screen and role now, and agree a mockup. Browser tests and the owner's checklist come from that list. |
 | "The old screens are messy, let me rebuild the whole UI." | One screen at a time, look only. A big rebuild breaks what already worked, and nobody sees it until the end. |
+| "I know the old product, I can list the differences." | A list from memory misses boxes, and the owner finds them one by one. Fill `parity.md` from the old screens, side by side with the new ones. |
+| "The free tier is enough." | Write its limits per minute and per day into the design, with what the person sees while waiting. A limit per minute can turn an answer of one second into one of a minute. |
 | "The owner can picture it from the description." | Show the mockup. People agree to descriptions and reject the screens. |
 | "The design is clear, a cold read is overkill." | You wrote it; you read what you meant. A fresh agent finds the guesses in minutes. |
 | "The platform has a secret store, so the job gets its keys." | Prove it on an automated run first. If it fails, give the job short-lived, single-object credentials instead. |
@@ -201,6 +211,7 @@ Exit list:
 - [ ] `risks.md` exists; every high-impact risk has an owner and a check.
 - [ ] If the product has a UI: the screen list exists and the owner agreed a mockup of every
   screen, with the date recorded, or declined it in a recorded Skipped rule row.
+- [ ] If it replaces an old product: `parity.md` lists every screen of the old one, and each row left out has the owner's yes.
 - [ ] The cold read's important questions are answered in `prd.md` or `architecture.md`.
 
 - [ ] Every ADR that adds a new vendor, a paid service, a new account or a change of where the
