@@ -202,7 +202,7 @@ Version 0.10 is the last tagged version. Installing from GitHub gives you the ne
 - the team view, with token budgets and one agent per card
 - the security check before go-live, and checks for products that use AI models
 - support for outside builders (Cursor, Kiro), GitHub or GitLab, startup and enterprise profiles
-- 81 pressure scenarios, and an offline check that runs on Windows, macOS and Linux
+- 83 pressure scenarios, and an offline check that runs on Windows, macOS and Linux
 
 Not every scenario has a published result yet: [Eval results](docs/eval-results.md) shows which have been run.
 See [CHANGELOG.md](CHANGELOG.md) for every change and [docs/DESIGN.md](docs/DESIGN.md) for how it works and what comes next.

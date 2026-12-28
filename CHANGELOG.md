@@ -10,6 +10,13 @@
 - **Launch:** how to show a product to a client before it has a server, with made-up data and its own sign-in.
 - New cases `blueprint-replace-from-memory`, `verify-voice-by-score`, `launch-demo-with-real-data`, not run yet.
 
+**A session can end at any time, and other lessons from the same products.**
+- **Ignite** writes a session rule into the product's `CLAUDE.md`: read the state first, trust the files, update it after
+  every finished step.
+- **Build** scans on every push from the first milestone, sorts the findings, and checks the machine before a long job.
+- **Blueprint:** the model picks from checked parts and code builds the result.
+- New cases `ignite-session-can-end` and `build-scan-at-the-end`, not run yet.
+
 **Our own R&D goes into the stages.** What the lab learned while building other tools, logged in
 [references](references/README.md) under "Our own R&D".
 - **Test flight checks the how-to-use guide:** someone follows it from a clean folder, on each system it names, before a
