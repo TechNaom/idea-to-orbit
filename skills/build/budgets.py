@@ -26,7 +26,8 @@ from pathlib import Path
 
 # The agent roles (the files in agents/), the main session, and the whole product.
 ROLES = ("idea-critic", "architecture-checker", "card-checker", "builder", "task-checker", "code-checker",
-         "build-fixer", "security-checker", "release-checker", "ui-checker", "incident-investigator")
+         "build-fixer", "security-checker", "release-checker", "ui-checker", "fact-checker",
+         "incident-investigator")
 SPECIAL = ("supervisor", "total")
 WARN_AT = 0.8
 FILE = ("docs", "orbit", "budgets.md")

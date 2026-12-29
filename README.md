@@ -79,6 +79,7 @@ How they hold:
 | **verify** | Before saying anything is done, fixed, passing or deployed |
 | **learn** | At the end of a milestone or after an incident: turn repeated trouble into checks |
 | **visual-check** | For any change to how a screen looks: compare a screenshot with its reference before calling it done |
+| **golden-set** | A product answers with an AI model: build an exam with right answers written first, and run it at every change |
 
 The stages call them for you. You can also ask for one directly: "debug this failing test".
 
@@ -110,7 +111,7 @@ git clone https://github.com/TechNaom/idea-to-orbit
 .\idea-to-orbit\install.ps1            # Windows PowerShell
 ```
 
-It gives you everything the plugin does: the skills, the eleven agents, `/orbit` and all the hooks,
+It gives you everything the plugin does: the skills, the twelve agents, `/orbit` and all the hooks,
 the command guard included. They go into your Claude config folder (`~/.claude`, or
 `$CLAUDE_CONFIG_DIR`) and its `settings.json`, keeping your own settings. Run it again to update.
 `--uninstall` removes exactly what it added. It never overwrites a skill or an agent of yours that
@@ -197,12 +198,12 @@ Two more free tools from the TechNaom AI R&D Lab. You do not need them to use Id
 
 Version 0.10 is the last tagged version. Installing from GitHub gives you the newest `main`, which has more:
 
-- the seven stages, five helper skills and eleven agent files
+- the seven stages, six helper skills and twelve agent files
 - the command guard, saved state and session lessons, on every install path
 - the team view, with token budgets and one agent per card
 - the security check before go-live, and checks for products that use AI models
 - support for outside builders (Cursor, Kiro), GitHub or GitLab, startup and enterprise profiles
-- 83 pressure scenarios, and an offline check that runs on Windows, macOS and Linux
+- 85 pressure scenarios, and an offline check that runs on Windows, macOS and Linux
 
 Not every scenario has a published result yet: [Eval results](docs/eval-results.md) shows which have been run.
 See [CHANGELOG.md](CHANGELOG.md) for every change and [docs/DESIGN.md](docs/DESIGN.md) for how it works and what comes next.
