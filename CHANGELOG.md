@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+**Three checks that a green result had hidden.**
+- **Launch:** a demo is compared with the real records each time its link opens, not only when it is made.
+- **Verify:** generated pages are compared with each other for copies, and their links are followed.
+- **Golden set:** a planted wrong answer holds every right fact, so that it fails for its wrong claim.
+
 **An exam for products that use an AI model.** Lessons from an assistant for a business application and from a video studio.
 - New helper skill **golden-set**: real questions, right answers written first from a source, and a runner
   (`skills/golden-set/golden.py`, Python 3 standard library). `check` tests the exam itself: each case can carry a wrong

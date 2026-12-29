@@ -69,6 +69,7 @@ opening it, say when it ends, and close it after.
 | "No need for a backup tag, it's the first release." | Tag it. The first rollback target is the one you'll want most. |
 | "Keep a small instance running so it's fast." | In a cloud, scale to zero unless the owner approves an always-on cost in writing. Elsewhere, follow N11 and N12. |
 | "The client only wants a quick look; share the copy with the real data." | A public link shows made-up data. Real clients, prices and bank details wait for the real server. |
+| "The demo held only made-up data when we made it." | People type real records into a demo while they try it. Compare its records with the real list each time before the link opens. Found one? Keep the link closed, delete nothing that a person typed, and open a fresh copy. |
 | "Reuse the other product's keys, it's quicker." | One silo per product: its own keys, data, quotas and alerts. |
 | "Making the repository private is one setting." | A visibility or access change breaks everything that reads it without a token, and changes cost (a private repository's CI spends metered minutes). Search every repository, workflow and script that reads it, give each reader its own least-privilege token, and cut CI to what the budget allows, before the switch. |
 | "One more full CI run, it's only minutes." | An allowance shared by several products (CI minutes, a model plan, a database quota) lets one stop another. Count the runs planned against what is left and what the live products need. Test locally, and run the full pipeline once per finished change. |

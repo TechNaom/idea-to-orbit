@@ -25,7 +25,8 @@ model's reply agrees with the model, also when both are wrong.
 4. **Write the cases** in a JSONL file, one case on each line (see below).
 5. **Test the exam itself:** `python golden.py check cases.jsonl`. Give each case a `wrong`
    answer, one that looks right and is not. The exam must catch it. It must also fail an
-   empty answer.
+   empty answer. Let the wrong answer hold every right fact plus the one wrong claim: if it fails
+   only because a fact is missing, `must_not` was never tested.
 6. **Run it** and keep the result:
    `python golden.py run cases.jsonl --save results/first.json -- python ask.py`.
    Your program gets the question on standard input and prints the answer.
