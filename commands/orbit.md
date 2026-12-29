@@ -93,8 +93,8 @@ those still stop and ask. Show the owner each gate's summary anyway, so a standi
 a blind one.
 
 Inside every stage and lane, use the helper skills: **review** before any change is merged,
-**debug** when something fails, **verify** before any status you report, and **learn** at the
-end of a milestone or after an incident.
+**debug** when something fails, **verify** before any status you report, **golden-set** when the
+product answers with a model, and **learn** at the end of a milestone or after an incident.
 
 Never mark a gate approved without an explicit yes from the owner in this conversation, or a
 standing yes recorded under **Pace** that covers that gate.

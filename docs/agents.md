@@ -31,6 +31,7 @@ file here is written fresh.
 | `security-checker` | Test flight, review | Secrets in the diff and history, dependency audit, web checklist | No |
 | `release-checker` | Test flight | The go or no-go record has complete, fresh evidence on the exact commit | No |
 | `ui-checker` | visual-check | Screenshots against the approved design, accessibility basics | No |
+| `fact-checker` | golden-set, before publishing | Opens the source of every claim and compares; a page that opens is not a page that was read | No |
 | `incident-investigator` | Orbit | Finds the cause from the symptom, logs and a repro only, never the main session's guess | No |
 
 ## Budgets: a limit per role

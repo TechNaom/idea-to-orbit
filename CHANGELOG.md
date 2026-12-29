@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+**An exam for products that use an AI model.** Lessons from an assistant for a business application and from a video studio.
+- New helper skill **golden-set**: real questions, right answers written first from a source, and a runner
+  (`skills/golden-set/golden.py`, Python 3 standard library). `check` tests the exam itself: each case can carry a wrong
+  answer that must fail, and a rule that nothing would read is an error. `run` marks the answers and, with `--compare`,
+  stops when a case that was right is now wrong, also when the total went up.
+- New read-only agent **fact-checker**: opens the source of every claim before a text goes public.
+- New cases `golden-set-only-easy` and `fact-check-from-memory`.
+
 **Lessons from three products built side by side:** a business application, a video studio and a course builder.
 - **Blueprint:** a parity list (`templates/parity.md`) when a new product replaces an old one, filled from the old
   screens and not from memory; size and space agreed on the first real screen; the limits of a free tier in the design.

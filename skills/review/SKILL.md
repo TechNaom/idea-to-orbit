@@ -26,8 +26,8 @@ wrong thing wastes the review. The cold read runs on documents (the design or th
 
 The plugin ships an agent file for each role (`agents/`, see `docs/agents.md`): `idea-critic`,
 `architecture-checker`, `card-checker`, `builder`, `task-checker`, `code-checker`,
-`build-fixer`, `security-checker`, `release-checker`, `ui-checker` and
-`incident-investigator`. Start the check as that agent type (installed as a plugin, the name is
+`build-fixer`, `security-checker`, `release-checker`, `ui-checker`,
+`fact-checker` and `incident-investigator`. Start the check as that agent type (installed as a plugin, the name is
 `idea-to-orbit:<name>`; with the install script, just `<name>`). A checker is read-only and gets only the artifact and the rules, never
 the conversation or the writer's reasoning, so the writer never approves its own work. If the
 agent type is not available (or there is no Agent tool), use a
