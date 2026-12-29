@@ -116,6 +116,7 @@ claim.
 | "The automatic edit ran and all the tests are green." | Read the diff of the data itself. A quick edit can overwrite a name that no test reads. |
 | "The list shows records, so it works." | Count them against the source. A choice list that loads only the first page looks right with sample data and hides most of the real records. |
 | "The numbers on the invoice are right." | Open the print, the file or the email as the person who receives it sees it. Right numbers in crooked boxes still look wrong. |
+| "All the generated pages are there and open." | Compare them with each other and follow their links. A page can open under the right title and hold the text of another one. |
 | "That entry looks wrong, I'll correct it." | Check it at its source first, the way you would check your own claim. A confident correction of a true fact is a new error. |
 | "The estimate tool gave a total, so that is the cost." | Check each large line against the price list with the dimension that sets its price (the model, tier or edition) and against a real bill. A tool line that carries no such field can be priced as a different product that shares its usage code. |
 | "The document says the cost per unit was measured." | Label every figure as measured or budgeted, with its source. A budget kept above a measurement says by how much and why; a figure nobody measured is an assumption, and says so. |
