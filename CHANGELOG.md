@@ -25,6 +25,7 @@
   to improve screens that already exist: one at a time, look only, before and after.
 - README: the status was out of date (four helper skills, 29 scenarios) and now says what `main` holds; links to two
   tools that work well with this one.
+- Design doc: it still said four helper skills and left out `visual-check`; it now lists all five, as the README does.
 
 **The install scripts install everything.** They left out the command guard, the saved state, the session lessons and
 all eleven agent files, and the README did not say so: anyone without `/plugin` (VS Code) had no guard.
