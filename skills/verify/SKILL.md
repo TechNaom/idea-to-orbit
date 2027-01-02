@@ -39,7 +39,7 @@ report and "it should work" are not evidence.
 | Requirement met | Its acceptance check from the PRD, run now | The code that should meet it exists |
 | Feature built, live or done (in a report, PRD, status page or release document) | The route, handler or job that does it, read in the code now, and a test that runs it, green now | The task list says done |
 | Gate approved | The owner's yes, in this conversation, for exactly this version: write its commit or file hash beside the yes. A rebuilt file needs a new yes | The owner seemed happy; a yes to the version before |
-| Sound, film, picture or print is good | A named person listened or looked, and their words are quoted | A score from a checking tool ("all words heard right") |
+| Sound, film, picture or print is good | A named person listened or looked, and their words are quoted. Film: also the moving parts, several pictures a second where something lies on top of something that moves | A score from a checking tool ("all words heard right") |
 | The new product does all that the old one did | `parity.md` filled from the old screens, with no row "missing" or "ask" | "I compared them" |
 | A pipeline, CI job or background task passed or failed | Its final state (success, failed, canceled), read after it ended; until then, say "still pending" or "still running" and keep following it | The job was started, or it was pending when the watcher stopped |
 

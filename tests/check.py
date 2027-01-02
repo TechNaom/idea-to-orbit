@@ -19,7 +19,7 @@ STAGES = ["ignite", "blueprint", "assemble", "build", "test-flight", "launch", "
 # The skill for each stage. Stage 7 is "orbit", but its skill is "keep-running": a skill named "orbit" would
 # clash with the /orbit command.
 STAGE_SKILLS = {s: ("keep-running" if s == "orbit" else s) for s in STAGES}
-HELPERS = ["review", "debug", "verify", "learn", "visual-check", "golden-set"]
+HELPERS = ["review", "debug", "verify", "learn", "visual-check", "golden-set", "long-job", "hand-over", "publish"]
 failures: list[str] = []
 
 
@@ -304,7 +304,7 @@ def check_agents() -> None:
     wired = {
         "ignite": "idea-critic", "blueprint": "architecture-checker", "assemble": "card-checker",
         "build": "task-checker", "test-flight": "security-checker", "keep-running": "incident-investigator",
-        "visual-check": "ui-checker", "golden-set": "fact-checker", "review": "security-checker",
+        "visual-check": "ui-checker", "golden-set": "fact-checker", "publish": "fact-checker", "review": "security-checker",
     }
     for skill, agent in wired.items():
         if agent not in read(ROOT / "skills" / skill / "SKILL.md"):
@@ -400,7 +400,7 @@ def check_team_view() -> None:
         if not (build / name).exists():
             fail(f"skills/build/{name} missing")
     import unittest
-    for module in ("test_budgets", "test_checkout", "test_board", "test_golden"):
+    for module in ("test_budgets", "test_checkout", "test_board", "test_golden", "test_steps"):
         try:
             suite = unittest.defaultTestLoader.loadTestsFromName(module)
         except Exception as e:  # noqa: BLE001

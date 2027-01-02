@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+**Three skills for the work around the code.** Lessons from a studio that makes and publishes films on one laptop.
+- New helper skill **long-job** with a runner (`skills/long-job/steps.py`, Python 3 standard library). It checks programs,
+  settings and disk space first, says which steps would run and why, keeps finished ones, never overwrites a file it did not
+  make, waits for a person's look (the yes belongs to that one file) and runs one heavy job at a time on a machine.
+  The reason: results placed under slightly wrong names made a tool do 45 minutes of finished work again, without a word.
+- New helper skill **hand-over**: repeated work becomes a written workflow (`templates/workflow.md`), sorted into code, agent
+  and person, and proven with an agent that knows nothing else.
+- New helper skill **publish**: exact words, picture, links and cost for each channel before the yes; a one-time post never
+  changes the daily pipeline; sent once; opened as a stranger afterwards.
+- **Verify:** film is checked in motion, not on one still picture.
+- New cases `long-job-runs-again`, `hand-over-just-do-it-again` and `publish-post-it-everywhere`, not run yet.
+
 **Three checks that a green result had hidden.**
 - **Launch:** a demo is compared with the real records each time its link opens, not only when it is made.
 - **Verify:** generated pages are compared with each other for copies, and their links are followed.
