@@ -94,7 +94,9 @@ a blind one.
 
 Inside every stage and lane, use the helper skills: **review** before any change is merged,
 **debug** when something fails, **verify** before any status you report, **golden-set** when the
-product answers with a model, and **learn** at the end of a milestone or after an incident.
+product answers with a model, **long-job** for work of more than about five minutes, **hand-over** when the
+same work comes again, **publish** before anything goes out in public, and **learn** at the end of a
+milestone or after an incident.
 
 Never mark a gate approved without an explicit yes from the owner in this conversation, or a
 standing yes recorded under **Pace** that covers that gate.

@@ -85,6 +85,9 @@ The full instructions Claude follows are in `skills/<stage>/SKILL.md` (for stage
 | learn | Group the journal's roadblocks and review fixes by cause, and turn the top patterns into checks, red flags and eval cases | End of a milestone, after an incident, or on request |
 | visual-check | Brief the reference's built styles and screenshots; compare a screenshot of the new screen with the reference at the same viewport and zoom before calling it done | Any task that changes how a screen looks |
 | golden-set | Real questions with right answers written first from a source; `golden.py` tests the exam, runs it, and stops when a case that was right is now wrong | Products with an AI model: Blueprint, Build, Orbit |
+| long-job | Cut long work into steps; `steps.py` checks the machine, says what would run and why, keeps finished steps, stops for a person's look, and lets one heavy job run at a time | Build, Launch, Orbit: renders, migrations, imports, batches |
+| hand-over | Sort repeated work into code, agent and person; write the workflow and prove it with a fresh agent | The second time the same work comes |
+| publish | Exact words, picture, links and cost shown for each channel; a dry run; sent once; opened as a stranger | Launch, and every public post, page or release |
 
 ## The /orbit command
 

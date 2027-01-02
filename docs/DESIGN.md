@@ -16,9 +16,10 @@ Idea to Orbit is a Claude Code plugin:
 
 - **Seven stage skills**, one per stage, in `skills/<stage>/SKILL.md` (stage 7's skill is `keep-running`, so it never clashes with the `/orbit` command). Each says what the
   stage needs as input, what it does, what it writes, its red flags and what its gate checks.
-- **Six helper skills:** `review`, `debug` and `verify`, which every stage uses; `learn`, run at the
-  end of each milestone and after incidents; `visual-check` for screens; and `golden-set` for
-  products that answer with a model.
+- **Nine helper skills:** `review`, `debug` and `verify`, which every stage uses; `learn`, run at the
+  end of each milestone and after incidents; `visual-check` for screens; `golden-set` for
+  products that answer with a model; `long-job` for work that takes minutes or hours; `hand-over` for
+  repeated work that an agent can run; and `publish` for everything that goes out in public.
 - **Templates** for every document a stage writes, in `skills/<stage>/templates/`, and
   **briefs** for the fresh agents that build and check work: `skills/build/builder-brief.md`
   and `skills/review/*-check.md`.

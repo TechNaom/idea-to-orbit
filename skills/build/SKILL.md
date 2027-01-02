@@ -40,7 +40,8 @@ write it (see the assemble skill) before building that task.
    false alarm stays with its reason written next to it. Never lower a rule to make it green.
 5. **Check the machine before a long job** (a full suite, a build of many files, a render, a
    migration): the tools, the disk, the sign-ins and every setting it will read, in seconds. An
-   empty setting counts as missing. Show the step, the time and the last line while it runs.
+   empty setting counts as missing. Show the step, the time and the last line while it runs. The
+   **long-job** skill has a runner for it that keeps finished steps.
 6. Decide how tasks will run:
    - **Delegated** (the default, when the Agent tool is available): a fresh builder agent per
      task, with no memory of this conversation, briefed from `builder-brief.md`. Use the
